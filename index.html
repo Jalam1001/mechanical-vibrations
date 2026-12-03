@@ -337,6 +337,53 @@
       color: var(--ink-soft);
     }
 
+    .lab-list {
+      list-style: none;
+      margin: 1.15rem 0 0;
+      padding: 0;
+    }
+    .lab-list li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.85rem 1.1rem;
+      align-items: baseline;
+      margin-top: 1.05rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--rule);
+    }
+    .lab-list .lab-label {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .lab-list .lab-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .lab-list .lab-title a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.14em;
+      border-radius: 2px;
+    }
+    .lab-list .lab-title a:hover {
+      color: var(--copper);
+      text-decoration: underline;
+    }
+    .lab-list .lab-title a:focus-visible {
+      color: var(--copper);
+      outline: 2px solid var(--copper-bright);
+      outline-offset: 3px;
+    }
+
     footer.site {
       margin-top: 3rem;
       padding-top: 1.35rem;
@@ -367,6 +414,17 @@
       .toc .chap-label { grid-area: label; }
       .toc .chap-title { grid-area: title; font-size: 1.18rem; }
       .badge { grid-area: badge; }
+      .lab-list li {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "label badge"
+          "title title";
+        gap: 0.35rem 0.75rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+      }
+      .lab-list .lab-label { grid-area: label; }
+      .lab-list .lab-title { grid-area: title; font-size: 1.18rem; }
       .lede { font-size: 1.04rem; }
     }
 
@@ -414,10 +472,10 @@
           <p class="chap-title"><a href="chapters/01-introduction.html">Introduction to Mechanical Vibrations</a></p>
           <span class="badge available">Available</span>
         </li>
-        <li>
+        <li class="available">
           <span class="chap-label">Chapter 2</span>
-          <p class="chap-title">Analysis of Single-Degree-of-Freedom Systems</p>
-          <span class="badge">Forthcoming</span>
+          <p class="chap-title"><a href="chapters/02-single-degree-of-freedom.html">Analysis of Single-Degree-of-Freedom Systems</a></p>
+          <span class="badge available">Available</span>
         </li>
         <li>
           <span class="chap-label">Chapter 3</span>
@@ -425,14 +483,20 @@
           <span class="badge">Forthcoming</span>
         </li>
       </ol>
-      <p class="toc-note">Chapter 1 is now available. Chapters 2 and 3 are forthcoming and will appear here as the textbook is developed.</p>
+      <p class="toc-note">Chapters 1 and 2 are now available. Chapter 3 is forthcoming and will appear here as the textbook is developed.</p>
     </section>
 
     <section id="simulations" aria-labelledby="lab-heading">
       <h2 class="section-title" id="lab-heading">Interactive Simulation Library</h2>
       <div class="lab-panel">
-        <p>This section is reserved for interactive computational laboratories and engineering animations. Simulation modules will be added here as the textbook develops, allowing readers to explore the dynamic behavior of mechanical and structural systems.</p>
-        <div class="lab-empty">Simulation modules will appear in this library.</div>
+        <p>This library holds interactive computational laboratories and engineering animations. Additional modules will be added as the textbook develops.</p>
+        <ul class="lab-list">
+          <li class="available">
+            <span class="lab-label">SIM-001</span>
+            <p class="lab-title"><a href="simulations/sdof_simulator_v5.html">Single-Degree-of-Freedom System</a></p>
+            <span class="badge available">Available</span>
+          </li>
+        </ul>
       </div>
     </section>
 

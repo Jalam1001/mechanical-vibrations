@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single Degree of Freedom System (SDOF)</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:24px;background:#eff3f5;color:#152b40;font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px}h2{font-size:21px}h3{font-size:17px;margin-top:18px}header small{color:#006a72;font-weight:750;letter-spacing:2px}section,article{background:white;padding:20px;border-radius:16px;margin:14px 0;min-width:0}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px solid #dce4eb}button,select,input{font:inherit;accent-color:#007688}button,select,input[type=number]{border:1px solid #b6c7d3;background:white;color:#152b40;padding:6px;border-radius:8px}button,select,input[type=range]{cursor:pointer}button{padding:7px 13px;font-weight:650}button:hover{background:#d9edf5}input[type=range]{width:100%;margin:3px 0;height:23px}input[type=number]{width:91px;text-align:right}label,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.row{flex-wrap:wrap}label{font-size:15px}#screen{background:#101e31;color:white;position:sticky;top:8px;font-variant-numeric:tabular-nums}canvas{width:100%;display:block}#model{height:166px}#plots{height:clamp(270px,39vh,400px);touch-action:pan-y;cursor:crosshair}#play{background:#65dfc4;min-width:78px;border-color:transparent}#seek{accent-color:#65dfc4}#screen small{color:#bdcddd}#screen h2{margin:0}#clock{font-weight:bold}#examples{width:100%;margin-bottom:12px}.eq{background:#edf4f7;padding:12px;border-radius:8px;line-height:1.85;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.note{color:#4a6175;font-size:14px}a{color:#006a72}#screen a{color:#82dfd0}nav{display:flex;gap:18px;font-weight:650}#steps{max-width:900px;margin:auto}#steps p{margin-top:8px}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:0}section{width:100%;margin:6px 0}body{padding:12px}article,section{padding:14px}#screen{position:static;padding:12px}#model{height:145px}button{padding:7px 9px}#screen h2{font-size:17px}}
+.substep{padding:8px 0;border-bottom:1px solid #cbdce6}#model{height:166px}
+.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:7px 18px;margin:8px 0 2px}
+.given>div{border-top:1px solid #40546b;padding-top:5px}
+.given b{font:650 14px system-ui;color:#bdcddd}
+.ic,.loads{font:17px/1.4 Cambria,Georgia,serif;font-variant-numeric:tabular-nums}
+.ic{display:grid;grid-template-columns:1fr 1.12fr;gap:0 4px}
+.ic span:nth-child(-n+2){color:#83d5ff}.ic span:nth-child(n+3){color:#ffc18e}.loads{color:#7be5ce}
+@media(max-width:380px){.ic,.loads{font-size:15px}}
+footer{border-top:1px solid #cad8e0;margin-top:22px}
+.eq b{color:#075a70}nav{flex-wrap:wrap}
+
+.theory-panel{background:#1e293b;color:#f8fafc;padding:22px;border:1px solid #334155}.theory-panel h2{border-bottom:1px solid #40546b;padding-bottom:12px}.theory-content{display:grid;gap:8px}.theory-block h3{color:#a5b4fc;margin:12px 0 6px}.theory-block ul{list-style:none;padding:0;margin:0}.theory-block li,.theory-block p{color:#cbd5e1;margin:4px 0}.theory-block strong{color:#f8fafc}.theory-block .math{color:#67d4fa;font:italic 1.15em Cambria,Georgia,serif}.theory-footer{background:#334155;border-left:4px solid #34d399;border-radius:6px;padding:12px;margin-top:16px;color:#dbeafe}.theory-footer strong{color:#6ee7b7}
+</style><header><small>MECHANICAL VIBRATIONS · SIM-001</small><h1>Single Degree of Freedom System (SDOF)</h1><p>A block slides on a frictionless horizontal guide, connected to a fixed wall by a linear spring and viscous damper. Rightward displacement from equilibrium is positive.</p><nav><a href="#controls">Inputs</a><a href="#screen">Motion &amp; plots</a><a href="#work">Calculations</a></nav></header><section class="theory-panel">
+            <h2>Theory & Guide</h2>
+            <div class="theory-content">
+                <div class="theory-block">
+                    <h3>System Parameters</h3>
+                    <ul>
+                        <li><strong>m (Mass):</strong> Inertia of the system (kg).</li>
+                        <li><strong>k (Stiffness):</strong> Resistance to deformation (N/m).</li>
+                        <li><strong>c (Damping):</strong> Viscous damping coefficient (N·s/m).</li>
+                    </ul>
+                </div>
+                <div class="theory-block">
+                    <h3>Forcing</h3>
+                    <ul>
+                        <li><strong>F₀ (Amplitude):</strong> Magnitude of external force (N).</li>
+                        <li><strong>p (Frequency):</strong> Angular frequency of external force (rad/s).</li>
+                    </ul>
+                </div>
+                <div class="theory-block">
+                    <h3>Fundamental Equations</h3>
+                    <p>Natural Frequency: <span class="math">ωₙ = √(k/m)</span></p>
+                    <p>Damping Ratio: <span class="math">ζ = c / (2√(km))</span></p>
+                </div>
+                <div class="theory-block">
+                    <h3>Damping Regimes</h3>
+                    <ul>
+                        <li><strong>Undamped (ζ = 0):</strong> Oscillates without amplitude decay.</li>
+<li><strong>Underdamped (0 < ζ < 1):</strong> Oscillates with decaying amplitude.</li>
+                        <li><strong>Critically Damped (ζ = 1):</strong> Fastest return to equilibrium without
+                            oscillation.</li>
+                        <li><strong>Overdamped (ζ > 1):</strong> Slow return to equilibrium without oscillation.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="theory-footer">
+                <strong>Simulation Tip:</strong> For <em>Free Vibration</em>, set <strong>F₀ = 0</strong> and adjust
+                Initial Displacement (<strong>u₀</strong>) or Velocity (<strong>v₀</strong>).
+            </div>
+        </section><article><details open style="border:0"><summary>How the system works</summary><p>The spring opposes displacement and the damper opposes velocity. The applied force is F(t) = F₀ sin(pt), where p is angular frequency in rad/s. Set F₀ to zero for free vibration.</p><canvas id="diagram" style="height:155px;background:#101e31;border-radius:12px"></canvas><small>Reference configuration. Positive force points right.</small></details></article><main><section id="controls"><h2>System inputs</h2><select id="examples"><option>Undamped free vibration</option><option>Damped release</option><option>Critical damping</option><option>Overdamped release</option><option>Harmonic forcing (original)</option><option>Undamped resonance</option><option disabled>Custom values</option></select><p class="note">Open a group to slide or type values. Edits pause motion and reset time to zero.</p><div id="groups"></div><a href="#screen">View motion ↓</a></section><section id="screen"><div class="row"><h2>System motion</h2><span id="clock"></span></div><div id="initial"></div><div class="given" id="given"></div><canvas id="model" aria-label="Animated mass, spring and damper"></canvas><div class="row"><button id="play">Start</button><button id="stop">Stop</button><button id="step">+ Δt</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></div><input id="seek" type="range" min="0" step="1" value="0" aria-label="Simulation time"><canvas id="plots" aria-label="Displacement and velocity plots"></canvas><small>Blue = displacement · Green = applied force arrow · Dashed mark = equilibrium. Arrow inside mass shows velocity direction. Travel is automatically scaled. Tap a plot to inspect time.</small><div><a href="#controls">Inputs</a> &nbsp; <a href="#work">Calculations ↓</a></div></section></main><article id="work"><div id="steps"><h2>Step-by-step calculation</h2><p>Calculations use SI units. Plots display mm and mm/s.</p><h3>1 · Given values and governing equation</h3><div class="eq" id="fixed"></div><h3>2 · Natural frequency and damping</h3><div class="eq" id="properties"></div><h3>3 · Initial state and first-order equations</h3><div class="eq" id="startstate"></div><h3>4 · Inspect forces and acceleration</h3><input id="inspect" type="range" min="0" step="1" aria-label="Calculation time"><div class="row"><button id="first">First step</button><button id="prev">− Δt</button><button id="next">+ Δt</button><button id="end">Final time</button></div><div class="eq" id="instant"></div><h3>5 · Classical fourth-order Runge–Kutta integration</h3><p>For y = (x,v), g(t,y) = (v,a), evaluate four slopes at the start, twice at the midpoint and at the end of each interval h = 0.001 s.</p><div class="eq">S₁ = g(t,y)<br>S₂ = g(t+h/2,y+hS₁/2)<br>S₃ = g(t+h/2,y+hS₂/2)<br>S₄ = g(t+h,y+hS₃)<br>y(t+h) ≈ y(t)+h(S₁+2S₂+2S₃+S₄)/6</div><div class="eq" id="stages"></div><h3>6 · Combine slopes</h3><div class="eq" id="weighted"></div><button id="advance">Advance one step</button><h3>7 · Response and verification</h3><div id="result"></div><p class="note">Linear spring, viscous damping, unrestricted travel. Drawing is not to physical scale.</p><footer><h3>Reference</h3><p>Driscoll and Braun, <i>Fundamentals of Numerical Computation</i>, <a href="https://fncbook.com/rk/">Runge–Kutta methods</a>.</p></footer></div></article><script>const $=id=>document.getElementById(id),h=.001,blue='#62caff',green='#65dfc4',light='#dce8f6',dim='#aabed4',panel='#101e31';
+const specs=[['Mass & spring',['m · kg',.5,5,.1,1],['k · N/m',20,800,10,100]],['Viscous damping',['c · N·s/m',0,60,.5,5]],['Initial conditions',['x₀ · mm',-5000,5000,1,0],['v₀ · mm/s',-10000,10000,1,0]],['Sinusoidal force',['F₀ · N',0,80,1,10],['p · rad/s',.5,20,.5,5]],['Simulation duration',['Duration · s',2,60,1,10]]];
+let inputs=[],p,Y,n,i=0,run=false,pos=0,last=0,peak,limits,cache=document.createElement('canvas');const fmt=(x,d=5)=>String(+x.toPrecision(d)),vec=a=>'('+a.map(x=>fmt(x,8)).join(', ')+')';
+for(const [name,...items] of specs){let box=document.createElement('details');box.innerHTML='<summary>'+name+'</summary>';$('groups').append(box);for(const [label,min,max,inc,v] of items){let el=document.createElement('div'),attrs=` min="${min}" max="${max}" step="${inc}" value="${v}"`;el.innerHTML='<label>'+label+'<input type="number"'+attrs+'></label><input type="range" aria-label="'+label+'"'+attrs+'>';box.append(el);let [num,r]=el.querySelectorAll('input');inputs.push([num,r]);r.oninput=()=>{num.value=r.value;$('examples').selectedIndex=6;solve()};num.onchange=()=>{let old=r.value;if(Number.isFinite(num.valueAsNumber))r.value=num.value;num.value=r.value;if(old!==r.value)r.oninput()};num.onkeydown=e=>{if(e.key==='Enter')num.blur()}}}
+const presets=[[1,100,0,30,0,0,5,10],[1,100,5,30,0,0,5,10],[1,100,20,30,0,0,5,10],[1,100,40,30,0,0,5,10],[1,100,5,0,0,10,5,10],[1,100,0,0,0,10,10,10]];
+$('examples').onchange=()=>{let a=presets[$('examples').selectedIndex];if(a){inputs.forEach(([x,r],j)=>x.value=r.value=a[j]);solve()}};
+function force(t){return p[5]*Math.sin(p[6]*t)}function g(t,y){return [y[1],(force(t)-p[2]*y[1]-p[1]*y[0])/p[0]]}function rk(t,y,show=false){let add=(s,b)=>y.map((v,j)=>v+b*s[j]),a=g(t,y),b=g(t+h/2,add(a,h/2)),c=g(t+h/2,add(b,h/2)),d=g(t+h,add(c,h));return show?[a,b,c,d]:y.map((v,j)=>v+h*(a[j]+2*b[j]+2*c[j]+d[j])/6)}
+function solve(){pause();p=inputs.map(([x,r])=>+r.value);let [m,k,c,x,v,A,B,T]=p,o=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),reg=c===0?'Undamped':Math.abs(z-1)<1e-10?'Critically damped':z<1?'Underdamped':'Overdamped';n=Math.round(T/h);Y=[[x/1000,v/1000]];peak=[0,0];for(let j=0;j<=n;j++){if(j<n)Y.push(rk(j*h,Y[j]));for(let q=0;q<2;q++)peak[q]=Math.max(peak[q],Math.abs(Y[j][q]))}limits=peak.map(v=>v?1.1*v*1000:1);i=pos=0;$('seek').max=$('inspect').max=n;$('initial').textContent=reg+' · '+(A?'Forced':'Free')+' vibration';$('given').innerHTML=`<div><b>System parameters</b><div class="loads">m = ${m} kg · k = ${k} N/m<br>c = ${c} N·s/m<br>ωₙ = ${fmt(o)} rad/s (${fmt(o/(2*Math.PI))} Hz)</div></div><div><b>Initial conditions</b><div class="ic">x(0) = ${x} mm<br>v(0) = ${v} mm/s</div></div><div><b>Applied force · t in seconds</b><div class="loads">F(t) = ${A} sin(${B}t) N</div></div>`;$('fixed').innerHTML=`m = ${m} kg · k = ${k} N/m · c = ${c} N·s/m<br>x(0) = ${x} mm · v(0) = ${v} mm/s<br>${m}ẍ + ${c}ẋ + ${k}x = ${A} sin(${B}t)<br>Duration ${T} s · ${n} steps`;$('properties').innerHTML=`ωₙ = √(k/m) = ${fmt(o)} rad/s (${fmt(o/(2*Math.PI))} Hz)<br>ζ = c/(2√(km)) = ${fmt(z)} · ${reg}`;$('startstate').innerHTML=`y₀ = ${vec(Y[0])}<br>dx/dt = v<br>dv/dt = [F(t) − cv − kx]/m<br>a(0) = ${fmt(g(0,Y[0])[1])} m/s²`;$('result').innerHTML=`<div class="eq">Final x = ${fmt(Y[n][0]*1000)} mm · v = ${fmt(Y[n][1]*1000)} mm/s<br>Peak |x| = ${fmt(peak[0]*1000)} mm · |v| = ${fmt(peak[1]*1000)} mm/s</div>`;if(!A&&!c){let err=0;for(let j=0;j<=n;j++){let t=j*h;err=Math.max(err,Math.abs(Y[j][0]-(x*Math.cos(o*t)+v/o*Math.sin(o*t))/1000))}$('result').innerHTML+=`<p>Independent undamped free-vibration check: x(t) = x₀ cos(ωₙt) + (v₀/ωₙ) sin(ωₙt). Maximum displacement error: ${fmt(err,4)} m.</p>`}resize()}
+function work(){let t=i*h,y=Y[i],S=rk(Math.min(i,n-1)*h,Y[Math.min(i,n-1)],true),j=Math.min(i,n-1);$('inspect').value=i;$('prev').disabled=!i;$('next').disabled=$('step').disabled=$('advance').disabled=i===n;$('instant').innerHTML=`t = ${t.toFixed(3)} s · y = ${vec(y)}<br>F = ${fmt(force(t))} N · spring = ${fmt(-p[1]*y[0])} N · damper = ${fmt(-p[2]*y[1])} N<br>a = ${fmt(g(t,y)[1])} m/s²`;$('stages').innerHTML=`Step ${j+1} · ${(j*h).toFixed(3)} s<br>`+S.map((s,k)=>`S${k+1} = ${vec(s)}`).join('<br>');$('weighted').innerHTML=`Starting state ${vec(Y[j])}<br>Increment ${vec(Y[j+1].map((v,k)=>v-Y[j][k]))}<br>Next state ${vec(Y[j+1])}`}
+let ctx,w,H,dpr;
+function use(el,reset=false,ref=el){
+ w=ref.clientWidth;H=ref.clientHeight;dpr=Math.min(3,window.devicePixelRatio||1);
+ if(reset){el.width=Math.round(w*dpr);el.height=Math.round(H*dpr)}
+ ctx=el.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,H)}
+function path(points,color=light,size=2){ctx.beginPath();points.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineJoin='round';ctx.stroke()}
+function line(x,y,X,Y,c,s){path([[x,y],[X,Y]],c,s)}
+function label(x,y,t,c=light,size=14,align='center',max=w){ctx.font='600 '+size+'px DejaVu Sans, Arial, sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(t,x,y,max)}
+function model(ref){
+ use($(ref?'diagram':'model'));if(!w)return;
+ let y=ref?H*.56:80,r=Math.min(w*.10,55),e=w*.64,x=e+(ref?0:w*.17*Y[i][0]/(peak[0]||1)),a=w*.06,b=x-r,L=b-a,z=y-13,mid=(a+b)/2;
+ line(a,y-33,a,y+30);line(a,y+30,w*.97,y+30,dim);
+ for(let k=-30;k<30;k+=8)line(a-7,y+k+6,a,y+k,dim,1);
+ // Same engineering zigzag spring convention as the two-mass lab.
+ let pts=[[a,z],[a+.14*L,z]];
+ for(let k=0;k<10;k++)pts.push([a+(.14+.072*(k+.5))*L,z+(k%2?6:-6)]);
+ path([...pts,[b-.14*L,z],[b,z]],light,1.7);
+ label(mid,y-40,'k = '+p[1]+' N/m',light,14,'center',Math.max(70,L));
+ z=y+12;let R=Math.min(w*.029,18),dc=ref||p[2]?light:'#71849a';
+ line(a,z,mid-R,z,dc);path([[mid+R,z-7],[mid-R,z-7],[mid-R,z+7],[mid+R,z+7]],dc);line(mid,z-5,mid,z+5,dc);line(mid,z,b,z,dc);
+ label(mid,y+49,'c = '+p[2]+' N·s/m',dc,14,'center',Math.max(70,L));
+ if(!ref){ctx.setLineDash([4,4]);line(e,y-32,e,y+39,blue,1.5);ctx.setLineDash([])}
+ ctx.fillStyle=blue;ctx.fillRect(x-r,y-29,2*r,58);label(x,y-17,'m',panel,19);label(x,y+15,p[0]+' kg',panel,12,'center',2*r-3);line(x,y+23,x,y+29,panel,2);
+ function arrow(y0,val,len,ink){if(Math.abs(val)<1e-9){ctx.beginPath();ctx.arc(x,y0,2.8,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();return}let d=Math.sign(val),tip=x+d*len/2,back=tip-d*Math.min(7,len*.38);line(x-d*len/2,y0,tip,y0,ink,2.7);path([[back,y0-4],[tip,y0],[back,y0+4]],ink,2.7)}
+ if(!ref)arrow(y,Y[i][1],Math.min(42,r*1.4),panel);
+ let f=ref?1:force(i*h);arrow(y-(ref?48:65),f,ref?w*.105:Math.max(15,w*.14*Math.abs(f)/(p[5]||1)),green);if(ref)label(e,12,'F(t)',green,14);
+}
+const left=55,span=()=>w-left-14,px=j=>left+span()*j/n,py=(q,v)=>H*q/2+H/4+3-(H/4-32)*v/limits[q];function charts(){use(cache,true,$('plots'));for(let q=0;q<2;q++){for(let k=-1;k<=1;k++){let v=k*limits[q],y=py(q,v);line(left,y,px(n),y,k?'#34465d':'#63768d',1);label(left-6,y,fmt(v,3),dim,11,'right',48)}for(let k=0;k<=4;k++){let x=px(k*n/4);line(x,py(q,limits[q]),x,py(q,-limits[q]),'#34465d',1);label(x,(q+1)*H/2-12,fmt(k*n*h/4)+' s',dim,11,k===4?'right':'center')}path(Y.map((v,j)=>[px(j),py(q,v[q]*1000)]),q?green:blue,1.7)}}function draw(){$('seek').value=i;$('clock').textContent=(i*h).toFixed(3)+' / '+p[7]+' s';model(false);use($('plots'));ctx.drawImage(cache,0,0,w,H);for(let q=0;q<2;q++){let x=px(i),v=Y[i][q]*1000;label(2,q*H/2+13,q?'Velocity (mm/s)':'Displacement (mm)',light,13,'left',w*.6);label(w*.82,q*H/2+13,fmt(v,4),q?green:blue,13);line(x,py(q,limits[q])-5,x,py(q,-limits[q])+5,light,1);ctx.beginPath();ctx.arc(x,py(q,v),4,0,Math.PI*2);ctx.fillStyle=q?green:blue;ctx.fill()}work()}function resize(){for(let id of ['diagram','plots','model'])use($(id),true);model(true);charts();draw()}
+let frame;
+function pause(){run=false;cancelAnimationFrame(frame);$('play').textContent='Start'}
+function jump(j){pause();pos=i=Math.max(0,Math.min(n,Math.round(j)));draw()}
+function tick(t){
+ if(!run)return;
+ pos=Math.min(n,pos+Math.max(0,t-last)*Number($('speed').value)/(1000*h));last=t;
+ i=Math.floor(pos);draw();if(i===n)pause();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{for(const [num,r] of inputs)if(num.value!==r.value)num.onchange();if(run)return pause();if(i===n)jump(0);run=true;$('play').textContent='Pause';last=performance.now();frame=requestAnimationFrame(tick)};
+$('stop').onclick=()=>jump(0);$('seek').oninput=e=>jump(+e.target.value);
+$('advance').onclick=$('step').onclick=()=>jump(i+1);
+$('plots').onclick=e=>jump((e.clientX-$('plots').getBoundingClientRect().left-left)/span()*n);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('inspect').oninput=$('seek').oninput;$('first').onclick=()=>jump(0);$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1);$('end').onclick=()=>jump(n);
+window.onresize=resize;$('diagram').closest('details').ontoggle=resize;$('examples').selectedIndex=1;$('examples').onchange();</script></html>
