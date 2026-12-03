@@ -270,6 +270,32 @@
       white-space: nowrap;
     }
 
+    .toc .chap-title a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.14em;
+      border-radius: 2px;
+    }
+    .toc .chap-title a:hover {
+      color: var(--copper);
+      text-decoration: underline;
+    }
+    .toc .chap-title a:focus-visible {
+      color: var(--copper);
+      outline: 2px solid var(--copper-bright);
+      outline-offset: 3px;
+    }
+
+    .badge.available {
+      background: var(--navy);
+      color: var(--paper-elevated);
+      border-color: var(--navy);
+    }
+
+    .toc li.available .chap-label {
+      color: var(--navy);
+    }
+
     .toc-note {
       margin: 1.15rem 0 0;
       font-family: var(--sans);
@@ -383,10 +409,10 @@
     <section id="contents" aria-labelledby="toc-heading">
       <h2 class="section-title" id="toc-heading">Table of Contents</h2>
       <ol class="toc">
-        <li>
+        <li class="available">
           <span class="chap-label">Chapter 1</span>
-          <p class="chap-title">Introduction to Mechanical Vibrations</p>
-          <span class="badge">Forthcoming</span>
+          <p class="chap-title"><a href="chapters/01-introduction.html">Introduction to Mechanical Vibrations</a></p>
+          <span class="badge available">Available</span>
         </li>
         <li>
           <span class="chap-label">Chapter 2</span>
@@ -399,7 +425,7 @@
           <span class="badge">Forthcoming</span>
         </li>
       </ol>
-      <p class="toc-note">These chapters are forthcoming. Their contents will appear here as the textbook is developed.</p>
+      <p class="toc-note">Chapter 1 is now available. Chapters 2 and 3 are forthcoming and will appear here as the textbook is developed.</p>
     </section>
 
     <section id="simulations" aria-labelledby="lab-heading">
