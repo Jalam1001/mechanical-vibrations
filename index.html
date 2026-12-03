@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanical Vibrations — From Physical Systems to Equations and Interactive Simulations</title>
+  <meta name="description" content="This interactive engineering textbook develops the fundamental principles of mechanical vibrations, beginning with physical systems, structural idealization and mathematical modeling. Classical engineering theory is integrated with interactive computational simulations, allowing readers to explore the dynamic behavior of mechanical and structural systems.">
+  <meta name="author" content="Javed Alam">
+  <link rel="canonical" href="https://jalam1001.github.io/mechanical-vibrations/">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Mechanical Vibrations">
+  <meta property="og:description" content="This interactive engineering textbook develops the fundamental principles of mechanical vibrations, beginning with physical systems, structural idealization and mathematical modeling. Classical engineering theory is integrated with interactive computational simulations, allowing readers to explore the dynamic behavior of mechanical and structural systems.">
+  <meta property="og:url" content="https://jalam1001.github.io/mechanical-vibrations/">
+  <meta name="theme-color" content="#f3eee6">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%2312263a%22/%3E %3Cpath d=%22M 6.00,32.00 L 6.83,24.33 L 7.65,18.61 L 8.48,15.85 L 9.30,16.44 L 10.13,20.07 L 10.95,25.86 L 11.78,32.53 L 12.60,38.73 L 13.43,43.24 L 14.25,45.28 L 15.08,44.59 L 15.90,41.44 L 16.73,36.60 L 17.56,31.13 L 18.38,26.14 L 19.21,22.58 L 20.03,21.09 L 20.86,21.83 L 21.68,24.55 L 22.51,28.58 L 23.33,33.06 L 24.16,37.08 L 24.98,39.88 L 25.81,40.95 L 26.63,40.20 L 27.46,37.87 L 28.29,34.51 L 29.11,30.84 L 29.94,27.61 L 30.76,25.43 L 31.59,24.66 L 32.41,25.39 L 33.24,27.39 L 34.06,30.18 L 34.89,33.18 L 35.71,35.77 L 36.54,37.48 L 37.37,38.00 L 38.19,37.31 L 39.02,35.61 L 39.84,33.29 L 40.67,30.85 L 41.49,28.77 L 42.32,27.44 L 43.14,27.09 L 43.97,27.73 L 44.79,29.18 L 45.62,31.10 L 46.44,33.10 L 47.27,34.76 L 48.10,35.78 L 48.92,36.00 L 49.75,35.42 L 50.57,34.19 L 51.40,32.60 L 52.22,30.98 L 53.05,29.65 L 53.87,28.86 L 54.70,28.74 L 55.52,29.26 L 56.35,30.30 L 57.17,31.62 L 58.00,32.93%22 fill=%22none%22 stroke=%22%23c4894a%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee6;
+      --paper-elevated: #f8f4ed;
+      --paper-inset: #ece6db;
+      --ink: #1a2330;
+      --ink-soft: #3e4a58;
+      --navy: #12263a;
+      --navy-mid: #1c3a56;
+      --copper: #9a6b3f;
+      --copper-bright: #c4894a;
+      --rule: #d6ccbe;
+      --rule-strong: #c4b6a4;
+      --badge-bg: #e8dfd2;
+      --badge-ink: #6d4e2e;
+      --shadow: 0 1px 0 rgba(18, 38, 58, 0.04);
+      --measure: 44rem;
+      --display: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", serif;
+      --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --sans: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 420px at 50% -80px, rgba(196, 137, 74, 0.07), transparent 60%),
+        var(--paper);
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--navy-mid);
+      text-underline-offset: 0.18em;
+    }
+    a:hover { color: var(--copper); }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      z-index: 10;
+      background: var(--navy);
+      color: var(--paper);
+      padding: 0.5rem 0.85rem;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    .page {
+      width: min(var(--measure), calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 3.5rem;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .wordmark {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .wordmark:hover { color: var(--copper); }
+
+    .masthead-meta {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    header.hero {
+      padding: 3rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .kicker {
+      margin: 0 0 1.15rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+
+    .title {
+      margin: 0;
+      color: var(--navy);
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(2.55rem, 8.2vw, 4.35rem);
+      line-height: 0.95;
+      letter-spacing: -0.018em;
+    }
+
+    .subtitle {
+      margin: 1.05rem auto 0;
+      max-width: 28rem;
+      color: var(--navy-mid);
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      line-height: 1.35;
+    }
+
+    .byline {
+      margin: 1.35rem 0 0;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+    .byline .name {
+      color: var(--navy);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .oscillator {
+      display: block;
+      width: min(36rem, 100%);
+      height: auto;
+      margin: 1.75rem auto 0;
+      color: var(--navy);
+      overflow: visible;
+    }
+    .oscillator .axis {
+      stroke: var(--rule-strong);
+      stroke-width: 1;
+    }
+    .oscillator .envelope {
+      fill: none;
+      stroke: var(--copper);
+      stroke-width: 0.9;
+      stroke-dasharray: 3 5;
+      opacity: 0.55;
+    }
+    .oscillator .wave {
+      fill: none;
+      stroke: var(--navy);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .lede {
+      margin: 1.85rem auto 0;
+      max-width: 40rem;
+      text-align: left;
+      color: var(--ink);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    section {
+      margin-top: 2.75rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2.section-title {
+      margin: 0 0 1.35rem;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.85rem 1.1rem;
+      align-items: baseline;
+      padding: 1.05rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .toc li:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .toc .chap-label {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper);
+      white-space: nowrap;
+    }
+
+    .toc .chap-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: center;
+      padding: 0.22rem 0.55rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .toc-note {
+      margin: 1.15rem 0 0;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .lab-panel {
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.4rem 1.55rem;
+    }
+
+    .lab-panel p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .lab-empty {
+      margin-top: 1.15rem;
+      padding: 1.35rem 1rem;
+      border: 1px dashed var(--rule-strong);
+      border-radius: 3px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 7px,
+          rgba(154, 107, 63, 0.04) 7px,
+          rgba(154, 107, 63, 0.04) 8px
+        );
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    footer.site {
+      margin-top: 3rem;
+      padding-top: 1.35rem;
+      border-top: 2px solid var(--navy);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    footer.site p { margin: 0 0 0.4rem; }
+    footer.site p:last-child { margin-bottom: 0; }
+    footer.site strong { color: var(--navy); font-weight: 650; }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 2rem, var(--measure));
+        padding-top: 1.5rem;
+      }
+      header.hero { padding: 2.15rem 0 1.75rem; }
+      .toc li {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "label badge"
+          "title title";
+        gap: 0.35rem 0.75rem;
+        padding: 1rem 0;
+      }
+      .toc .chap-label { grid-area: label; }
+      .toc .chap-title { grid-area: title; font-size: 1.18rem; }
+      .badge { grid-area: badge; }
+      .lede { font-size: 1.04rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .skip { display: none; }
+      a { color: inherit; text-decoration: none; }
+      .lab-panel, .lab-empty { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contents">Skip to table of contents</a>
+  <div class="page">
+    <div class="masthead">
+      <a class="wordmark" href="./">Mechanical Vibrations</a>
+      <span class="masthead-meta">Engineering Textbook</span>
+    </div>
+
+    <header class="hero">
+      <p class="kicker">An Interactive Engineering Textbook</p>
+      <h1 class="title">Mechanical Vibrations</h1>
+      <p class="subtitle">From Physical Systems to Equations and Interactive Simulations</p>
+      <p class="byline"><span class="name">Javed Alam</span></p>
+
+      <svg class="oscillator" viewBox="0 0 720 96" role="img" aria-label="Decorative motif of a damped harmonic oscillator">
+        <line class="axis" x1="0" y1="48" x2="720" y2="48" />
+        <path class="envelope" d="M 0.00,12.00 L 2.00,12.23 L 4.00,12.45 L 6.00,12.67 L 8.00,12.90 L 10.00,13.12 L 12.00,13.34 L 14.00,13.55 L 16.00,13.77 L 18.00,13.98 L 20.00,14.20 L 22.00,14.41 L 24.00,14.62 L 26.00,14.83 L 28.00,15.04 L 30.00,15.25 L 32.00,15.45 L 34.00,15.66 L 36.00,15.86 L 38.00,16.06 L 40.00,16.26 L 42.00,16.46 L 44.00,16.66 L 46.00,16.86 L 48.00,17.05 L 50.00,17.25 L 52.00,17.44 L 54.00,17.63 L 56.00,17.82 L 58.00,18.01 L 60.00,18.20 L 62.00,18.39 L 64.00,18.57 L 66.00,18.76 L 68.00,18.94 L 70.00,19.12 L 72.00,19.31 L 74.00,19.49 L 76.00,19.66 L 78.00,19.84 L 80.00,20.02 L 82.00,20.19 L 84.00,20.37 L 86.00,20.54 L 88.00,20.72 L 90.00,20.89 L 92.00,21.06 L 94.00,21.23 L 96.00,21.39 L 98.00,21.56 L 100.00,21.73 L 102.00,21.89 L 104.00,22.06 L 106.00,22.22 L 108.00,22.38 L 110.00,22.54 L 112.00,22.70 L 114.00,22.86 L 116.00,23.02 L 118.00,23.18 L 120.00,23.33 L 122.00,23.49 L 124.00,23.64 L 126.00,23.79 L 128.00,23.95 L 130.00,24.10 L 132.00,24.25 L 134.00,24.40 L 136.00,24.54 L 138.00,24.69 L 140.00,24.84 L 142.00,24.98 L 144.00,25.13 L 146.00,25.27 L 148.00,25.41 L 150.00,25.56 L 152.00,25.70 L 154.00,25.84 L 156.00,25.98 L 158.00,26.11 L 160.00,26.25 L 162.00,26.39 L 164.00,26.52 L 166.00,26.66 L 168.00,26.79 L 170.00,26.93 L 172.00,27.06 L 174.00,27.19 L 176.00,27.32 L 178.00,27.45 L 180.00,27.58 L 182.00,27.71 L 184.00,27.84 L 186.00,27.96 L 188.00,28.09 L 190.00,28.21 L 192.00,28.34 L 194.00,28.46 L 196.00,28.58 L 198.00,28.71 L 200.00,28.83 L 202.00,28.95 L 204.00,29.07 L 206.00,29.19 L 208.00,29.30 L 210.00,29.42 L 212.00,29.54 L 214.00,29.65 L 216.00,29.77 L 218.00,29.88 L 220.00,30.00 L 222.00,30.11 L 224.00,30.22 L 226.00,30.33 L 228.00,30.45 L 230.00,30.56 L 232.00,30.67 L 234.00,30.77 L 236.00,30.88 L 238.00,30.99 L 240.00,31.10 L 242.00,31.20 L 244.00,31.31 L 246.00,31.41 L 248.00,31.52 L 250.00,31.62 L 252.00,31.72 L 254.00,31.83 L 256.00,31.93 L 258.00,32.03 L 260.00,32.13 L 262.00,32.23 L 264.00,32.33 L 266.00,32.43 L 268.00,32.52 L 270.00,32.62 L 272.00,32.72 L 274.00,32.81 L 276.00,32.91 L 278.00,33.00 L 280.00,33.10 L 282.00,33.19 L 284.00,33.28 L 286.00,33.38 L 288.00,33.47 L 290.00,33.56 L 292.00,33.65 L 294.00,33.74 L 296.00,33.83 L 298.00,33.92 L 300.00,34.01 L 302.00,34.10 L 304.00,34.18 L 306.00,34.27 L 308.00,34.36 L 310.00,34.44 L 312.00,34.53 L 314.00,34.61 L 316.00,34.70 L 318.00,34.78 L 320.00,34.86 L 322.00,34.94 L 324.00,35.03 L 326.00,35.11 L 328.00,35.19 L 330.00,35.27 L 332.00,35.35 L 334.00,35.43 L 336.00,35.51 L 338.00,35.59 L 340.00,35.66 L 342.00,35.74 L 344.00,35.82 L 346.00,35.89 L 348.00,35.97 L 350.00,36.05 L 352.00,36.12 L 354.00,36.20 L 356.00,36.27 L 358.00,36.34 L 360.00,36.42 L 362.00,36.49 L 364.00,36.56 L 366.00,36.63 L 368.00,36.71 L 370.00,36.78 L 372.00,36.85 L 374.00,36.92 L 376.00,36.99 L 378.00,37.06 L 380.00,37.12 L 382.00,37.19 L 384.00,37.26 L 386.00,37.33 L 388.00,37.40 L 390.00,37.46 L 392.00,37.53 L 394.00,37.59 L 396.00,37.66 L 398.00,37.72 L 400.00,37.79 L 402.00,37.85 L 404.00,37.92 L 406.00,37.98 L 408.00,38.04 L 410.00,38.11 L 412.00,38.17 L 414.00,38.23 L 416.00,38.29 L 418.00,38.35 L 420.00,38.41 L 422.00,38.47 L 424.00,38.53 L 426.00,38.59 L 428.00,38.65 L 430.00,38.71 L 432.00,38.77 L 434.00,38.83 L 436.00,38.88 L 438.00,38.94 L 440.00,39.00 L 442.00,39.05 L 444.00,39.11 L 446.00,39.17 L 448.00,39.22 L 450.00,39.28 L 452.00,39.33 L 454.00,39.39 L 456.00,39.44 L 458.00,39.49 L 460.00,39.55 L 462.00,39.60 L 464.00,39.65 L 466.00,39.71 L 468.00,39.76 L 470.00,39.81 L 472.00,39.86 L 474.00,39.91 L 476.00,39.96 L 478.00,40.01 L 480.00,40.06 L 482.00,40.11 L 484.00,40.16 L 486.00,40.21 L 488.00,40.26 L 490.00,40.31 L 492.00,40.36 L 494.00,40.41 L 496.00,40.45 L 498.00,40.50 L 500.00,40.55 L 502.00,40.59 L 504.00,40.64 L 506.00,40.69 L 508.00,40.73 L 510.00,40.78 L 512.00,40.82 L 514.00,40.87 L 516.00,40.91 L 518.00,40.96 L 520.00,41.00 L 522.00,41.05 L 524.00,41.09 L 526.00,41.13 L 528.00,41.18 L 530.00,41.22 L 532.00,41.26 L 534.00,41.30 L 536.00,41.35 L 538.00,41.39 L 540.00,41.43 L 542.00,41.47 L 544.00,41.51 L 546.00,41.55 L 548.00,41.59 L 550.00,41.63 L 552.00,41.67 L 554.00,41.71 L 556.00,41.75 L 558.00,41.79 L 560.00,41.83 L 562.00,41.87 L 564.00,41.91 L 566.00,41.95 L 568.00,41.98 L 570.00,42.02 L 572.00,42.06 L 574.00,42.10 L 576.00,42.13 L 578.00,42.17 L 580.00,42.21 L 582.00,42.24 L 584.00,42.28 L 586.00,42.32 L 588.00,42.35 L 590.00,42.39 L 592.00,42.42 L 594.00,42.46 L 596.00,42.49 L 598.00,42.53 L 600.00,42.56 L 602.00,42.60 L 604.00,42.63 L 606.00,42.66 L 608.00,42.70 L 610.00,42.73 L 612.00,42.76 L 614.00,42.80 L 616.00,42.83 L 618.00,42.86 L 620.00,42.89 L 622.00,42.93 L 624.00,42.96 L 626.00,42.99 L 628.00,43.02 L 630.00,43.05 L 632.00,43.08 L 634.00,43.11 L 636.00,43.14 L 638.00,43.17 L 640.00,43.21 L 642.00,43.24 L 644.00,43.27 L 646.00,43.30 L 648.00,43.32 L 650.00,43.35 L 652.00,43.38 L 654.00,43.41 L 656.00,43.44 L 658.00,43.47 L 660.00,43.50 L 662.00,43.53 L 664.00,43.55 L 666.00,43.58 L 668.00,43.61 L 670.00,43.64 L 672.00,43.67 L 674.00,43.69 L 676.00,43.72 L 678.00,43.75 L 680.00,43.77 L 682.00,43.80 L 684.00,43.83 L 686.00,43.85 L 688.00,43.88 L 690.00,43.90 L 692.00,43.93 L 694.00,43.96 L 696.00,43.98 L 698.00,44.01 L 700.00,44.03 L 702.00,44.06 L 704.00,44.08 L 706.00,44.11 L 708.00,44.13 L 710.00,44.15 L 712.00,44.18 L 714.00,44.20 L 716.00,44.23 L 718.00,44.25 L 720.00,44.27" />
+        <path class="envelope" d="M 0.00,84.00 L 2.00,83.77 L 4.00,83.55 L 6.00,83.33 L 8.00,83.10 L 10.00,82.88 L 12.00,82.66 L 14.00,82.45 L 16.00,82.23 L 18.00,82.02 L 20.00,81.80 L 22.00,81.59 L 24.00,81.38 L 26.00,81.17 L 28.00,80.96 L 30.00,80.75 L 32.00,80.55 L 34.00,80.34 L 36.00,80.14 L 38.00,79.94 L 40.00,79.74 L 42.00,79.54 L 44.00,79.34 L 46.00,79.14 L 48.00,78.95 L 50.00,78.75 L 52.00,78.56 L 54.00,78.37 L 56.00,78.18 L 58.00,77.99 L 60.00,77.80 L 62.00,77.61 L 64.00,77.43 L 66.00,77.24 L 68.00,77.06 L 70.00,76.88 L 72.00,76.69 L 74.00,76.51 L 76.00,76.34 L 78.00,76.16 L 80.00,75.98 L 82.00,75.81 L 84.00,75.63 L 86.00,75.46 L 88.00,75.28 L 90.00,75.11 L 92.00,74.94 L 94.00,74.77 L 96.00,74.61 L 98.00,74.44 L 100.00,74.27 L 102.00,74.11 L 104.00,73.94 L 106.00,73.78 L 108.00,73.62 L 110.00,73.46 L 112.00,73.30 L 114.00,73.14 L 116.00,72.98 L 118.00,72.82 L 120.00,72.67 L 122.00,72.51 L 124.00,72.36 L 126.00,72.21 L 128.00,72.05 L 130.00,71.90 L 132.00,71.75 L 134.00,71.60 L 136.00,71.46 L 138.00,71.31 L 140.00,71.16 L 142.00,71.02 L 144.00,70.87 L 146.00,70.73 L 148.00,70.59 L 150.00,70.44 L 152.00,70.30 L 154.00,70.16 L 156.00,70.02 L 158.00,69.89 L 160.00,69.75 L 162.00,69.61 L 164.00,69.48 L 166.00,69.34 L 168.00,69.21 L 170.00,69.07 L 172.00,68.94 L 174.00,68.81 L 176.00,68.68 L 178.00,68.55 L 180.00,68.42 L 182.00,68.29 L 184.00,68.16 L 186.00,68.04 L 188.00,67.91 L 190.00,67.79 L 192.00,67.66 L 194.00,67.54 L 196.00,67.42 L 198.00,67.29 L 200.00,67.17 L 202.00,67.05 L 204.00,66.93 L 206.00,66.81 L 208.00,66.70 L 210.00,66.58 L 212.00,66.46 L 214.00,66.35 L 216.00,66.23 L 218.00,66.12 L 220.00,66.00 L 222.00,65.89 L 224.00,65.78 L 226.00,65.67 L 228.00,65.55 L 230.00,65.44 L 232.00,65.33 L 234.00,65.23 L 236.00,65.12 L 238.00,65.01 L 240.00,64.90 L 242.00,64.80 L 244.00,64.69 L 246.00,64.59 L 248.00,64.48 L 250.00,64.38 L 252.00,64.28 L 254.00,64.17 L 256.00,64.07 L 258.00,63.97 L 260.00,63.87 L 262.00,63.77 L 264.00,63.67 L 266.00,63.57 L 268.00,63.48 L 270.00,63.38 L 272.00,63.28 L 274.00,63.19 L 276.00,63.09 L 278.00,63.00 L 280.00,62.90 L 282.00,62.81 L 284.00,62.72 L 286.00,62.62 L 288.00,62.53 L 290.00,62.44 L 292.00,62.35 L 294.00,62.26 L 296.00,62.17 L 298.00,62.08 L 300.00,61.99 L 302.00,61.90 L 304.00,61.82 L 306.00,61.73 L 308.00,61.64 L 310.00,61.56 L 312.00,61.47 L 314.00,61.39 L 316.00,61.30 L 318.00,61.22 L 320.00,61.14 L 322.00,61.06 L 324.00,60.97 L 326.00,60.89 L 328.00,60.81 L 330.00,60.73 L 332.00,60.65 L 334.00,60.57 L 336.00,60.49 L 338.00,60.41 L 340.00,60.34 L 342.00,60.26 L 344.00,60.18 L 346.00,60.11 L 348.00,60.03 L 350.00,59.95 L 352.00,59.88 L 354.00,59.80 L 356.00,59.73 L 358.00,59.66 L 360.00,59.58 L 362.00,59.51 L 364.00,59.44 L 366.00,59.37 L 368.00,59.29 L 370.00,59.22 L 372.00,59.15 L 374.00,59.08 L 376.00,59.01 L 378.00,58.94 L 380.00,58.88 L 382.00,58.81 L 384.00,58.74 L 386.00,58.67 L 388.00,58.60 L 390.00,58.54 L 392.00,58.47 L 394.00,58.41 L 396.00,58.34 L 398.00,58.28 L 400.00,58.21 L 402.00,58.15 L 404.00,58.08 L 406.00,58.02 L 408.00,57.96 L 410.00,57.89 L 412.00,57.83 L 414.00,57.77 L 416.00,57.71 L 418.00,57.65 L 420.00,57.59 L 422.00,57.53 L 424.00,57.47 L 426.00,57.41 L 428.00,57.35 L 430.00,57.29 L 432.00,57.23 L 434.00,57.17 L 436.00,57.12 L 438.00,57.06 L 440.00,57.00 L 442.00,56.95 L 444.00,56.89 L 446.00,56.83 L 448.00,56.78 L 450.00,56.72 L 452.00,56.67 L 454.00,56.61 L 456.00,56.56 L 458.00,56.51 L 460.00,56.45 L 462.00,56.40 L 464.00,56.35 L 466.00,56.29 L 468.00,56.24 L 470.00,56.19 L 472.00,56.14 L 474.00,56.09 L 476.00,56.04 L 478.00,55.99 L 480.00,55.94 L 482.00,55.89 L 484.00,55.84 L 486.00,55.79 L 488.00,55.74 L 490.00,55.69 L 492.00,55.64 L 494.00,55.59 L 496.00,55.55 L 498.00,55.50 L 500.00,55.45 L 502.00,55.41 L 504.00,55.36 L 506.00,55.31 L 508.00,55.27 L 510.00,55.22 L 512.00,55.18 L 514.00,55.13 L 516.00,55.09 L 518.00,55.04 L 520.00,55.00 L 522.00,54.95 L 524.00,54.91 L 526.00,54.87 L 528.00,54.82 L 530.00,54.78 L 532.00,54.74 L 534.00,54.70 L 536.00,54.65 L 538.00,54.61 L 540.00,54.57 L 542.00,54.53 L 544.00,54.49 L 546.00,54.45 L 548.00,54.41 L 550.00,54.37 L 552.00,54.33 L 554.00,54.29 L 556.00,54.25 L 558.00,54.21 L 560.00,54.17 L 562.00,54.13 L 564.00,54.09 L 566.00,54.05 L 568.00,54.02 L 570.00,53.98 L 572.00,53.94 L 574.00,53.90 L 576.00,53.87 L 578.00,53.83 L 580.00,53.79 L 582.00,53.76 L 584.00,53.72 L 586.00,53.68 L 588.00,53.65 L 590.00,53.61 L 592.00,53.58 L 594.00,53.54 L 596.00,53.51 L 598.00,53.47 L 600.00,53.44 L 602.00,53.40 L 604.00,53.37 L 606.00,53.34 L 608.00,53.30 L 610.00,53.27 L 612.00,53.24 L 614.00,53.20 L 616.00,53.17 L 618.00,53.14 L 620.00,53.11 L 622.00,53.07 L 624.00,53.04 L 626.00,53.01 L 628.00,52.98 L 630.00,52.95 L 632.00,52.92 L 634.00,52.89 L 636.00,52.86 L 638.00,52.83 L 640.00,52.79 L 642.00,52.76 L 644.00,52.73 L 646.00,52.70 L 648.00,52.68 L 650.00,52.65 L 652.00,52.62 L 654.00,52.59 L 656.00,52.56 L 658.00,52.53 L 660.00,52.50 L 662.00,52.47 L 664.00,52.45 L 666.00,52.42 L 668.00,52.39 L 670.00,52.36 L 672.00,52.33 L 674.00,52.31 L 676.00,52.28 L 678.00,52.25 L 680.00,52.23 L 682.00,52.20 L 684.00,52.17 L 686.00,52.15 L 688.00,52.12 L 690.00,52.10 L 692.00,52.07 L 694.00,52.04 L 696.00,52.02 L 698.00,51.99 L 700.00,51.97 L 702.00,51.94 L 704.00,51.92 L 706.00,51.89 L 708.00,51.87 L 710.00,51.85 L 712.00,51.82 L 714.00,51.80 L 716.00,51.77 L 718.00,51.75 L 720.00,51.73" />
+        <path class="wave" d="M 0.00,48.00 L 2.00,41.95 L 4.00,36.14 L 6.00,30.75 L 8.00,25.93 L 10.00,21.79 L 12.00,18.46 L 14.00,16.02 L 16.00,14.53 L 18.00,14.01 L 20.00,14.48 L 22.00,15.90 L 24.00,18.23 L 26.00,21.38 L 28.00,25.25 L 30.00,29.73 L 32.00,34.68 L 34.00,39.95 L 36.00,45.38 L 38.00,50.82 L 40.00,56.11 L 42.00,61.10 L 44.00,65.66 L 46.00,69.64 L 48.00,72.96 L 50.00,75.52 L 52.00,77.26 L 54.00,78.14 L 56.00,78.14 L 58.00,77.28 L 60.00,75.59 L 62.00,73.13 L 64.00,69.98 L 66.00,66.23 L 68.00,62.01 L 70.00,57.44 L 72.00,52.66 L 74.00,47.81 L 76.00,43.02 L 78.00,38.43 L 80.00,34.17 L 82.00,30.37 L 84.00,27.12 L 86.00,24.51 L 88.00,22.60 L 90.00,21.45 L 92.00,21.07 L 94.00,21.47 L 96.00,22.63 L 98.00,24.50 L 100.00,27.02 L 102.00,30.11 L 104.00,33.68 L 106.00,37.61 L 108.00,41.79 L 110.00,46.10 L 112.00,50.41 L 114.00,54.59 L 116.00,58.53 L 118.00,62.12 L 120.00,65.26 L 122.00,67.87 L 124.00,69.87 L 126.00,71.23 L 128.00,71.89 L 130.00,71.87 L 132.00,71.16 L 134.00,69.79 L 136.00,67.82 L 138.00,65.30 L 140.00,62.32 L 142.00,58.96 L 144.00,55.33 L 146.00,51.54 L 148.00,47.69 L 150.00,43.90 L 152.00,40.28 L 154.00,36.92 L 156.00,33.92 L 158.00,31.36 L 160.00,29.32 L 162.00,27.83 L 164.00,26.94 L 166.00,26.67 L 168.00,27.01 L 170.00,27.95 L 172.00,29.45 L 174.00,31.47 L 176.00,33.94 L 178.00,36.77 L 180.00,39.90 L 182.00,43.22 L 184.00,46.63 L 186.00,50.04 L 188.00,53.35 L 190.00,56.46 L 192.00,59.30 L 194.00,61.77 L 196.00,63.82 L 198.00,65.38 L 200.00,66.43 L 202.00,66.94 L 204.00,66.90 L 206.00,66.31 L 208.00,65.21 L 210.00,63.63 L 212.00,61.62 L 214.00,59.24 L 216.00,56.57 L 218.00,53.69 L 220.00,50.68 L 222.00,47.63 L 224.00,44.63 L 226.00,41.77 L 228.00,39.12 L 230.00,36.76 L 232.00,34.75 L 234.00,33.14 L 236.00,31.98 L 238.00,31.30 L 240.00,31.10 L 242.00,31.39 L 244.00,32.15 L 246.00,33.36 L 248.00,34.98 L 250.00,36.94 L 252.00,39.20 L 254.00,41.68 L 256.00,44.32 L 258.00,47.02 L 260.00,49.72 L 262.00,52.34 L 264.00,54.80 L 266.00,57.03 L 268.00,58.98 L 270.00,60.59 L 272.00,61.81 L 274.00,62.63 L 276.00,63.01 L 278.00,62.96 L 280.00,62.48 L 282.00,61.59 L 284.00,60.32 L 286.00,58.72 L 288.00,56.83 L 290.00,54.70 L 292.00,52.41 L 294.00,50.03 L 296.00,47.61 L 298.00,45.24 L 300.00,42.98 L 302.00,40.88 L 304.00,39.02 L 306.00,37.44 L 308.00,36.18 L 310.00,35.28 L 312.00,34.75 L 314.00,34.61 L 316.00,34.86 L 318.00,35.48 L 320.00,36.45 L 322.00,37.74 L 324.00,39.31 L 326.00,41.10 L 328.00,43.08 L 330.00,45.17 L 332.00,47.31 L 334.00,49.45 L 336.00,51.52 L 338.00,53.46 L 340.00,55.22 L 342.00,56.76 L 344.00,58.02 L 346.00,58.98 L 348.00,59.61 L 350.00,59.90 L 352.00,59.85 L 354.00,59.45 L 356.00,58.73 L 358.00,57.72 L 360.00,56.44 L 362.00,54.93 L 364.00,53.24 L 366.00,51.42 L 368.00,49.53 L 370.00,47.62 L 372.00,45.74 L 374.00,43.95 L 376.00,42.30 L 378.00,40.83 L 380.00,39.59 L 382.00,38.60 L 384.00,37.90 L 386.00,37.49 L 388.00,37.40 L 390.00,37.60 L 392.00,38.10 L 394.00,38.88 L 396.00,39.92 L 398.00,41.17 L 400.00,42.60 L 402.00,44.17 L 404.00,45.82 L 406.00,47.52 L 408.00,49.22 L 410.00,50.85 L 412.00,52.39 L 414.00,53.78 L 416.00,54.98 L 418.00,55.97 L 420.00,56.72 L 422.00,57.21 L 424.00,57.43 L 426.00,57.38 L 428.00,57.05 L 430.00,56.48 L 432.00,55.66 L 434.00,54.64 L 436.00,53.44 L 438.00,52.10 L 440.00,50.65 L 442.00,49.15 L 444.00,47.64 L 446.00,46.15 L 448.00,44.74 L 450.00,43.43 L 452.00,42.28 L 454.00,41.30 L 456.00,40.53 L 458.00,39.98 L 460.00,39.67 L 462.00,39.60 L 464.00,39.77 L 466.00,40.18 L 468.00,40.81 L 470.00,41.63 L 472.00,42.63 L 474.00,43.77 L 476.00,45.01 L 478.00,46.33 L 480.00,47.68 L 482.00,49.02 L 484.00,50.31 L 486.00,51.52 L 488.00,52.62 L 490.00,53.57 L 492.00,54.34 L 494.00,54.93 L 496.00,55.31 L 498.00,55.47 L 500.00,55.42 L 502.00,55.16 L 504.00,54.69 L 506.00,54.04 L 508.00,53.22 L 510.00,52.27 L 512.00,51.20 L 514.00,50.05 L 516.00,48.86 L 518.00,47.66 L 520.00,46.49 L 522.00,45.37 L 524.00,44.34 L 526.00,43.43 L 528.00,42.67 L 530.00,42.06 L 532.00,41.63 L 534.00,41.39 L 536.00,41.35 L 538.00,41.49 L 540.00,41.82 L 542.00,42.32 L 544.00,42.98 L 546.00,43.78 L 548.00,44.68 L 550.00,45.67 L 552.00,46.72 L 554.00,47.79 L 556.00,48.85 L 558.00,49.87 L 560.00,50.83 L 562.00,51.69 L 564.00,52.44 L 566.00,53.05 L 568.00,53.51 L 570.00,53.80 L 572.00,53.92 L 574.00,53.88 L 576.00,53.66 L 578.00,53.29 L 580.00,52.76 L 582.00,52.11 L 584.00,51.35 L 586.00,50.50 L 588.00,49.59 L 590.00,48.65 L 592.00,47.70 L 594.00,46.77 L 596.00,45.88 L 598.00,45.07 L 600.00,44.35 L 602.00,43.75 L 604.00,43.28 L 606.00,42.94 L 608.00,42.76 L 610.00,42.73 L 612.00,42.85 L 614.00,43.12 L 616.00,43.52 L 618.00,44.05 L 620.00,44.68 L 622.00,45.40 L 624.00,46.19 L 626.00,47.02 L 628.00,47.87 L 630.00,48.70 L 632.00,49.51 L 634.00,50.27 L 636.00,50.95 L 638.00,51.54 L 640.00,52.02 L 642.00,52.37 L 644.00,52.60 L 646.00,52.69 L 648.00,52.65 L 650.00,52.48 L 652.00,52.17 L 654.00,51.75 L 656.00,51.23 L 658.00,50.63 L 660.00,49.95 L 662.00,49.23 L 664.00,48.48 L 666.00,47.73 L 668.00,46.99 L 670.00,46.30 L 672.00,45.66 L 674.00,45.09 L 676.00,44.62 L 678.00,44.25 L 680.00,43.99 L 682.00,43.85 L 684.00,43.83 L 686.00,43.93 L 688.00,44.14 L 690.00,44.47 L 692.00,44.89 L 694.00,45.39 L 696.00,45.97 L 698.00,46.59 L 700.00,47.25 L 702.00,47.92 L 704.00,48.58 L 706.00,49.22 L 708.00,49.82 L 710.00,50.36 L 712.00,50.82 L 714.00,51.20 L 716.00,51.47 L 718.00,51.65 L 720.00,51.72" />
+      </svg>
+
+      <p class="lede">This interactive engineering textbook develops the fundamental principles of mechanical vibrations, beginning with physical systems, structural idealization and mathematical modeling. Classical engineering theory is integrated with interactive computational simulations, allowing readers to explore the dynamic behavior of mechanical and structural systems.</p>
+    </header>
+
+    <section id="contents" aria-labelledby="toc-heading">
+      <h2 class="section-title" id="toc-heading">Table of Contents</h2>
+      <ol class="toc">
+        <li>
+          <span class="chap-label">Chapter 1</span>
+          <p class="chap-title">Introduction to Mechanical Vibrations</p>
+          <span class="badge">Forthcoming</span>
+        </li>
+        <li>
+          <span class="chap-label">Chapter 2</span>
+          <p class="chap-title">Analysis of Single-Degree-of-Freedom Systems</p>
+          <span class="badge">Forthcoming</span>
+        </li>
+        <li>
+          <span class="chap-label">Chapter 3</span>
+          <p class="chap-title">Analysis of Two-Degree-of-Freedom Systems</p>
+          <span class="badge">Forthcoming</span>
+        </li>
+      </ol>
+      <p class="toc-note">These chapters are forthcoming. Their contents will appear here as the textbook is developed.</p>
+    </section>
+
+    <section id="simulations" aria-labelledby="lab-heading">
+      <h2 class="section-title" id="lab-heading">Interactive Simulation Library</h2>
+      <div class="lab-panel">
+        <p>This section is reserved for interactive computational laboratories and engineering animations. Simulation modules will be added here as the textbook develops, allowing readers to explore the dynamic behavior of mechanical and structural systems.</p>
+        <div class="lab-empty">Simulation modules will appear in this library.</div>
+      </div>
+    </section>
+
+    <footer class="site">
+      <p><strong>Mechanical Vibrations</strong> &middot; Javed Alam &middot; An Interactive Engineering Textbook</p>
+      <p>
+        <a href="https://github.com/Jalam1001/mechanical-vibrations">GitHub repository</a>
+        &middot;
+        <a href="https://jalam1001.github.io/mechanical-vibrations/">Read online</a>
+      </p>
+      <p>This is a living textbook. Chapters, simulations, and references will be added incrementally.</p>
+    </footer>
+  </div>
+</body>
+</html>
