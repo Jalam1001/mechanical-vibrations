@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-mass vibration lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:24px;background:#eff3f5;color:#152b40;font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px}h2{font-size:21px}h3{font-size:17px;margin-top:18px}header small{color:#006a72;font-weight:750;letter-spacing:2px}section,article{background:white;padding:20px;border-radius:16px;margin:14px 0;min-width:0}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px solid #dce4eb}button,select,input{font:inherit;accent-color:#007688}button,select,input[type=number]{border:1px solid #b6c7d3;background:white;color:#152b40;padding:6px;border-radius:8px}button,select,input[type=range]{cursor:pointer}button{padding:7px 13px;font-weight:650}button:hover{background:#d9edf5}input[type=range]{width:100%;margin:3px 0;height:23px}input[type=number]{width:91px;text-align:right}label,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.row{flex-wrap:wrap}label{font-size:15px}#screen{background:#101e31;color:white;position:sticky;top:8px;font-variant-numeric:tabular-nums}canvas{width:100%;display:block}#model{height:166px}#plots{height:clamp(270px,39vh,400px);touch-action:pan-y;cursor:crosshair}#play{background:#65dfc4;min-width:78px;border-color:transparent}#seek{accent-color:#65dfc4}#screen small{color:#bdcddd}#screen h2{margin:0}#clock{font-weight:bold}#examples{width:100%;margin-bottom:12px}.eq{background:#edf4f7;padding:12px;border-radius:8px;line-height:1.85;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.note{color:#4a6175;font-size:14px}a{color:#006a72}#screen a{color:#82dfd0}nav{display:flex;gap:18px;font-weight:650}#steps{max-width:900px;margin:auto}#steps p{margin-top:8px}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:0}section{width:100%;margin:6px 0}body{padding:12px}article,section{padding:14px}#screen{position:static;padding:12px}#model{height:145px}button{padding:7px 9px}#screen h2{font-size:17px}}
+.substep{padding:8px 0;border-bottom:1px solid #cbdce6}#model{height:151px}
+.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:7px 18px;margin:8px 0 2px}
+.given>div{border-top:1px solid #40546b;padding-top:5px}
+.given b{font:650 14px system-ui;color:#bdcddd}
+.ic,.loads{font:17px/1.4 Cambria,Georgia,serif;font-variant-numeric:tabular-nums}
+.ic{display:grid;grid-template-columns:1fr 1.12fr;gap:0 4px}
+.ic span:nth-child(-n+2){color:#83d5ff}.ic span:nth-child(n+3){color:#ffc18e}.loads{color:#7be5ce}
+@media(max-width:380px){.ic,.loads{font-size:15px}}
+footer{border-top:1px solid #cad8e0;margin-top:22px}
+.eq b{color:#075a70}nav{flex-wrap:wrap}
+</style>
+<noscript>Open this file in a browser with JavaScript enabled to run the animation.</noscript><header><small>MECHANICAL VIBRATIONS</small><h1>Two-mass vibration lab</h1>
+<p>Two blocks slide on a frictionless horizontal guide. Their independent displacements x₁ and x₂ give the system two degrees of freedom. Rightward is positive.</p>
+<nav><a href="#controls">Inputs</a><a href="#screen">Motion &amp; plots</a><a href="#work">Calculations</a></nav><p style="margin:12px 0 0"><a href="../chapters/03-two-degree-of-freedom.html">← Return to Chapter 3 — Analysis of Two-Degree-of-Freedom Systems</a></p></header>
+<article><details open style="border:0"><summary>How the system works</summary>
+<p>The fixed wall anchors spring k₁ and viscous damper c₁. They act in parallel on mass m₁. Spring k₂ and damper c₂ connect m₁ to m₂ and exert equal and opposite forces on the two blocks.</p>
+<p>Each spring opposes the change in length between its ends. Each damper opposes their relative velocity. A zero damping coefficient switches that damper off.</p>
+<p>Initial displacements are measured from static equilibrium. Initial velocities specify how fast and in which direction each block starts. Each external load is fᵢ(t) = Aᵢ sin(2πνᵢt), with amplitude Aᵢ in newtons and frequency νᵢ in hertz. Both loads start at zero.</p>
+<canvas id="diagram" style="height:155px;background:#101e31;border-radius:12px" aria-label="Wall and two masses connected by parallel spring and damper pairs"></canvas>
+<small>Reference configuration. Arrows show the positive force directions.</small></details></article>
+<main><section id="controls"><h2>System inputs</h2>
+<select id="examples" aria-label="Example"><option>Video example · free vibration</option><option>Damped release</option><option>Two sinusoidal loads</option><option selected>Velocity test · 10 &amp; 20 mm/s</option><option disabled>Custom values</option></select>
+<p class="note">Open a group to slide or type values. Edits pause motion and reset time to zero. Tap Start to run. Typed values are rounded to the slider increment and limited to its range.</p>
+<div id="groups"></div><a href="#screen">View motion ↓</a></section>
+<section id="screen"><div class="row"><h2>System motion</h2><span id="clock"></span></div>
+<div id="initial" style="font-size:14px;color:#bed1e5"></div><div class="given" id="given"></div><canvas id="model" aria-label="Animated masses, springs, dampers and applied forces"></canvas>
+<div class="row"><button id="play">Start</button><button id="stop">Stop</button><button id="step">+ Δt</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+<small>Inside = motion · Green = applied force</small><input id="seek" type="range" min="0" step="1" value="0" aria-label="Simulation time">
+<canvas id="plots" aria-label="Displacement and velocity over time for both masses"></canvas>
+<small>Blue = m₁ · Orange = m₂ · Dashed vertical marks = equilibrium. Both blocks use the same automatic displacement scale. Arrows inside the blocks show velocity direction only. Green arrows above show applied forces. A dot means zero at the displayed precision. Tap a plot to inspect a time. Stop returns to zero.</small>
+<div><a href="#controls">Inputs</a> &nbsp; <a href="#work">Calculations ↓</a></div></section></main>
+<article id="work"><div id="steps"><h2>Step-by-step calculation</h2><p>All calculations use meters, kilograms, seconds and newtons. The charts convert motion to mm and mm/s. Displayed values are rounded.</p>
+<h3>Starting equations of motion</h3>
+<p>Measure x₁ and x₂ from equilibrium, positive to the right. Write vᵢ = dxᵢ/dt and aᵢ = d²xᵢ/dt². The wall connection acts on mass 1. The connecting spring and damper respond to relative displacement and velocity, so their forces enter the two balances with opposite signs.</p>
+<div class="eq"><b>Mass 1</b><br>m₁a₁ + c₁v₁ + c₂(v₁ − v₂) + k₁x₁ + k₂(x₁ − x₂) = f₁(t)<br>
+<b>Mass 2</b><br>m₂a₂ + c₂(v₂ − v₁) + k₂(x₂ − x₁) = f₂(t)</div>
+<h3>How the simulator solves for displacement</h3>
+<p>The simulator uses the <b>classical fourth-order Runge–Kutta method (RK4)</b>. Solve the two balances for acceleration and write four first-order equations. Here W is the wall force on mass 1 and Q is the force from the connecting elements on mass 1.</p>
+<div class="eq">dx₁/dt = v₁ &nbsp; · &nbsp; dx₂/dt = v₂<br>dv₁/dt = (f₁ + W + Q)/m₁<br>dv₂/dt = (f₂ − Q)/m₂</div>
+<p>Over a time step h, displacement changes by the area under the velocity curve. Velocity changes by the area under the acceleration curve. For either mass i, the exact relations are</p>
+<div class="eq">xᵢ(t + h) = xᵢ(t) + ∫<sub>t</sub><sup>t+h</sup> vᵢ(τ) dτ<br>
+vᵢ(t + h) = vᵢ(t) + ∫<sub>t</sub><sup>t+h</sup> aᵢ(τ) dτ</div>
+<p>The curves are unknown in advance. RK4 approximates both integrals together, using the equations of motion to evaluate each trial state. The second midpoint estimate uses the slope from the first midpoint estimate. The four weights are 1/6, 2/6, 2/6 and 1/6 in time order. <a href="#reference">See the textbook reference.</a></p>
+<p>Starting with your four initial values, RK4 estimates velocities and accelerations at the start, twice at the midpoint and once at the end of each 0.002 s interval. The weighted average velocity times the interval gives the displacement increment. The same calculation with acceleration gives the velocity increment.</p>
+<p>Steps 6 and 7 show the arithmetic for the selected interval. Repeating it generates the plotted motion. The normal-mode solution provides a separate check for undamped free vibration.</p>
+<div id="fixed"></div>
+<h3>4 · Set the starting state</h3><div id="startstate" class="eq"></div>
+<h3>5 · Inspect the forces and accelerations</h3>
+<p>Pause or drag the time slider to inspect the calculation. W is the wall connection’s force on m₁. Q is the coupling force on m₁.</p>
+<input id="inspect" aria-label="Calculation time" type="range" min="0" step="1">
+<div class="row"><button id="first">First step</button><button id="prev">− Δt</button><button id="next">+ Δt</button><button id="end">Final time</button></div>
+<div class="eq" id="instant"></div>
+<h3>6 · Evaluate four trial slopes</h3>
+<p>The classical fourth-order Runge–Kutta method integrates the coupled equations. Write the state as y = (x₁, x₂, v₁, v₂) and its derivative as g(t, y) = (v₁, v₂, a₁, a₂). For h = Δt = 0.002 s, evaluate four slopes, recalculating both loads and accelerations at each stage.</p>
+<div class="eq">S₁ = g(t, y)<br>S₂ = g(t + h/2, y + hS₁/2)<br>S₃ = g(t + h/2, y + hS₂/2)<br>S₄ = g(t + h, y + hS₃)<br>y(t + h) ≈ y(t) + h(S₁ + 2S₂ + 2S₃ + S₄)/6</div>
+<p>The four entries in each slope have units (m/s, m/s, m/s², m/s²). The state entries have units (m, m, m/s, m/s).</p>
+<div class="eq" id="stages"></div><h3>7 · Combine the slopes</h3><div class="eq" id="weighted"></div>
+<button id="advance">Advance one step</button> <a href="#screen">Back to motion</a>
+<h3>8 · Build the complete response</h3><div id="result"></div>
+<p class="note">The model assumes linear springs, viscous damping and unrestricted travel. The drawing rescales travel to fit and does not model collisions or spring limits.</p>
+<footer id="reference"><h3>Reference for numerical integration</h3>
+<p>Tobin A. Driscoll and Richard J. Braun, <i>Fundamentals of Numerical Computation</i>, <a href="https://fncbook.com/rk/" target="_blank" rel="noopener">“Runge–Kutta methods”</a>. See the classical fourth-order formula and the accompanying RK4 implementation.</p></footer></div></article>
+<p style="margin:6px 0 24px;text-align:center"><a href="../chapters/03-two-degree-of-freedom.html">← Return to Chapter 3 — Analysis of Two-Degree-of-Freedom Systems</a></p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), h=.002, blue='#62caff',orange='#ffad69',green='#65dfc4',light='#dce8f6',dim='#aabed4',panel='#101e31';
+const specs=[
+['Masses & springs',['m₁ · kg',.5,10,.1,2],['m₂ · kg',.5,10,.1,1],['k₁ · N/m',1,100,.5,16],['k₂ · N/m',1,100,.5,8]],
+['Viscous damping',['c₁ · N·s/m',0,10,.01,0],['c₂ · N·s/m',0,10,.01,0]],
+['Initial conditions',['x₁₀ · mm',-100,100,1,0],['x₂₀ · mm',-100,100,1,30],['v₁₀ · mm/s',-200,200,1,0],['v₂₀ · mm/s',-200,200,1,0]],
+['Sinusoidal forces',['A₁ · N',0,5,.01,0],['ν₁ · Hz',0,3,.001,.318],['A₂ · N',0,5,.01,0],['ν₂ · Hz',0,3,.001,.637]],
+['Simulation duration',['Duration · s',2,60,1,13]]];
+let inputs=[],defaults=[],p,Y,n,i=0,run=false,pos=0,last=0,pending=0,peak,limits,cache=document.createElement('canvas');
+const fmt=(x,d=5)=>x===0?'0':String(+x.toPrecision(d)), vec=a=>'('+a.map(x=>fmt(x,8)).join(', ')+')';
+for(const [name,...items] of specs){
+ let box=document.createElement('details');box.innerHTML='<summary>'+name+'</summary>';$('groups').append(box);
+ for(const [label,min,max,inc,v] of items){
+ let el=document.createElement('div'),attrs=' min="'+min+'" max="'+max+'" step="'+inc+'" value="'+v+'"';
+ el.innerHTML='<label>'+label+'<input type="number"'+attrs+'></label><input aria-label="'+label+'" type="range"'+attrs+'>';box.append(el);
+ let [num,r]=el.querySelectorAll('input');inputs.push([num,r]);defaults.push(v);
+ r.oninput=()=>{num.value=r.value;$('examples').selectedIndex=4;solve()};
+ num.onchange=()=>{const old=r.value;if(Number.isFinite(num.valueAsNumber))r.value=num.value;num.value=r.value;if(old!==r.value)r.oninput()};
+ num.onkeydown=e=>{if(e.key==='Enter')num.blur()};
+ }}
+$('examples').onchange=()=>{
+ let a=defaults.slice(),j=$('examples').selectedIndex;
+ if(j===3){a[7]=0;a[8]=10;a[9]=20}
+ if(j===1||j===2){a[4]=.8;a[5]=.35}
+ if(j===2){a[7]=0;a[10]=.15;a[12]=.09;a[14]=20}
+ inputs.forEach(([x,r],k)=>x.value=r.value=a[k]);solve()};
+function forces(t,y){
+ const [m,M,k,K,c,C]=p,[x,z,v,u]=y;
+ return [p[10]*Math.sin(2*Math.PI*p[11]*t),p[12]*Math.sin(2*Math.PI*p[13]*t),-k*x-c*v,K*(z-x)+C*(u-v)]}
+function g(t,y){let [f,F,W,Q]=forces(t,y);return [y[2],y[3],(f+W+Q)/p[0],(F-Q)/p[1]]}
+function rk(t,y,show=false){
+ const add=(s,b)=>y.map((v,j)=>v+b*s[j]);
+ let a=g(t,y),b=g(t+h/2,add(a,h/2)),c=g(t+h/2,add(b,h/2)),d=g(t+h,add(c,h));
+ return show?[a,b,c,d]:y.map((v,j)=>v+h*(a[j]+2*b[j]+2*c[j]+d[j])/6)}
+function solve(){
+ pause();p=inputs.map(([x,r])=>+r.value);
+ let [m,M,k,K,c,C,x,z,v,u,A,B,D,E,T]=p;
+ $('initial').textContent=(c||C?'Damped':'Undamped')+' · '+(A*B||D*E?'forced':'free')+' vibration · Right is positive';
+  $('given').innerHTML=`<div><b>Initial conditions</b><div class="ic">
+ <span>x₁(0) = ${x} mm</span><span>v₁(0) = ${v} mm/s</span>
+ <span>x₂(0) = ${z} mm</span><span>v₂(0) = ${u} mm/s</span></div></div>
+ <div><b>Applied forces · t in seconds</b><div class="loads">
+ f₁(t) = ${A} sin(2π × ${B}t) N<br>f₂(t) = ${D} sin(2π × ${E}t) N</div></div>`;
+ n=T*500;$('inspect').max=n;Y=[p.slice(6,10).map(x=>x/1000)];peak=[0,0];
+ for(let j=0;j<=n;j++){
+ if(j<n)Y.push(rk(j*h,Y[j]));
+ for(let l=0;l<4;l++)peak[l>>1]=Math.max(peak[l>>1],Math.abs(Y[j][l]))}
+ limits=peak.map(v=>{if(!v)return 1;let a=v*1000,b=10**Math.floor(Math.log10(a));return Math.ceil(a/b*2)/2*b});
+ $('seek').max=n;i=pos=0;
+ let tr=(k+K)/m+K/M,det=k*K/(m*M),hi=(tr+Math.sqrt(tr*tr-4*det))/2;
+ $('fixed').innerHTML=`<h3>1 · Values used</h3><div class="eq">m₁ = ${m} kg, m₂ = ${M} kg<br>k₁ = ${k} N/m, k₂ = ${K} N/m<br>c₁ = ${c} N·s/m, c₂ = ${C} N·s/m<br>(x₁₀, x₂₀) = (${x}, ${z}) mm<br>(v₁₀, v₂₀) = (${v}, ${u}) mm/s<br>f₁(t) = ${A} sin(2π × ${B}t) N<br>f₂(t) = ${D} sin(2π × ${E}t) N<br>Duration ${T} s · ${n} steps</div>
+ <h3>2 · Substitute your values</h3><div class="eq"><b>Mass 1</b><br>${m}a₁ + ${fmt(c+C)}v₁ − ${C}v₂ + ${k+K}x₁ − ${K}x₂ = ${A} sin(2π × ${B}t)<br><b>Mass 2</b><br>${M}a₂ + ${C}(v₂ − v₁) + ${K}(x₂ − x₁) = ${D} sin(2π × ${E}t)</div><p>Group the internal forces to evaluate the accelerations at every trial state.</p><div class="eq">W = −${k}x₁ − ${c}v₁<br>Q = ${K}(x₂ − x₁) + ${C}(v₂ − v₁)<br>${m}a₁ = f₁ + W + Q<br>${M}a₂ = f₂ − Q</div>
+ <h3>3 · Find the undamped natural frequencies</h3><p>For reference, set damping and loads to zero and substitute xᵢ = uᵢ cos(ωt). A nonzero mode requires the determinant to vanish. With λ = ω², solve</p><div class="eq">(${k+K} − ${m}λ)(${K} − ${M}λ) − ${K}² = 0<br>${[det/hi,hi].map((a,j)=>'ω'+'₁₂'[j]+' = '+fmt(Math.sqrt(a))+' rad/s ('+fmt(Math.sqrt(a)/(2*Math.PI))+' Hz)').join('<br>')}</div><p>The simulation retains your selected damping and loads.</p>`;
+ $('startstate').innerHTML=`Divide the starting values in mm and mm/s by 1,000.<br>y₀ = (x₁₀, x₂₀, v₁₀, v₂₀) = ${vec(Y[0])}<br>Both sine loads start at zero. Substitution in step 2 gives (a₁₀, a₂₀) = ${vec(g(0,Y[0]).slice(2))} m/s².`;
+ $('result').innerHTML=`<p>Use each updated state as the starting state for the next step. After ${n} steps, t = ${T} s. Multiply each state by 1,000 for the charts. The blocks and chart markers use the same time sample.</p><div class="eq">At ${T} s<br>(x₁, x₂) = ${vec(Y[n].slice(0,2).map(a=>1000*a))} mm<br>(v₁, v₂) = ${vec(Y[n].slice(2).map(a=>1000*a))} mm/s</div>`;
+ if(!c&&!C&&!(A*B)&&!(D*E)){
+ const o=Math.sqrt(det/hi),O=Math.sqrt(hi),r=(k+K-m*o*o)/K,R=(k+K-m*O*O)/K;
+ const a=(z-R*x)/(r-R),b=(u-R*v)/(r-R);
+ $('result').innerHTML+=`<h3>Independent check · normal modes</h3><p>With zero damping and loads, the first force balance gives the mode ratio r = u₂/u₁ = (k₁ + k₂ − m₁ω²)/k₂. Write x₁ = q₁ + q₂ and x₂ = r₁q₁ + r₂q₂.</p>
+ <div class="eq">r₁ = ${fmt(r)}, r₂ = ${fmt(R)}<br>q₁(0) = (x₂₀ − r₂x₁₀)/(r₁ − r₂) = ${fmt(a)} mm<br>q₂(0) = x₁₀ − q₁(0) = ${fmt(x-a)} mm<br>Apply the same formulas to the velocities.<br>(q̇₁(0), q̇₂(0)) = ${vec([b,v-b])} mm/s</div>
+ <p>Each mode satisfies q̈ + ω²q = 0. Its solution is q(t) = q(0) cos(ωt) + [q̇(0)/ω] sin(ωt). With time in seconds and displacement in mm,</p>
+ <div class="eq">${[[a,b,o],[x-a,v-b,O]].map(([a,b,o],j)=>'q'+'₁₂'[j]+' = '+fmt(a)+' cos('+fmt(o)+'t) + ('+fmt(b/o)+') sin('+fmt(o)+'t)').join('<br>')}<br>x₁ = q₁ + q₂<br>x₂ = (${fmt(r)})q₁ + (${fmt(R)})q₂</div>
+ <p>Differentiate each mode using q̇(t) = −ωq(0) sin(ωt) + q̇(0) cos(ωt). Then v₁ = q̇₁ + q̇₂ and v₂ = r₁q̇₁ + r₂q̇₂.</p>`}
+ resize()}
+function work(){
+ let t=i*h,y=Y[i],[f,F,W,Q]=forces(t,y),a=g(t,y),b=x=>'('+fmt(x)+')';
+ $('inspect').value=i;$('prev').disabled=!i;$('next').disabled=i===n;
+ $('instant').innerHTML=`t = ${t.toFixed(3)} s<br>y = ${vec(y)}<br>f₁ = ${p[10]} sin(2π × ${p[11]} × ${t.toFixed(3)}) = ${fmt(clean(f))} N<br>f₂ = ${p[12]} sin(2π × ${p[13]} × ${t.toFixed(3)}) = ${fmt(clean(F))} N<br>W = −${p[2]} × ${b(y[0])} − ${p[4]} × ${b(y[2])} = ${fmt(W)} N<br>Q = ${p[3]} × ${b(y[1]-y[0])} + ${p[5]} × ${b(y[3]-y[2])} = ${fmt(Q)} N<br>a₁ = [${fmt(f)} + ${b(W)} + ${b(Q)}] / ${p[0]} = ${fmt(a[2])} m/s²<br>a₂ = [${fmt(F)} − ${b(Q)}] / ${p[1]} = ${fmt(a[3])} m/s²`;
+ const k=Math.min(i,n-1),y0=Y[k],S=rk(k*h,y0,true);
+ $('stages').innerHTML='<b>'+(i===n?'Last completed step':'Step '+(k+1))+' · '+(k*h).toFixed(3)+' → '+((k+1)*h).toFixed(3)+' s</b>'+S.map((s,j)=>{
+ let dt=[0,h/2,h/2,h][j],trial=j?y0.map((v,l)=>v+dt*S[j-1][l]):y0;
+ return '<div class="substep">Stage '+(j+1)+' · '+(k*h+dt).toFixed(3)+' s<br>Trial state '+vec(trial)+'<br>S'+'₁₂₃₄'[j]+' = '+vec(s)+'</div>'}).join('');
+ $('weighted').innerHTML='For each component, multiply the weighted slope sum by h/6 and add the increment to its starting value.'+y0.map((v,j)=>{
+ let slopes=S.map(a=>a[j]),delta=h*(slopes[0]+2*slopes[1]+2*slopes[2]+slopes[3])/6,tag=['x₁','x₂','v₁','v₂'][j];
+ return '<div class="substep">Δ'+tag+' = (0.002/6) × ['+slopes.map((x,l)=>(l===1||l===2?'2 × ':'')+'('+fmt(x,7)+')').join(' + ')+']<br><b>'+tag+' at '+((k+1)*h).toFixed(3)+' s</b><br>'+fmt(v,9)+' + ('+fmt(delta,7)+') ≈ '+fmt(Y[k+1][j],9)+(j<2?' m':' m/s')+'</div>'}).join('');
+ $('step').disabled=$('advance').disabled=i===n}
+let ctx,w,H,dpr;
+function use(el,reset=false,ref=el){
+ w=ref.clientWidth;H=ref.clientHeight;dpr=Math.min(3,window.devicePixelRatio||1);
+ if(reset){el.width=Math.round(w*dpr);el.height=Math.round(H*dpr)}
+ ctx=el.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,H)}
+function path(points,color=light,size=2){ctx.beginPath();points.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineJoin='round';ctx.stroke()}
+function line(x,y,X,Y,c,s){path([[x,y],[X,Y]],c,s)}
+function label(x,y,t,c=light,size=14,align='center',max=w){ctx.font='600 '+size+'px DejaVu Sans, Arial, sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(t,x,y,max)}
+function model(ref){
+ use($(ref?'diagram':'model'));if(!w)return;
+ let y=ref?H*.61:80,r=Math.min(w*.075,55),e=[w*.36,w*.78],s=ref?0:w*.095/(peak[0]||1),X=e.map((a,j)=>a+s*Y[i][j]),F=forces(i*h,Y[i]);
+ line(w*.04,y-33,w*.04,y+30);line(w*.04,y+30,w*.97,y+30,dim);
+ for(let k=-30;k<30;k+=8)line(w*.04-7,y+k+6,w*.04,y+k,dim,1);
+ for(let j=0;j<2;j++){
+ let a=j?X[0]+r:w*.04,b=X[j]-r,x=X[j],c=j?orange:blue,l='₁₂'[j],m=(a+b)/2,z=y-13,L=b-a;
+ let pts=[[a,z],[a+.14*L,z]];
+ for(let k=0;k<10;k++)pts.push([a+(.14+.072*(k+.5))*L,z+(k%2?6:-6)]);
+ path([...pts,[b-.14*L,z],[b,z]],light,1.7);const mid=Math.max(w*.155,m),wide=w*.30;
+ if(ref)label(m,z-16,'k'+l);
+ else label(mid,y-43,'k'+l+' = '+p[2+j]+' N/m',light,14,'center',wide);
+ z=y+12;let R=Math.min(w*.029,18),dc=ref||p[4+j]?light:'#71849a';
+ line(a,z,m-R,z,dc);path([[m+R,z-7],[m-R,z-7],[m-R,z+7],[m+R,z+7]],dc);
+ line(m,z-5,m,z+5,dc);line(m,z,b,z,dc);if(ref)label(m,y+43,'c'+l,dc);
+ else label(mid,y+55,'c'+l+' = '+p[4+j]+' N·s/m',light,14,'center',wide);
+ if(!ref){ctx.setLineDash([4,4]);line(e[j],y-32,e[j],y+39,c,1.5);ctx.setLineDash([])}
+ ctx.fillStyle=c;ctx.fillRect(x-r,y-29,2*r,58);label(x,y-(ref?7:17),'m'+l,panel,19);
+ label(x,y+15,p[j]+' kg',panel,12,'center',2*r-3);
+ line(x,y+23,x,y+29,panel,2);
+ function arrow(y0,val,len,ink){
+ if(!val){ctx.beginPath();ctx.arc(x,y0,2.8,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();return}
+ const dir=Math.sign(val),tip=x+dir*len/2,back=tip-dir*Math.min(7,len*.38);
+ line(x-dir*len/2,y0,tip,y0,ink,2.7);
+ path([[back,y0-4],[tip,y0],[back,y0+4]],ink,2.7)}
+ if(!ref)arrow(y,clean(Y[i][2+j]*1000),Math.min(42,r*1.4),panel);
+ let f=ref?1:clean(F[j]);
+ arrow(y-(ref?48:65),f,ref?w*.105:Math.max(15,w*.14*Math.abs(f)/(Math.max(p[10],p[12])||1)),green);
+ if(ref)label(e[j],17,'f'+l+'(t)',green,14);
+ }}
+function clean(x){return Math.abs(x)<1e-9?0:x}
+const left=52,span=()=>w-left-14,px=j=>left+span()*j/n,py=(q,v)=>H*q/2+H/4+3-(H/4-32)*v/limits[q];
+function charts(){
+ use(cache,true,$('plots'));
+ for(let q=0;q<2;q++){
+ for(let k=-1;k<=1;k++){
+ let v=k*limits[q],y=py(q,v);line(left,y,px(n),y,k?'#34465d':'#63768d',1);label(left-6,y,fmt(v),dim,12,'right',45)}
+ for(let k=0;k<=4;k++){
+ let x=px(k*n/4);line(x,py(q,limits[q]),x,py(q,-limits[q]),'#34465d',1);
+ label(x,(q+1)*H/2-12,fmt(k*n*h/4)+(k===4?' s':''),dim,12,k===4?'right':'center')}
+ for(let j=0;j<2;j++)path(Y.map((v,k)=>[px(k),py(q,v[2*q+j]*1000)]),j?orange:blue,1.7)
+ }}
+function draw(){
+ $('seek').value=i;$('clock').textContent=(i*h).toFixed(3)+' / '+p[14]+' s';model(false);
+ use($('plots'));ctx.drawImage(cache,0,0,w,H);
+ for(let q=0;q<2;q++){
+ let top=q*H/2+13,x=px(i);
+ label(2,top,q?'Velocity (mm/s)':'Displacement (mm)',light,14,'left',w*.43);
+ line(x,py(q,limits[q])-5,x,py(q,-limits[q])+5,light,1.4);
+ for(let j=0;j<2;j++){
+ let c=j?orange:blue,v=Y[i][2*q+j]*1000;
+ label(w*(.58+.28*j),top,(q?'v':'x')+'₁₂'[j]+' '+fmt(clean(v),4),c,14,'center',w*.26);
+ ctx.beginPath();ctx.arc(x,py(q,v),j?4:6,0,2*Math.PI);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1;ctx.stroke()
+ }}
+ work()}
+function resize(){for(let id of ['diagram','plots','model'])use($(id),true);model(true);charts();draw()}
+let frame;
+function pause(){run=false;cancelAnimationFrame(frame);$('play').textContent='Start'}
+function jump(j){pause();pos=i=Math.max(0,Math.min(n,Math.round(j)));draw()}
+function tick(t){
+ if(!run)return;
+ pos=Math.min(n,pos+Math.max(0,t-last)*Number($('speed').value)/(1000*h));last=t;
+ i=Math.floor(pos);draw();if(i===n)pause();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{for(const [num,r] of inputs)if(num.value!==r.value)num.onchange();if(run)return pause();if(i===n)jump(0);run=true;$('play').textContent='Pause';last=performance.now();frame=requestAnimationFrame(tick)};
+$('stop').onclick=()=>jump(0);$('seek').oninput=e=>jump(+e.target.value);
+$('advance').onclick=$('step').onclick=()=>jump(i+1);
+$('plots').onclick=e=>jump((e.clientX-$('plots').getBoundingClientRect().left-left)/span()*n);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('inspect').oninput=$('seek').oninput;$('first').onclick=()=>jump(0);$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1);$('end').onclick=()=>jump(n);
+window.onresize=resize;$('diagram').closest('details').ontoggle=resize;$('examples').selectedIndex=3;$('examples').onchange();
+</script></html>

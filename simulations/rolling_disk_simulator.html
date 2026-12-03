@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rolling disk in a spring-supported bowl | Vibrations</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#192e37;font:17px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:26px clamp(15px,4vw,45px) 55px}h1,h2,h3{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(38px,7vw,66px);margin:.25em 0}h2{font-size:32px;margin:1.1em 0 .4em}h3{font-size:23px}a{color:#096860;overflow-wrap:anywhere}small,.kicker{font-size:13px;letter-spacing:.08em}.kicker{color:#39746f;font-weight:bold}section{scroll-margin-top:12px}figure{background:#102635;color:#f8f4de;border-radius:14px;padding:10px;margin:12px 0}svg,canvas{display:block;width:100%}canvas{height:115px}figcaption{font-size:14px;text-align:center}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,select,input{font:inherit;accent-color:#12776a}button,select{border:1px solid #769991;padding:7px 14px;border-radius:8px;background:#fff;color:#183832}button{cursor:pointer}#play{background:#15665d;color:white}input[type=range]{width:100%}output{font-variant-numeric:tabular-nums;font-size:16px}fieldset{margin:15px 0;border:1px solid #b2c5bd;border-radius:10px}legend{font-weight:600}.eq{font-family:Cambria,Georgia,serif;background:#eaf1eb;border-left:3px solid #428679;padding:12px 15px;line-height:1.8;overflow-wrap:anywhere}footer{margin-top:35px;border-top:1px solid #b2c5bd;padding-top:18px}.lab{border-block:1px solid #a7bdb7;padding-bottom:15px}.key{color:#ffca76}#time{font-variant-numeric:tabular-nums}.url{font-size:14px}
+</style></head><body><main><header><div class="kicker">VIBRATIONS &nbsp; / &nbsp; NONLINEAR DYNAMICS</div><h1>Rolling disk in a spring-supported bowl</h1><p>A point mass on the rim turns with the disk as the bowl moves vertically. Follow the gold spoke to see how the disk’s spin and the motion of its center are connected.</p><p><a href="#simulator">Open the interactive simulator ↓</a><br><a class="url" id="topAddress" href="#simulator">rolling_disk_simulator.html#simulator</a></p><p><a href="../chapters/03-two-degree-of-freedom.html">← Return to Chapter 3 — Analysis of Two-Degree-of-Freedom Systems</a></p></header>
+<section class="lab" id="simulator"><h2>Motion simulator</h2><fieldset><legend>Release conditions</legend><div class="row"><label>Center angle <select id="angle"><option>5</option><option>10</option><option selected>15</option><option>20</option></select> °</label><label>Spring <select id="spring"><option>80</option><option selected>100</option><option>120</option></select> N/m</label></div></fieldset>
+<figure><svg viewBox="0 0 500 355" role="img" aria-label="Cross section of the spring-supported bowl and rolling disk"><path d="M200 15H300" stroke="#f6eedb" stroke-width="4"/><path id="coil" fill="none" stroke="#f6eedb" stroke-width="2.5"/><g id="bowl"><path d="M70 0A180 180 0 0 0 430 0" fill="none" stroke="#66cebd" stroke-width="5"/><path d="M70 0H430" stroke="#417e80"/><path d="M250 0v178" stroke="#7295a7" stroke-dasharray="3 5"/><path id="radial" stroke="#79bbef" stroke-width="2"/><g id="disk"><circle r="36" fill="#305575" stroke="#a2d5f8" stroke-width="2"/><path d="M0 0V36" stroke="#ffbe56" stroke-width="4"/><circle cy="36" r="5" fill="#ffbe56"/><circle r="3" fill="white"/></g></g></svg><figcaption><span class="key">Gold spoke and dot</span> · Disk orientation and attached rim mass</figcaption></figure>
+<div class="row"><button id="play">Play</button><button id="reset">Reset</button><label>Speed <select id="rate"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><strong id="time"></strong></div>
+<label for="seek">Simulation time</label><input id="seek" type="range" min="0" max="60" step=".01" value="0"><output id="values"></output><p><b>Bowl displacement from equilibrium</b> (cm)</p><canvas id="chart" aria-label="Bowl displacement versus time with a moving time cursor"></canvas><p id="checks"></p><noscript>Enable JavaScript in your browser to run this simulator.</noscript></section>
+<article><h2>From geometry to motion</h2><h3>1. Set the coordinates</h3><p>The original diagram shows a horizontal arrow for <i>x</i>, while its expressions for height and gravitational energy place <i>x</i> along the vertical. Here the written height convention determines the model. The bowl translates vertically on a linear spring and has negligible mass. Its orientation stays fixed. The disk is uniform, and the point mass is rigidly attached. Gravity acts downward. Rolling is ideal, with sufficient static friction and no dissipation.</p><p>Let <i>x</i> be the upward bowl displacement measured from the unstretched spring position. Let <i>R</i> be the bowl radius, <i>r</i> the disk radius, and <i>a = R − r</i>. Measure the center angle φ and the rim angle ψ counterclockwise from downward vertical. With an arbitrary height datum, the disk center C and rim mass P have coordinates</p><div class="eq">X<sub>C</sub> = a sin φ,　Y<sub>C</sub> = x + a(1 − cos φ)<br>X<sub>P</sub> = X<sub>C</sub> + r sin ψ,　Y<sub>P</sub> = Y<sub>C</sub> − r cos ψ.</div>
+<h3>2. Impose rolling without slipping</h3><p>In the translating bowl frame the contact point is instantaneously at rest. Translation and spin contribute opposite tangential velocities. At the bottom, a disk moving right spins clockwise.</p><div class="eq">aφ̇ + rψ̇ = 0<br>ψ(t) = ψ(0) − (a/r)[φ(t) − φ(0)]<br>ψ̇ = −(a/r)φ̇,　ψ̈ = −(a/r)φ̈.</div><p>The disk’s rotation is fully determined by φ once its initial orientation is set. These relations hold at finite angles. The simulator uses ψ = −4φ, so the gold dot points straight down when the center passes through the bottom.</p>
+<h3>3. Calculate the energies</h3><p>Write M for the disk mass and m for the rim mass. Differentiation gives Ẋ<sub>C</sub> = a cos φ φ̇ and Ẏ<sub>C</sub> = ẋ + a sin φ φ̇. The disk has center moment of inertia I = Mr²/2. Add its center-of-mass kinetic energy and spin energy Iψ̇²/2.</p><div class="eq">T<sub>disk</sub> = ½Mẋ² + Ma sin φ ẋφ̇ + ¾Ma²φ̇².</div><p>The coefficient ¾ contains ½ from translation and ¼ from spin. The poster’s displayed disk energy omits the ½ contribution. Its positive spin relation also conflicts with the rim coordinates under the angle convention above.</p><div class="eq">Ẋ<sub>P</sub> = a(cos φ − cos ψ)φ̇<br>Ẏ<sub>P</sub> = ẋ + a(sin φ − sin ψ)φ̇<br>T<sub>m</sub> = ½m(Ẋ<sub>P</sub>² + Ẏ<sub>P</sub>²)<br>V = ½kx² + MgY<sub>C</sub> + mgY<sub>P</sub>.</div>
+<h3>4. Form the Lagrangian</h3><p>Define μ = M + m and substitute the rolling constraint before differentiating. B couples the vertical and angular velocities. D gives the angular inertia at each configuration.</p><div class="eq">B = a(μ sin φ − m sin ψ)<br>D = a²[3M/2 + 2m(1 − cos(φ − ψ))]<br>T = ½μẋ² + Bẋφ̇ + ½Dφ̇²<br>V = ½kx² + μgx + μga(1 − cos φ) − mgr cos ψ<br>L = T − V.</div>
+<h3>5. Apply the Euler–Lagrange equations</h3><p>With fixed endpoints, stationarity of the action ∫L dt gives d(∂L/∂q̇)/dt = ∂L/∂q for q = x and φ. A prime denotes differentiation with respect to φ along the rolling constraint.</p><div class="eq">B′ = a[μ cos φ + m(a/r) cos ψ]<br>D′ = 2ma²(R/r) sin(φ − ψ).</div><p>For x, the generalized momentum is μẋ + Bφ̇, and ∂L/∂x = −kx − μg. For φ, the momentum is Bẋ + Dφ̇, and ∂L/∂φ = B′ẋφ̇ + ½D′φ̇² − gB. Differentiating the momenta gives the coupled equations</p><div class="eq">μẍ + Bφ̈ + B′φ̇² + kx + μg = 0<br>Bẍ + Dφ̈ + ½D′φ̇² + gB = 0.</div>
+<h3>6. Compute the accelerations</h3><p>The display measures bowl height z = x + μg/k from static equilibrium. Substitution gives kx + μg = kz and z̈ = ẍ. To solve the two equations at each time step, define</p><div class="eq">F = −kz − B′φ̇²,　H = −gB − ½D′φ̇²<br>Δ = μD − B²<br>z̈ = (DF − BH)/Δ,　φ̈ = (μH − BF)/Δ.</div><p>The simulator integrates (z, φ, ż, φ̇) with fourth-order Runge–Kutta steps of 0.001 s. Each new release starts at z = 0 with both velocities zero. The default 60-second run uses M = 1 kg, m = 0.10 kg, R = 0.50 m, r = 0.10 m, k = 100 N/m, g = 9.81 m/s², φ(0) = 15°, and ψ(0) = −60°. These are example values selected for the animation. Angles in the calculation are in radians.</p>
+<h3>7. Check the solution</h3><p>For a fixed bowl and m = 0, the angular equation reduces to φ̈ + [2g/(3a)] sin φ = 0. This limit retains the rotational inertia of the rolling disk.</p><p>For the moving bowl, the simulator checks total mechanical energy T + V and the normal contact force at each integration step. For a contact force with horizontal and vertical components Qₓ and Qᵧ, the inward normal component is N = −Qₓ sin φ + Qᵧ cos φ. Horizontal momentum balance gives Qₓ = M Ẍ<sub>C</sub> + m Ẍ<sub>P</sub>. Vertical force balance on the massless bowl gives Qᵧ = μg − kz. The calculation stops if N reaches zero. The required static friction coefficient is the peak ratio |Qₓ cos φ + Qᵧ sin φ|/N.</p><p>In the default run the minimum normal force is approximately 4.86 N. At 0.50 s the bowl is about 2.12 cm below equilibrium, φ is −10.57°, and the disk has rotated to ψ = +42.27°. Pause and drag the time slider to inspect the reversal of spin at each turning point.</p></article>
+<footer><a href="#simulator">Return to the interactive simulator ↑</a><p class="url">Simulator URL<br><a id="address" href="#simulator">rolling_disk_simulator.html#simulator</a></p><p><a href="../chapters/03-two-degree-of-freedom.html">← Return to Chapter 3 — Analysis of Two-Degree-of-Freedom Systems</a></p></footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {sin,cos,abs,PI}=Math, a=.4,m=.1,mu=1.1,g=9.81,dt=.001;
+let k=100, frames=[], clock=0, playing=false, previous=0;
+function dynamics(state,diagnose=false){
+ const [z,q,v,w]=state, s=-4*q;
+ const B=a*(mu*sin(q)-m*sin(s)), Bp=a*(mu*cos(q)+4*m*cos(s));
+ const D=a*a*(1.5+2*m*(1-cos(5*q))), halfDp=5*m*a*a*sin(5*q);
+ const F=-k*z-Bp*w*w,H=-g*B-halfDp*w*w,det=mu*D-B*B;
+ const h=(mu*H-B*F)/det, f=(D*F-B*H)/det;
+ if(!diagnose)return [v,w,f,h];
+ const energy=(mu*v*v+2*B*v*w+D*w*w+k*z*z)/2+g*(mu*a*(1-cos(q))+m*.1*(1-cos(s)));
+ const horizontal=a*((mu*cos(q)-m*cos(s))*h-(mu*sin(q)+4*m*sin(s))*w*w);
+ const vertical=mu*g-k*z,normal=vertical*cos(q)-horizontal*sin(q);
+ return {energy,normal,friction:abs(horizontal*cos(q)+vertical*sin(q))/normal};
+}
+function advance(y){
+ const shifted=(rate,fraction)=>y.map((v,i)=>v+fraction*dt*rate[i]);
+ const first=dynamics(y),second=dynamics(shifted(first,.5)),third=dynamics(shifted(second,.5)),fourth=dynamics(shifted(third,1));
+ return y.map((v,i)=>v+dt*(first[i]+2*second[i]+2*third[i]+fourth[i])/6);
+}
+function pause(){playing=false;el('play').textContent='Play'}
+function calculate(){
+ pause();clock=0;k=Number(el('spring').value);
+ let y=[0,Number(el('angle').value)*PI/180,0,0], minN=Infinity,maxFriction=0,drift=0;
+ const initial=dynamics(y,true).energy;frames=[];
+ for(let i=0;i<=60000;i++){
+  const check=dynamics(y,true);
+  if(check.normal<=0)break;
+  minN=Math.min(minN,check.normal);maxFriction=Math.max(maxFriction,check.friction);drift=Math.max(drift,abs(check.energy/initial-1));
+  if(i%10===0)frames.push(y);
+  if(i<60000)y=advance(y);
+ }
+ el('seek').max=(frames.length-1)/100;
+ el('checks').textContent='Minimum contact force '+minN.toFixed(2)+' N · Required static friction coefficient '+maxFriction.toFixed(4)+' · Maximum relative energy drift '+drift.toExponential(1)+(frames.length<6001?' · Playback ends at the last saved point before contact loss.':'');
+ draw();
+}
+function drawChart(){
+ const canvas=el('chart'),width=canvas.clientWidth,height=115,pixel=window.devicePixelRatio||1;
+ if(width<=0)return;
+ if(canvas.width!==Math.round(width*pixel)||canvas.height!==Math.round(height*pixel)){canvas.width=Math.round(width*pixel);canvas.height=Math.round(height*pixel)}
+ const ctx=canvas.getContext('2d');ctx.setTransform(pixel,0,0,pixel,0,0);ctx.clearRect(0,0,width,height);
+ const left=45,right=width-20,scale=Math.max(.01,...frames.map(y=>abs(y[0])));
+ ctx.font='12px system-ui';ctx.fillStyle='#29434c';ctx.fillText('+'+(scale*100).toFixed(1),1,18);ctx.fillText('−'+(scale*100).toFixed(1),1,88);
+ ctx.fillText('0 s',left,109);ctx.fillText(el('seek').max+' s',right-22,109);
+ ctx.strokeStyle='#aac1b8';ctx.beginPath();ctx.moveTo(left,50);ctx.lineTo(right,50);ctx.stroke();
+ ctx.strokeStyle='#157466';ctx.beginPath();
+ frames.forEach((y,i)=>{const x=left+(right-left)*i/(frames.length-1),p=50-37*y[0]/scale;if(i===0)ctx.moveTo(x,p);else ctx.lineTo(x,p)});ctx.stroke();
+ const x=left+(right-left)*clock/Number(el('seek').max);ctx.strokeStyle='#ad511a';ctx.beginPath();ctx.moveTo(x,4);ctx.lineTo(x,94);ctx.stroke();
+}
+function draw(){
+ const frame=Math.min(frames.length-1,Math.round(clock*100)),[z,q,v,w]=frames[frame],deg=q*180/PI;
+ const top=129-360*z,cx=250+144*sin(q),cy=144*cos(q);
+ el('bowl').setAttribute('transform','translate(0 '+top+')');
+ el('disk').setAttribute('transform','translate('+cx+' '+cy+') rotate('+4*deg+')');
+ el('radial').setAttribute('d','M250 0L'+cx+' '+cy);
+ let coil='M250 15V28';for(let j=0;j<14;j++)coil+='L'+(250+(j%2?8:-8))+' '+(28+(top-40)*(j+.5)/14);
+ el('coil').setAttribute('d',coil+'L250 '+(top-10)+'V'+top);
+ el('time').textContent=(frame/100).toFixed(2)+' s';el('seek').value=frame/100;
+ el('values').textContent='Bowl '+(100*z).toFixed(2)+' cm   ·   Center φ '+deg.toFixed(2)+'°   ·   Spin ψ '+(-4*deg).toFixed(2)+'°   ·   Spin rate '+(-4*w).toFixed(2)+' rad/s';
+ drawChart();
+}
+function tick(now){
+ if(playing){clock=Math.min(Number(el('seek').max),clock+(now-previous)/1000*Number(el('rate').value));previous=now;draw();if(clock>=Number(el('seek').max))pause()}
+ if(playing)animation=requestAnimationFrame(tick);
+}
+let animation;
+el('play').onclick=()=>{cancelAnimationFrame(animation);if(playing){pause();return}if(clock>=Number(el('seek').max))clock=0;playing=true;previous=performance.now();el('play').textContent='Pause';animation=requestAnimationFrame(tick)};
+el('reset').onclick=()=>{pause();clock=0;draw()};
+el('seek').oninput=()=>{pause();clock=Number(el('seek').value);draw()};
+el('angle').onchange=el('spring').onchange=calculate;
+window.addEventListener('resize',()=>{if(frames.length)drawChart()});
+if(/^https?:$/.test(location.protocol))el('topAddress').textContent=el('address').textContent=location.href.split('#')[0]+'#simulator';
+calculate();
+</script></body></html>
