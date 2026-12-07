@@ -207,7 +207,33 @@
   footer.study-footer ul{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.25rem}
   footer.study-footer li{margin:0}
   footer.study-footer a{display:inline-flex;align-items:center;min-height:44px;color:#1c3a56}
-  </style>
+    /* In-text numbered citations linking to the reference list */
+  a.cite{text-decoration:none;white-space:nowrap}
+  a.cite:hover{text-decoration:underline}
+  li:target{background:#ece6db;box-shadow:0 0 0 6px #ece6db;border-radius:2px}
+  /* Print-only math font so Greek letters and bold math symbols embed in the PDF.
+     Noto Sans Math (SIL OFL 1.1), assets/fonts/NotoSansMath-Regular.ttf.
+     Screen rendering of equations is unchanged. */
+  @font-face{
+    font-family:"Study Math";
+    src:url("../assets/fonts/NotoSansMath-Regular.ttf") format("truetype");
+    font-weight:normal;
+    font-style:normal;
+  }
+  @media print{
+    @page{size:letter;margin:0.8in 0.85in}
+    .site-nav,.site-skip,.study-downloads,footer.study-footer{display:none !important}
+    html{background:#fff !important}
+    body{background:#fff !important;color:#000 !important}
+    body > main{max-width:none;padding:0}
+    a{color:#000 !important}
+    a.cite{color:#000 !important}
+    li:target{background:none;box-shadow:none}
+    h2,h3{break-after:avoid}
+    math[display=block]{break-inside:avoid}
+    math, math *{font-family:"Study Math","Noto Sans Math","DejaVu Serif",serif !important}
+  }
+</style>
 </head>
 <body>
 <a class="site-skip" href="#main">Skip to content</a>
@@ -230,6 +256,7 @@ vibrations</p>
 <p class="author">Javed Alam · Professor Emeritus, Youngstown State
 University</p>
 <p class="date">December 7, 2026</p>
+<p class="study-downloads"><a class="study-pdf" href="teacher-as-course-designer.pdf" download>Download the study as PDF</a></p>
 </header>
 <h2 id="abstract">Abstract</h2>
 <p>I am developing an open mechanical vibrations course around a simple
@@ -266,7 +293,7 @@ lesson can serve a student in my class or a learner who has never
 enrolled at my university.</p>
 <p>The choice of device affects whom the course can reach. The
 International Telecommunication Union estimated that four out of five
-people aged ten or older owned a mobile phone in 2024 [1]. That figure
+people aged ten or older owned a mobile phone in 2024 <a class="cite" href="#ref-1">[1]</a>. That figure
 includes basic phones. This prototype requires a web-capable phone or
 tablet and access to the published files. Its design target is an
 inexpensive device in portrait orientation. A large monitor, an
@@ -299,6 +326,53 @@ free-body diagram must have the same sign in the equation, the input
 control, and the plot. The teacher decides how to introduce the
 coordinate. The tool can carry that decision through the drawing, text,
 and code. Checking that it did so is part of authoring the lesson.</p>
+<h3 id="from-chatbots-to-reasoning-models-to-ai-agents">From chatbots to
+reasoning models to AI agents</h3>
+<p>Three stages in the development of AI tools help explain what an
+instructor can now do. The capabilities overlap: a teacher can use the
+same chat interface to ask a question, work through a calculation, or
+assign a task. The difference becomes clear when we give each system the
+same vibration problem.</p>
+<p><strong>Conversational chatbots.</strong> The first widely used tools
+supported a back-and-forth exchange. I could ask, “What happens to the
+natural period if I double the mass and keep the spring stiffness
+fixed?” The chatbot could explain the relationship, answer a follow-up
+question, or supply a sample program. I could then take that answer into
+my course material <a class="cite" href="#ref-6">[6]</a>.</p>
+<p><strong>Reasoning models.</strong> The next development gave the
+model more computation to work through a problem before answering. In an
+interface that offers a reasoning option, I can use it to examine the
+assumptions behind the result. For example, doubling the mass increases
+the undamped natural period by a factor of √2. If a student measures
+the interval between peaks in a damped simulation, the comparison
+requires the damped period. That distinction matters when designing an
+exercise: the prediction and the measurement must refer to the same
+physical quantity <a class="cite" href="#ref-7">[7]</a>.</p>
+<p><strong>AI agents.</strong> An agent can take the next step and carry
+out an assignment. In this course, the assignment begins with the PRD
+described above, which states what the student should learn, which model
+and assumptions to use, what the agent must deliver, and how the
+instructor will check the result. Given access to the course files and
+suitable tools, an agent can inspect an existing simulator, edit its
+code, run a specified case, examine the output, and revise the
+implementation <a class="cite" href="#ref-8">[8]</a>.</p>
+<p>Three terms describe how that work gets done. A tool performs an
+operation, such as editing a file or running a test. A skill supplies
+reusable instructions and supporting material for a recurring job, such
+as preparing a chapter in the course’s format <a class="cite" href="#ref-9">[9]</a>. A Model Context
+Protocol (MCP) server gives an AI application a standard way to access
+selected external tools or resources, such as files in a connected
+repository <a class="cite" href="#ref-10">[10]</a>.</p>
+<p>For the oscillator lesson, I could give an agent this acceptance
+check: Set the mass to 1 kg, the stiffness to 100 N/m, and damping and
+external force to zero. Release the mass from rest at a nonzero
+displacement. Measure the interval between successive peaks. Repeat at
+2 kg and report both measured periods against the analytical values of
+0.628 s and 0.889 s. The deliverable is a working lesson and a test
+result I can inspect. I supply the physical question, the reference
+calculation, and the judgment about whether the lesson is ready for
+students. In doing so, I also learn how to specify and supervise work
+with an AI agent.</p>
 <h2 id="three-problems-and-what-the-student-can-learn-from-each">3.
 Three problems and what the student can learn from each</h2>
 <h3 id="one-mass-predict-a-period-before-running-the-model">One mass:
@@ -460,8 +534,27 @@ original file into ChatGPT. Through live coding we reorganized the
 controls and added animations. ChatGPT then wrote the chapter explaining
 that model. For the two-degree-of-freedom system, we developed the
 chapter and then built its simulator. The disk problem added a third
-application of the same specification-and-review process. GrokBot
-manages the website and GitHub repository [2–4].</p>
+application of the same specification-and-review process.</p>
+<p>I direct the work and use ChatGPT and GrokBot for different parts of
+the project. I choose the engineering problem, specify what students
+should learn, and define how I will check the result. ChatGPT does most
+of the current writing and simulator development. It drafts the
+chapters, builds browser simulations from my specifications, and revises
+the explanations, controls, and animations as I test them. Each revision
+starts with the existing work. The original single-degree-of-freedom
+simulator, for example, became the basis for an improved animation and a
+chapter explaining the same physical model.</p>
+<p>I pass the reviewed material to GrokBot, which manages the course
+website and its GitHub repository. GrokBot updates the files, connects
+each chapter to the appropriate simulator, records the revision in Git,
+and publishes it at the existing course address. I then open the lesson
+on my phone and follow the same path a student would: read the
+explanation, run the simulation, and compare the motion with the
+equation. If the model or explanation needs work, I take that finding
+back to ChatGPT. If the published page, layout, or links need
+adjustment, I ask GrokBot to revise the relevant files and publish
+again. The cycle continues until the lesson meets the criteria I set
+for it. <a class="cite" href="#ref-2">[2–4]</a></p>
 <p>This sequence matters for course maintenance. The original program
 could be improved when a more convenient authoring tool became
 available. Chapter text, equations, and browser code can be revised
@@ -497,25 +590,38 @@ can use from a public web address.</p>
 <h2 id="references-and-project-materials">References and project
 materials</h2>
 <ol type="1">
-<li>International Telecommunication Union. <em>SDG indicator 5.b.1:
+<li id="ref-1">International Telecommunication Union. <em>SDG indicator 5.b.1:
 Proportion of individuals who own a mobile telephone</em>. <a
 href="https://www.itu.int/en/ITU-D/Statistics/Pages/SDGs-ITU-ICT-indicators.aspx">2024
 global ownership estimate</a>.</li>
-<li>Javed Alam. <em>A Universal, Browser-Based Vibration Simulation
+<li id="ref-2">Javed Alam. <em>A Universal, Browser-Based Vibration Simulation
 Framework Using JavaScript and Gemini 3.0 Antigravity IDE for Edge
 Devices</em>. Project manuscript, December 5, 2025. <a
 href="https://huggingface.co/spaces/Javedalam/sdof_simulator">Original
 simulator</a>.</li>
-<li>Javed Alam. <a
+<li id="ref-3">Javed Alam. <a
 href="https://jalam1001.github.io/mechanical-vibrations/"><em>Mechanical
 Vibrations: From Physical Systems to Equations and Interactive
 Simulations</em></a>. Public course prototype.</li>
-<li>Javed Alam. <a
+<li id="ref-4">Javed Alam. <a
 href="https://github.com/Jalam1001/mechanical-vibrations"><em>Mechanical
 Vibrations</em> source repository</a>. Chapter files, simulators, and
 revision history.</li>
-<li>Singiresu S. Rao. <em>Mechanical Vibrations</em>. Pearson.
+<li id="ref-5">Singiresu S. Rao. <em>Mechanical Vibrations</em>. Pearson.
 Background on free and forced response and normal modes.</li>
+<li id="ref-6">OpenAI. “Introducing ChatGPT.” November 30, 2022. <a
+href="https://openai.com/index/chatgpt/">https://openai.com/index/chatgpt/</a></li>
+<li id="ref-7">OpenAI. “Learning to Reason with LLMs.” September 12,
+2024. <a
+href="https://openai.com/index/learning-to-reason-with-llms/">https://openai.com/index/learning-to-reason-with-llms/</a></li>
+<li id="ref-8">Anthropic. “Building Effective Agents.” December 19,
+2024. <a
+href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a></li>
+<li id="ref-9">Agent Skills. “Agent Skills Overview.” <a
+href="https://agentskills.io/home">https://agentskills.io/home</a></li>
+<li id="ref-10">Model Context Protocol. “What Is the Model Context
+Protocol (MCP)?” <a
+href="https://modelcontextprotocol.io/docs/getting-started/intro">https://modelcontextprotocol.io/docs/getting-started/intro</a></li>
 </ol>
 </main>
 <footer class="study-footer">

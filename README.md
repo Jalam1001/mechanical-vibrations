@@ -4,7 +4,7 @@ What should a student be able to predict, change, and measure after reading an e
 
 - **Live site:** https://jalam1001.github.io/mechanical-vibrations/
 - **The study (HTML):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.html
-- **The study (PDF):** *not yet published — the PDF file was not included with the uploaded study HTML*
+- **The study (PDF):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.pdf
 
 ## Chapters
 
@@ -28,7 +28,9 @@ What should a student be able to predict, change, and measure after reading an e
 .
 ├── index.html                 Home page: title, abstract of the study, experiment cards, chapter list, simulation library
 ├── study/
-│   └── teacher-as-course-designer.html   The study, "The Teacher as Course Designer"
+│   ├── teacher-as-course-designer.html   The study, "The Teacher as Course Designer" (editable source)
+│   ├── teacher-as-course-designer.pdf    PDF generated from the study HTML
+│   └── build-pdf.sh                      Regenerates the PDF from the study HTML
 ├── chapters/
 │   ├── 01-introduction.html
 │   ├── 02-single-degree-of-freedom.html
@@ -39,10 +41,23 @@ What should a student be able to predict, change, and measure after reading an e
 │   └── rolling_disk_simulator.html     SIM-003
 ├── assets/
 │   ├── css/site.css           Shared top navigation, skip link (scoped under .site-nav / .site-skip)
+│   ├── fonts/                 Noto Sans Math, used only when printing the study PDF
 │   ├── favicon.svg            Oscillation-mark favicon
 │   └── illustrations/         Reserved for figures
 └── references/                Reserved for references
 ```
+
+## Study source and PDF
+
+The editable source of “The Teacher as Course Designer” is the HTML article, `study/teacher-as-course-designer.html`. The PDF `study/teacher-as-course-designer.pdf` is generated from that HTML, so both stay on the same revision.
+
+Regenerate the PDF after editing the HTML:
+
+```bash
+study/build-pdf.sh
+```
+
+The script uses headless Chrome/Chromium (`--print-to-pdf`, no browser header or footer) and Letter pages. The study’s print stylesheet hides the site navigation, the skip link, the “Download the study as PDF” button, and the page footer, and loads `assets/fonts/NotoSansMath-Regular.ttf` so the MathML Greek letters embed in the PDF. The download link sits in the title block, under the date, not in the navigation bar.
 
 ## Navigation
 

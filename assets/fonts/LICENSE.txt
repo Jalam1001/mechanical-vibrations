@@ -1,0 +1,8 @@
+Noto Sans Math
+Copyright 2018 Google LLC. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+https://scripts.sil.org/OFL
+
+NotoSansMath-Regular.ttf is used only in the print stylesheet of the study, so
+Greek letters and bold math symbols in the MathML equations embed in the PDF.
