@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Javed Alam · Professor Emeritus, Youngstown State University" />
+  <meta name="dcterms.date" content="2026-12-07" />
+  <title>The Teacher as Course Designer</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{box-sizing:border-box;max-width:45rem;margin:auto;padding:clamp(1rem,4vw,2.5rem);font:1.08rem/1.6 system-ui,sans-serif;color:#162b35;background:#fff}
+  h1,h2,h3{line-height:1.2;color:#153e50;text-wrap:balance}h2{margin-top:2em}a{color:#005c78;text-underline-offset:.15em}header{text-align:left;border-bottom:2px solid #36798a;margin-bottom:2rem}.subtitle{font-size:1.2em}math[display=block]{max-width:100%;overflow-x:auto;padding:.5em 0}p{overflow-wrap:break-word}@media(max-width:500px){body{font-size:1rem}h1{font-size:2rem}h2{font-size:1.4rem}}
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+  /* Site identity for the study page: warm paper, Prussian navy, copper accents. */
+  html{background-color:#f3eee6}
+  body{background:transparent;padding:0;max-width:none;color:#1a2330;font-family:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif}
+  body > main{max-width:45rem;margin:0 auto;padding:clamp(1rem,4vw,2.5rem)}
+  body h1,body h2,body h3{font-family:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;color:#12263a}
+  body h1{font-weight:600;font-size:clamp(2.3rem,6vw,3.4rem)}
+  body h2{font-weight:600;font-size:clamp(1.6rem,4vw,2rem)}
+  body h3{font-weight:600;font-size:clamp(1.3rem,3.2vw,1.55rem)}
+  body a{color:#1c3a56;text-underline-offset:.15em}
+  body a:hover{color:#6b4a2a}
+  body a:focus-visible{outline:3px solid #6b4a2a;outline-offset:2px;border-radius:3px}
+  header#title-block-header{border-bottom:2px solid #12263a}
+  header#title-block-header .subtitle{font-family:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;color:#1c3a56}
+  header#title-block-header .author,header#title-block-header .date{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;color:#3e4a58}
+  .study-downloads{margin:1.1rem 0 0}
+  .study-downloads a.study-pdf{
+    display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;
+    border:1.5px solid #12263a;border-radius:6px;background:#12263a;color:#f8f4ed;
+    font:600 .98rem/1.2 "Source Sans 3","Segoe UI",system-ui,sans-serif;text-decoration:none}
+  .study-downloads a.study-pdf:hover{background:#1c3a56;color:#fff}
+  .study-downloads a.study-pdf:focus-visible{outline:3px solid #6b4a2a;outline-offset:3px}
+  footer.study-footer{
+    max-width:45rem;margin:3rem auto 0;padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,4vw,2.5rem);padding-top:1.2rem;border-top:2px solid #12263a;
+    font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:.92rem;color:#3e4a58}
+  footer.study-footer p{margin:0 0 .3rem}
+  footer.study-footer strong{color:#12263a}
+  footer.study-footer ul{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.25rem}
+  footer.study-footer li{margin:0}
+  footer.study-footer a{display:inline-flex;align-items:center;min-height:44px;color:#1c3a56}
+  </style>
+</head>
+<body>
+<a class="site-skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="28" height="28">Mechanical Vibrations</a>
+    <ul class="site-nav-links">
+      <li><a class="site-nav-link" href="../index.html">Home</a></li>
+      <li><a class="site-nav-link" href="./teacher-as-course-designer.html" aria-current="page">The study</a></li>
+      <li><a class="site-nav-link" href="../index.html#contents">Chapters</a></li>
+      <li><a class="site-nav-link" href="../index.html#simulations">Simulators</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main">
+<header id="title-block-header">
+<h1 class="title">The Teacher as Course Designer</h1>
+<p class="subtitle">A phone-first prototype for teaching mechanical
+vibrations</p>
+<p class="author">Javed Alam · Professor Emeritus, Youngstown State
+University</p>
+<p class="date">December 7, 2026</p>
+</header>
+<h2 id="abstract">Abstract</h2>
+<p>I am developing an open mechanical vibrations course around a simple
+requirement: a student with a modest smartphone should be able to read
+the model, predict a response, and run the experiment from the same
+lesson. The instructor specifies the physical system, assumptions,
+equations, initial conditions, and behavior the student should observe.
+An AI coding tool turns that specification into a draft chapter and
+browser simulation. The instructor runs the model, checks the result,
+and revises both. The present prototype contains three chapters and
+three simulators: a single oscillator, two coupled masses, and a disk
+rolling in a spring-supported bowl. This paper describes the authoring
+method, the engineering checks it requires, and the design decisions
+imposed by a small screen. The work demonstrates a direct route from an
+instructor’s specification to public course material. Completion of the
+course, systematic low-cost-device testing, and evaluation with students
+remain ahead.</p>
+<h2 id="start-with-the-device-the-student-has">1. Start with the device
+the student has</h2>
+<p>In the teaching sequence I used for years, I assigned a textbook,
+prepared notes for my class, and sometimes gave students a program to
+type and run. Each step served a purpose. The book supplied a
+derivation, my notes explained the assumptions, and the program produced
+the response. The student had to assemble those pieces. A wrong sign in
+a copied program could turn a vibration exercise into an afternoon of
+debugging.</p>
+<p>Consider the question I actually want a student to answer: <em>If I
+double the mass on a spring and release it from the same displacement,
+how much longer will one cycle take?</em> The student needs an equation,
+a prediction, and a way to measure the period. A phone can present all
+three. The learner can read a short derivation, open the simulator,
+change one parameter, and compare two successive peaks. The same public
+lesson can serve a student in my class or a learner who has never
+enrolled at my university.</p>
+<p>The choice of device affects whom the course can reach. The
+International Telecommunication Union estimated that four out of five
+people aged ten or older owned a mobile phone in 2024 [1]. That figure
+includes basic phones. This prototype requires a web-capable phone or
+tablet and access to the published files. Its design target is an
+inexpensive device in portrait orientation. A large monitor, an
+installed engineering package, and a student account would each add a
+requirement that the vibration problem itself does not impose.</p>
+<h2 id="specify-the-lesson-as-an-engineering-problem">2. Specify the
+lesson as an engineering problem</h2>
+<p>The instructor’s first deliverable is a written project requirements
+document (PRD). For a lesson, I would start it with one sentence
+describing what a student should be able to predict. That sentence
+determines which model is adequate, which parameters need controls, and
+what the output must show. A mass and a linear spring are sufficient for
+a lesson on natural period. Adding a second mass at that stage would
+introduce a second frequency before the student has learned to measure
+the first.</p>
+<p>The specification then defines the coordinate origin, positive
+direction, units, forces, and initial state. It states which quantities
+the learner may change and which remain fixed across a comparison.
+Finally, it gives an acceptance check. For a release from rest, for
+example, the first frame must show the prescribed displacement and the
+first point of the velocity trace must be zero. A moving picture can
+look plausible even when the code starts at the wrong position. A check
+expressed in physical terms gives the teacher a basis for accepting or
+rejecting the generated program.</p>
+<p>In this project, <em>vibe coding</em> means supplying those
+requirements in ordinary language, running the resulting software, and
+giving the coding tool specific corrections. The same specification
+guides the chapter. A displacement labeled positive to the right in a
+free-body diagram must have the same sign in the equation, the input
+control, and the plot. The teacher decides how to introduce the
+coordinate. The tool can carry that decision through the drawing, text,
+and code. Checking that it did so is part of authoring the lesson.</p>
+<h2 id="three-problems-and-what-the-student-can-learn-from-each">3.
+Three problems and what the student can learn from each</h2>
+<h3 id="one-mass-predict-a-period-before-running-the-model">One mass:
+predict a period before running the model</h3>
+<p>Chapter 2 develops the single-degree-of-freedom oscillator. Let
+displacement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+be measured from static equilibrium, with mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+viscous damping coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+stiffness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+and applied force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t)</annotation></semantics></math>.
+Its equation is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mover><mi>u</mi><mo accent="true">̈</mo></mover><mo>+</mo><mi>c</mi><mover><mi>u</mi><mo accent="true">̇</mo></mover><mo>+</mo><mi>k</mi><mi>u</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">m\ddot u+c\dot u+ku=F(t).</annotation></semantics></math></p>
+<p>Start with free vibration. Set the external force and damping to
+zero, displace the mass by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>0</mn></msub><annotation encoding="application/x-tex">u_0</annotation></semantics></math>,
+and release it from rest. The solution is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>n</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(t)=u_0\cos(\omega_n t)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mi>k</mi><mi>/</mi><mi>m</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_n=\sqrt{k/m}</annotation></semantics></math>.
+The corresponding period in seconds is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mi>m</mi><mi>/</mi><mi>k</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">T=2\pi\sqrt{m/k}.</annotation></semantics></math></p>
+<p>For a worked check, take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>
+kg and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">k=100</annotation></semantics></math>
+N/m. The predicted period is 0.628 s. Doubling the mass gives 0.889 s, a
+factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math>.
+The initial displacement sets the amplitude and drops out of the period
+calculation. These are analytical reference values for a student
+experiment. Measure peak-to-peak time on the simulated trace and compare
+it with each prediction. The animation shows which physical position
+corresponds to a peak. The graph supplies the time interval.</p>
+<p>Next, restore the mass to its original value and introduce damping.
+For an underdamped system the free-response envelope decays as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>c</mi><mi>t</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">e^{-ct/(2m)}</annotation></semantics></math>.
+Now the learner has two observations to distinguish: the spacing between
+peaks and the reduction in successive peak heights. External forcing
+belongs in a subsequent run. Under harmonic forcing, the early response
+depends on the initial state, while the sustained response of a damped
+system follows the forcing frequency. A short time window can hide that
+distinction. The instructor should specify a duration long enough to see
+the transient decay. <a
+href="https://jalam1001.github.io/mechanical-vibrations/chapters/02-single-degree-of-freedom.html">Read
+Chapter 2</a> · <a
+href="https://jalam1001.github.io/mechanical-vibrations/simulations/sdof_simulator_v5.html">Run
+the single oscillator</a></p>
+<h3 id="two-masses-make-the-coupling-visible">Two masses: make the
+coupling visible</h3>
+<p>Chapter 3 begins with a two-story shear frame idealized by two floor
+masses and two lateral coordinates. The coupling spring responds to
+relative displacement. If its ends move by equal amounts in the same
+direction, its extension is zero. If one end moves while the other stays
+fixed, it develops equal and opposite forces at its ends. That
+observation explains the off-diagonal stiffness terms and gives the
+teacher a simple sign check.</p>
+<p>For an undamped, unforced linear model, the governing equation and
+the modal condition are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mover><mi>𝐮</mi><mo accent="true">̈</mo></mover><mo>+</mo><mi>K</mi><mi>𝐮</mi><mo>=</mo><mn>𝟎</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">M\ddot{\mathbf u}+K\mathbf u=\mathbf 0,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝛟</mi><mo>=</mo><mn>𝟎</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(K-\omega^2 M)\boldsymbol\phi=\mathbf 0.</annotation></semantics></math></p>
+<p>The two entries of a mode shape specify relative displacements. Their
+common scale is arbitrary. To design a revealing experiment, start both
+masses at rest with displacements proportional to one mode shape. In the
+ideal undamped model, the two coordinates should retain that shape as
+they oscillate. Excite both modes and the ratio of the displacements
+generally varies with time. Seeing two masses move makes the meaning of
+the eigenvector accessible to a student who can solve the determinant
+but cannot yet picture the result. <a
+href="https://jalam1001.github.io/mechanical-vibrations/chapters/03-two-degree-of-freedom.html">Read
+Chapter 3</a> · <a
+href="https://jalam1001.github.io/mechanical-vibrations/simulations/vibration_lab_v5.html">Run
+the two-mass system</a></p>
+<h3 id="a-rolling-disk-design-the-animation-around-the-constraint">A
+rolling disk: design the animation around the constraint</h3>
+<p>The third simulator shows a disk rolling inside a spring-supported
+bowl. The center of the disk moves along a curved path while the disk
+rotates about its center. A translation plot alone cannot show whether
+the displayed spin is consistent with that travel. The instructor must
+identify the reference frame and specify the rolling condition at the
+contact point.</p>
+<p>For rolling without slip, the tangential velocities of the two
+contacting surfaces are equal at contact. A useful design check is to
+mark a radius on the disk and follow it as the disk moves. With the bowl
+held fixed, the instantaneous disk contact point should have zero
+velocity relative to the bowl. With the bowl moving, its surface
+velocity enters the comparison. This is a reason to use animation: the
+learner can examine the mechanical constraint that connects two visible
+motions. It is also a reason to review the animation as carefully as the
+equations. <a
+href="https://jalam1001.github.io/mechanical-vibrations/chapters/03-two-degree-of-freedom.html">Read
+Chapter 3</a> · <a
+href="https://jalam1001.github.io/mechanical-vibrations/simulations/rolling_disk_simulator.html">Run
+the rolling disk</a></p>
+<h2 id="numerical-checks-before-publication">4. Numerical checks before
+publication</h2>
+<p>A plotted trajectory is a numerical result. For the single
+oscillator, the solver advances two state variables, displacement and
+velocity. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mover><mi>u</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">v=\dot u</annotation></semantics></math>,
+the rate equations are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>v</mi><mo accent="true">̇</mo></mover><mo>=</mo><mfrac><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>c</mi><mi>v</mi><mo>−</mo><mi>k</mi><mi>u</mi></mrow><mi>m</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\dot u=v,\qquad \dot v=\frac{F(t)-cv-ku}{m}.</annotation></semantics></math></p>
+<p>A fourth-order Runge–Kutta update evaluates the rates at four stages
+of a time step. Accuracy depends on the step size relative to the
+shortest period in the model. The display has a different job. It draws
+selected computed states at a rate the device can sustain. A slower
+display should skip drawing intermediate states if necessary while
+preserving the solver’s time scale. Otherwise the same problem can
+appear to have a different period on a cheaper phone.</p>
+<p>A practical acceptance test begins with the undamped example above.
+Compare the computed peaks with the analytical period over several
+cycles, then halve the numerical step and repeat. Inspect both phase
+drift and amplitude drift. For free vibration the mechanical energy is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><mi>k</mi><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">E=mv^2/2+ku^2/2</annotation></semantics></math>.
+It is constant in the undamped model and satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>E</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>−</mi><mi>c</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\dot E=-cv^2</annotation></semantics></math>
+with viscous damping. A trace that gains energy during unforced damped
+motion warrants investigation. For two masses, repeat the test at the
+higher natural frequency, which can set a tighter step-size requirement.
+These checks define how I would qualify a lesson for release. The
+present study reports no measured error bound across the full control
+ranges.</p>
+<h2 id="design-for-a-student-holding-a-phone">5. Design for a student
+holding a phone</h2>
+<p>A desktop layout can keep a diagram, several sliders, and two plots
+side by side. Scaled to portrait width, the graph labels become
+difficult to read and a finger can cover the value being adjusted. For a
+small screen I would organize the lesson in the order of the experiment:
+state the question, show the model and its sign convention, enter the
+initial conditions, apply any force, and inspect the response. Link the
+simulator near the opening of the chapter for a returning student and
+again after the derivation for a first-time reader.</p>
+<p>Keep the parameter name, units, and current value together.
+Distinguish forcing frequency from natural frequency and identify
+whether the control uses hertz or radians per second. Keep the time axis
+calibrated when a run is extended. A useful phone check is to ask a
+reader to double the mass, leave the stiffness fixed, and report the new
+period without rotating the device. That single task exercises
+legibility, touch controls, parameter retention, and plot
+interpretation.</p>
+<p>JavaScript lets the browser compute the response on the learner’s
+device. Once the required page and assets have loaded, changing a
+parameter need not send a new simulation job to a server. This limits
+the computing service the instructor has to maintain. A separate
+engineering question is how the lesson behaves on an entry-level handset
+or an intermittent connection. Load time, memory use, control response,
+and readable plot size should be measured on representative devices
+before making a general performance claim.</p>
+<h2 id="from-one-simulator-to-a-public-course-prototype">6. From one
+simulator to a public course prototype</h2>
+<p>The work began in 2025 with an SDOF simulator specified in English
+and built using Gemini 3 in Google Antigravity, a development
+environment resembling VS Code. In the next iteration I brought the
+original file into ChatGPT. Through live coding we reorganized the
+controls and added animations. ChatGPT then wrote the chapter explaining
+that model. For the two-degree-of-freedom system, we developed the
+chapter and then built its simulator. The disk problem added a third
+application of the same specification-and-review process. GrokBot
+manages the website and GitHub repository [2–4].</p>
+<p>This sequence matters for course maintenance. The original program
+could be improved when a more convenient authoring tool became
+available. Chapter text, equations, and browser code can be revised
+together, and GitHub records the changes. If a student finds that an
+arrow points opposite to the coordinate used in the plot, the instructor
+can correct the drawing at its source. The next reader receives that
+correction at the same course address.</p>
+<p>The teacher’s role consequently extends to designing and maintaining
+the learning environment. For these lessons, an instructor can select
+the problem, commission the implementation in ordinary language, inspect
+it, and distribute it directly. A separate textbook production cycle,
+software installer, or institutional course portal is optional. Hosting
+and development tools still perform real work. What changes is who
+controls the teaching sequence and how many handoffs a revision
+requires.</p>
+<h2 id="scope-and-conclusion">7. Scope and conclusion</h2>
+<p>The prototype currently provides an introductory chapter, chapters on
+one- and two-degree-of-freedom systems, and three browser simulations.
+It establishes that an instructor can take a mechanical model through
+explanation, implementation, revision, and public distribution. It does
+not yet constitute a complete vibrations course. A classroom evaluation
+could start with the period experiment: record a student’s prediction,
+have the student run the two cases, and ask for an explanation of the
+measured ratio. That would test the intended learning outcome
+directly.</p>
+<p>The phone is a plausible primary learning device for this kind of
+work because it can carry both the explanation and the experiment. The
+teacher’s central contribution is the design of that experiment:
+selecting the physical question, deciding what the learner must vary or
+observe, and specifying how a correct result can be recognized. The
+three examples show how to put that judgment into a form another person
+can use from a public web address.</p>
+<h2 id="references-and-project-materials">References and project
+materials</h2>
+<ol type="1">
+<li>International Telecommunication Union. <em>SDG indicator 5.b.1:
+Proportion of individuals who own a mobile telephone</em>. <a
+href="https://www.itu.int/en/ITU-D/Statistics/Pages/SDGs-ITU-ICT-indicators.aspx">2024
+global ownership estimate</a>.</li>
+<li>Javed Alam. <em>A Universal, Browser-Based Vibration Simulation
+Framework Using JavaScript and Gemini 3.0 Antigravity IDE for Edge
+Devices</em>. Project manuscript, December 5, 2025. <a
+href="https://huggingface.co/spaces/Javedalam/sdof_simulator">Original
+simulator</a>.</li>
+<li>Javed Alam. <a
+href="https://jalam1001.github.io/mechanical-vibrations/"><em>Mechanical
+Vibrations: From Physical Systems to Equations and Interactive
+Simulations</em></a>. Public course prototype.</li>
+<li>Javed Alam. <a
+href="https://github.com/Jalam1001/mechanical-vibrations"><em>Mechanical
+Vibrations</em> source repository</a>. Chapter files, simulators, and
+revision history.</li>
+<li>Singiresu S. Rao. <em>Mechanical Vibrations</em>. Pearson.
+Background on free and forced response and normal modes.</li>
+</ol>
+</main>
+<footer class="study-footer">
+<p><strong>Mechanical Vibrations</strong> &middot; Javed Alam</p>
+<ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../index.html#contents">Chapters</a></li>
+<li><a href="../index.html#simulations">Simulators</a></li>
+<li><a href="https://github.com/Jalam1001/mechanical-vibrations">GitHub repository</a></li>
+</ul>
+</footer>
+</body>
+</html>

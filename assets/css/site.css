@@ -1,0 +1,161 @@
+/* Shared site chrome for Mechanical Vibrations.
+   Everything here is scoped under .site-nav / .site-skip / .site-footer-nav,
+   so pages that load this file keep their own content styling unchanged. */
+
+.site-skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -5rem;
+  z-index: 1000;
+  padding: 0.7rem 1rem;
+  min-height: 44px;
+  background: #12263a;
+  color: #f8f4ed !important;
+  font: 600 0.95rem/1.2 "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  text-decoration: none;
+  border-radius: 0 0 6px 6px;
+}
+.site-skip:focus,
+.site-skip:focus-visible {
+  top: 0;
+  outline: 3px solid #c4894a;
+  outline-offset: 2px;
+}
+
+.site-nav {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f8f4ed;
+  border-bottom: 1px solid #d6ccbe;
+  color: #1a2330;
+  font: 500 0.95rem/1.3 "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+.site-nav *,
+.site-nav *::before,
+.site-nav *::after { box-sizing: border-box; }
+
+.site-nav .site-nav-inner {
+  width: min(68rem, 100%);
+  margin: 0 auto;
+  padding: 0.35rem clamp(0.75rem, 3vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-nav .site-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  color: #12263a !important;
+  font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.site-nav .site-nav-brand img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex: none;
+}
+
+.site-nav ul.site-nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.15rem;
+}
+.site-nav ul.site-nav-links li { margin: 0; padding: 0; list-style: none; }
+
+.site-nav a.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  color: #1c3a56 !important;
+  font: 600 0.95rem/1.2 "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  text-decoration: none !important;
+}
+.site-nav a.site-nav-link:hover {
+  color: #6b4a2a !important;
+  background: #ece6db;
+  text-decoration: underline !important;
+  text-underline-offset: 0.2em;
+}
+.site-nav a.site-nav-link[aria-current="page"] {
+  color: #12263a !important;
+  box-shadow: inset 0 -2px 0 #9a6b3f;
+  border-radius: 6px 6px 0 0;
+}
+
+/* Contextual row: previous / next chapter, back to chapter, study link */
+.site-nav .site-nav-context {
+  border-top: 1px solid #e3dbcf;
+  background: #f3eee6;
+}
+.site-nav .site-nav-context-inner {
+  width: min(68rem, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(0.75rem, 3vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+.site-nav .site-nav-seq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.site-nav a.site-nav-seq-link,
+.site-nav a.site-nav-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #1c3a56 !important;
+  font: 500 0.9rem/1.2 "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  text-decoration: none !important;
+}
+.site-nav a.site-nav-seq-link:hover,
+.site-nav a.site-nav-quiet:hover {
+  color: #6b4a2a !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.2em;
+}
+.site-nav a.site-nav-quiet { color: #3e4a58 !important; }
+.site-nav .site-nav-next { margin-left: auto; }
+
+.site-nav a:focus-visible,
+.site-nav .site-nav-brand:focus-visible {
+  outline: 3px solid #6b4a2a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .site-nav .site-nav-inner { padding-top: 0.15rem; padding-bottom: 0.15rem; }
+  .site-nav ul.site-nav-links { width: 100%; justify-content: flex-start; }
+  .site-nav a.site-nav-link { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a { transition: color 0.15s ease, background-color 0.15s ease; }
+}
+
+@media print {
+  .site-nav, .site-skip { display: none !important; }
+}

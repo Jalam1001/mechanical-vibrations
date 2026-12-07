@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single Degree of Freedom System (SDOF)</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single Degree of Freedom System (SDOF)</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:24px;background:#eff3f5;color:#152b40;font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px}h2{font-size:21px}h3{font-size:17px;margin-top:18px}header small{color:#006a72;font-weight:750;letter-spacing:2px}section,article{background:white;padding:20px;border-radius:16px;margin:14px 0;min-width:0}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px solid #dce4eb}button,select,input{font:inherit;accent-color:#007688}button,select,input[type=number]{border:1px solid #b6c7d3;background:white;color:#152b40;padding:6px;border-radius:8px}button,select,input[type=range]{cursor:pointer}button{padding:7px 13px;font-weight:650}button:hover{background:#d9edf5}input[type=range]{width:100%;margin:3px 0;height:23px}input[type=number]{width:91px;text-align:right}label,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.row{flex-wrap:wrap}label{font-size:15px}#screen{background:#101e31;color:white;position:sticky;top:8px;font-variant-numeric:tabular-nums}canvas{width:100%;display:block}#model{height:166px}#plots{height:clamp(270px,39vh,400px);touch-action:pan-y;cursor:crosshair}#play{background:#65dfc4;min-width:78px;border-color:transparent}#seek{accent-color:#65dfc4}#screen small{color:#bdcddd}#screen h2{margin:0}#clock{font-weight:bold}#examples{width:100%;margin-bottom:12px}.eq{background:#edf4f7;padding:12px;border-radius:8px;line-height:1.85;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.note{color:#4a6175;font-size:14px}a{color:#006a72}#screen a{color:#82dfd0}nav{display:flex;gap:18px;font-weight:650}#steps{max-width:900px;margin:auto}#steps p{margin-top:8px}
 @media(max-width:800px){main{display:flex;flex-direction:column;gap:0}section{width:100%;margin:6px 0}body{padding:12px}article,section{padding:14px}#screen{position:static;padding:12px}#model{height:145px}button{padding:7px 9px}#screen h2{font-size:17px}}
 .substep{padding:8px 0;border-bottom:1px solid #cbdce6}#model{height:166px}
@@ -13,7 +14,25 @@ footer{border-top:1px solid #cad8e0;margin-top:22px}
 .eq b{color:#075a70}nav{flex-wrap:wrap}
 
 .theory-panel{background:#1e293b;color:#f8fafc;padding:22px;border:1px solid #334155}.theory-panel h2{border-bottom:1px solid #40546b;padding-bottom:12px}.theory-content{display:grid;gap:8px}.theory-block h3{color:#a5b4fc;margin:12px 0 6px}.theory-block ul{list-style:none;padding:0;margin:0}.theory-block li,.theory-block p{color:#cbd5e1;margin:4px 0}.theory-block strong{color:#f8fafc}.theory-block .math{color:#67d4fa;font:italic 1.15em Cambria,Georgia,serif}.theory-footer{background:#334155;border-left:4px solid #34d399;border-radius:6px;padding:12px;margin-top:16px;color:#dbeafe}.theory-footer strong{color:#6ee7b7}
-</style><header><small>MECHANICAL VIBRATIONS · SIM-001</small><h1>Single Degree of Freedom System (SDOF)</h1><p>A block slides on a frictionless horizontal guide, connected to a fixed wall by a linear spring and viscous damper. Rightward displacement from equilibrium is positive.</p><nav><a href="#controls">Inputs</a><a href="#screen">Motion &amp; plots</a><a href="#work">Calculations</a></nav></header><section class="theory-panel">
+</style><link rel="stylesheet" href="../assets/css/site.css">
+<a class="site-skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="28" height="28">Mechanical Vibrations</a>
+    <ul class="site-nav-links">
+      <li><a class="site-nav-link" href="../index.html">Home</a></li>
+      <li><a class="site-nav-link" href="../study/teacher-as-course-designer.html">The study</a></li>
+      <li><a class="site-nav-link" href="../index.html#contents">Chapters</a></li>
+      <li><a class="site-nav-link" href="../index.html#simulations">Simulators</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-context">
+    <div class="site-nav-context-inner">
+      <a class="site-nav-seq-link" href="../chapters/02-single-degree-of-freedom.html">&larr; Back to Chapter 2</a>
+    </div>
+  </div>
+</nav>
+<header id="main"><small>MECHANICAL VIBRATIONS · SIM-001</small><h1>Single Degree of Freedom System (SDOF)</h1><p>A block slides on a frictionless horizontal guide, connected to a fixed wall by a linear spring and viscous damper. Rightward displacement from equilibrium is positive.</p><nav><a href="#controls">Inputs</a><a href="#screen">Motion &amp; plots</a><a href="#work">Calculations</a></nav></header><section class="theory-panel">
             <h2>Theory & Guide</h2>
             <div class="theory-content">
                 <div class="theory-block">
