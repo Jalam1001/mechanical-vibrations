@@ -1,6 +1,6 @@
 # Mechanical Vibrations — The Teacher as Course Designer
 
-What should a student be able to predict, change, and measure after reading an engineering lesson? This repository is a phone-first mechanical vibrations prototype by Javed Alam that explores how teachers can design, test, and publish their own interactive course material for students and independent learners. The prototype contains three chapters and three browser simulators, which serve as the working examples.
+What should a student be able to predict, change, and measure after reading an engineering lesson? This repository is a phone-first mechanical vibrations prototype by Javed Alam that explores how teachers can design, test, and publish their own interactive course material for students and independent learners. The prototype contains four chapters and four browser simulators, which serve as the working examples.
 
 - **Live site:** https://jalam1001.github.io/mechanical-vibrations/
 - **The study (HTML):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.html
@@ -13,6 +13,7 @@ What should a student be able to predict, change, and measure after reading an e
 | Chapter 1 — Introduction to Mechanical Vibrations | https://jalam1001.github.io/mechanical-vibrations/chapters/01-introduction.html |
 | Chapter 2 — Analysis of Single-Degree-of-Freedom Systems | https://jalam1001.github.io/mechanical-vibrations/chapters/02-single-degree-of-freedom.html |
 | Chapter 3 — Analysis of Two-Degree-of-Freedom Systems | https://jalam1001.github.io/mechanical-vibrations/chapters/03-two-degree-of-freedom.html |
+| Chapter 4 — Transverse Vibration of Beams | https://jalam1001.github.io/mechanical-vibrations/chapters/04-beam-vibration.html |
 
 ## Simulators
 
@@ -21,6 +22,7 @@ What should a student be able to predict, change, and measure after reading an e
 | SIM-001 — Single-Degree-of-Freedom System | Chapter 2 | https://jalam1001.github.io/mechanical-vibrations/simulations/sdof_simulator_v5.html |
 | SIM-002 — Two-Degree-of-Freedom Spring–Mass System | Chapter 3 | https://jalam1001.github.io/mechanical-vibrations/simulations/vibration_lab_v5.html |
 | SIM-003 — Rolling Disk in a Spring-Supported Bowl | Chapter 3 | https://jalam1001.github.io/mechanical-vibrations/simulations/rolling_disk_simulator.html |
+| SIM-004 — Beam Mode Simulator | Chapter 4 | https://jalam1001.github.io/mechanical-vibrations/simulations/beam_mode_simulator.html |
 
 ## Repository layout
 
@@ -34,11 +36,13 @@ What should a student be able to predict, change, and measure after reading an e
 ├── chapters/
 │   ├── 01-introduction.html
 │   ├── 02-single-degree-of-freedom.html
-│   └── 03-two-degree-of-freedom.html
+│   ├── 03-two-degree-of-freedom.html
+│   └── 04-beam-vibration.html
 ├── simulations/
 │   ├── sdof_simulator_v5.html          SIM-001
 │   ├── vibration_lab_v5.html           SIM-002
-│   └── rolling_disk_simulator.html     SIM-003
+│   ├── rolling_disk_simulator.html     SIM-003
+│   └── beam_mode_simulator.html        SIM-004
 ├── assets/
 │   ├── css/site.css           Shared top navigation, skip link (scoped under .site-nav / .site-skip)
 │   ├── fonts/                 Noto Sans Math, used only when printing the study PDF

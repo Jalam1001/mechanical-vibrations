@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beam Mode Simulator (SIM-004)</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#eff3f5;color:#152b40;font:16px/1.5 system-ui,sans-serif;overflow-x:hidden}.page{max-width:1250px;margin:auto;padding:24px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;line-height:1.15}h2{font-size:21px}h3{font-size:17px;margin-top:18px}header small{color:#006a72;font-weight:750;letter-spacing:2px}section,article{background:white;padding:20px;border-radius:16px;margin:14px 0;min-width:0}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}details{border-top:1px solid #dce4eb}button,select,input{font:inherit;accent-color:#007688}button,select,input[type=number]{border:1px solid #b6c7d3;background:white;color:#152b40;padding:6px 10px;border-radius:8px;min-height:44px}button,select,input[type=range]{cursor:pointer}button{padding:7px 13px;font-weight:650;touch-action:manipulation}button:hover{background:#d9edf5}select{max-width:100%}input[type=range]{width:100%;margin:4px 0 8px;height:32px}input[type=number]{width:118px;text-align:right}label,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.row{flex-wrap:wrap}label{font-size:15px;margin:6px 0}.field{margin:4px 0 2px}.unit{color:#4a6175;font-size:14px}#preset{width:100%;margin:4px 0 10px}#screen{background:#101e31;color:white;font-variant-numeric:tabular-nums}#screen h2{margin:0}#screen small{color:#bdcddd}#screen a{color:#82dfd0}canvas{width:100%;display:block;border-radius:10px}#beam{height:230px;background:#0b1626;margin:10px 0}#frf{height:250px;background:#0b1626;margin:10px 0 4px;touch-action:pan-y;cursor:crosshair}#play{background:#65dfc4;min-width:96px;border-color:transparent;color:#0b1626}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:#1b2d45;color:#dce8f2;border-color:#3b516b}.tabs button[aria-pressed=true]{background:#82dfd0;color:#0b1626;border-color:transparent}#screen .row button,#screen select{background:#1b2d45;color:white;border-color:#3b516b}#screen #play{background:#65dfc4;color:#0b1626}.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px 18px;margin:10px 0 4px}.given>div{border-top:1px solid #40546b;padding-top:5px;min-width:0}.given b{display:block;font:650 13px system-ui;color:#bdcddd}.given span{font:18px/1.35 Cambria,Georgia,serif;overflow-wrap:anywhere}.eq{background:#edf4f7;padding:12px;border-radius:8px;line-height:1.85;overflow-wrap:anywhere;font:17px/1.8 Cambria,Georgia,serif}.note{color:#4a6175;font-size:14px}a{color:#006a72}nav.local{display:flex;gap:6px 18px;font-weight:650;flex-wrap:wrap}nav.local a{padding:8px 0;display:inline-block}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;border-bottom:1px solid #dce4eb;text-align:right}th:first-child,td:first-child{text-align:left}thead th{border-bottom:2px solid #007688;font-size:14px}td small{color:#4a6175;display:block;font-size:13px}.good{color:#007054}.warn{color:#9a4b00}.hidden{display:none!important}.derived{font-size:14px;color:#4a6175;margin:6px 0 4px}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#bdcddd}.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}.tunes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}footer{margin:24px 0 8px}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:0}section{width:100%;margin:6px 0}.page{padding:12px}article,section{padding:14px}#screen{padding:12px}#beam{height:190px}#frf{height:220px}#screen h2{font-size:18px}}
+</style><link rel="stylesheet" href="../assets/css/site.css"></head><body>
+<a class="site-skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="28" height="28">Mechanical Vibrations</a>
+    <ul class="site-nav-links">
+      <li><a class="site-nav-link" href="../index.html">Home</a></li>
+      <li><a class="site-nav-link" href="../study/teacher-as-course-designer.html">The study</a></li>
+      <li><a class="site-nav-link" href="../index.html#contents">Chapters</a></li>
+      <li><a class="site-nav-link" href="../index.html#simulations">Simulators</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-context">
+    <div class="site-nav-context-inner">
+      <a class="site-nav-seq-link" href="../chapters/04-beam-vibration.html">&larr; Back to Chapter 4</a>
+    </div>
+  </div>
+</nav>
+<div class="page">
+<header id="main"><small>MECHANICAL VIBRATIONS · SIM-004</small><h1>Beam Mode Simulator</h1><p>A uniform Euler–Bernoulli beam is divided into Hermite cubic finite elements, as in Section 4.6. Choose the supports and the mesh, watch each mode shape against the exact solution, then apply a harmonic point force and explore resonance by modal superposition.</p><nav class="local"><a href="#controls">Inputs</a><a href="#screen">Beam motion</a><a href="#freqs">Frequencies</a><a href="#theory">How it works</a></nav></header>
+<main><section id="controls"><h2>System inputs</h2>
+<select id="preset" aria-label="Example"><option value="0">Example 4.1 — steel cantilever, 0.6 m</option><option value="1">Example 4.3 — 20 m footbridge</option><option value="c" disabled>Custom values</option></select>
+<label>Supports <select id="sup"><option value="ss">Simply supported</option><option value="cant">Cantilever (fixed left)</option><option value="ff">Fixed–fixed</option><option value="fr">Free–free</option></select></label>
+<details open><summary>Beam properties</summary>
+<label>Section input <select id="sec"><option value="rect">Rectangle b × h</option><option value="direct">Direct EI and ρA</option></select></label>
+<div id="rectFields"><label>E <span><input id="E" type="number" inputmode="decimal" step="any" min="0.001"> <span class="unit">GPa</span></span></label><label>ρ <span><input id="rho" type="number" inputmode="decimal" step="any" min="1"> <span class="unit">kg/m³</span></span></label><label>Width b <span><input id="b" type="number" inputmode="decimal" step="any" min="0.01"> <span class="unit">mm</span></span></label><label>Depth h <span><input id="h" type="number" inputmode="decimal" step="any" min="0.01"> <span class="unit">mm</span></span></label></div>
+<div id="directFields"><label>EI <span><input id="EI" type="number" inputmode="decimal" step="any" min="1e-6"> <span class="unit">N·m²</span></span></label><label>ρA <span><input id="rhoA" type="number" inputmode="decimal" step="any" min="1e-6"> <span class="unit">kg/m</span></span></label></div>
+<label>Length L <span><input id="L" type="number" inputmode="decimal" step="any" min="0.001"> <span class="unit">m</span></span></label>
+<p class="derived" id="derived"></p></details>
+<details open><summary>Finite element model</summary><label for="ne">Number of elements <b id="neOut"></b></label><input id="ne" type="range" min="1" max="20" step="1"><p class="note">Each element has a displacement and a rotation at both ends (Section 4.6).</p></details>
+<details open id="forceBox"><summary>Harmonic point force</summary>
+<label for="a">Force position x/L <b id="aOut"></b></label><input id="a" type="range" min="0" max="1" step="0.01">
+<label>Amplitude F₀ <span><input id="F0" type="number" inputmode="decimal" step="any"> <span class="unit">N</span></span></label>
+<label>Frequency f <span><input id="fNum" type="number" inputmode="decimal" step="any" min="0"> <span class="unit">Hz</span></span></label><input id="f" type="range" min="0" step="any" aria-label="Forcing frequency">
+<div class="tunes" id="tunes"></div>
+<label>Damping ratio ζ <span><input id="zNum" type="number" inputmode="decimal" step="0.001" min="0" max="0.5"></span></label><input id="z" type="range" min="0" max="0.1" step="0.001" aria-label="Damping ratio">
+<label for="xr">Response point x/L <b id="xrOut"></b></label><input id="xr" type="range" min="0" max="1" step="0.01">
+</details>
+<a href="#screen">View motion ↓</a></section>
+<section id="screen"><div class="row"><h2>Beam motion</h2><div class="tabs" role="group" aria-label="View"><button id="tabMode" aria-pressed="true">Mode shapes</button><button id="tabForced" aria-pressed="false">Forced response</button></div></div>
+<div class="row" id="modeRow" style="margin-top:10px"><button id="mPrev" aria-label="Previous mode">◀</button><b id="modeLabel" style="flex:1;text-align:center"></b><button id="mNext" aria-label="Next mode">▶</button></div>
+<canvas id="beam" aria-label="Animated beam"></canvas>
+<div class="legend" id="legend"></div>
+<div class="row" style="margin-top:10px"><button id="play">Play</button><button id="reset">Reset</button><select id="speed" aria-label="Playback rate"><option value="0.25">1 cycle / 4 s</option><option value="0.5" selected>1 cycle / 2 s</option><option value="1">1 cycle / s</option></select></div>
+<div class="given" id="readouts"></div>
+<div id="frfBox"><h2 style="margin-top:14px">Response amplitude vs frequency</h2><canvas id="frf" aria-label="Amplitude versus frequency at the response point"></canvas><small>Steady-state amplitude at the response point (log scale), summed over all finite element modes. Gold line = current forcing frequency. Tap the plot to set the frequency.</small></div>
+<p style="margin-top:10px"><small>Motion is shown in slow motion: every mode or forcing frequency is played back at the chosen display rate. The readouts give the true frequency and true elapsed time.</small></p></section></main>
+<article id="freqs"><h2>Natural frequencies: finite elements vs exact</h2><p class="note" id="freqNote"></p><div class="tbl"><table><thead><tr><th>Mode</th><th>Finite element</th><th>Exact (Euler–Bernoulli)</th><th>Error</th></tr></thead><tbody id="ftable"></tbody></table></div><p class="note">λ = ω√(ρAL⁴/EI). Exact values come from the characteristic equations of Section 4.4. With conforming elements and consistent mass the finite element frequencies are upper bounds. Compare with Tables 4.2 and 4.3.</p></article>
+<article id="theory"><h2>How it works</h2><h3>1 · Element matrices</h3><p>Each element of length ℓ = L/N<sub>e</sub> uses the Hermite cubic shape functions and the 4 × 4 stiffness and consistent mass matrices of Equations (4.21) and (4.22):</p><div class="eq">k<sub>e</sub> = (EI/ℓ³)[12, 6ℓ, −12, 6ℓ; 6ℓ, 4ℓ², −6ℓ, 2ℓ²; −12, −6ℓ, 12, −6ℓ; 6ℓ, 2ℓ², −6ℓ, 4ℓ²]<br>m<sub>e</sub> = (ρAℓ/420)[156, 22ℓ, 54, −13ℓ; 22ℓ, 4ℓ², 13ℓ, −3ℓ²; 54, 13ℓ, 156, −22ℓ; −13ℓ, −3ℓ², −22ℓ, 4ℓ²]</div><h3>2 · Eigenproblem</h3><p>After assembly and removal of restrained degrees of freedom, (K − ω²M)u = 0. The simulator factors M = LLᵀ (Cholesky), forms the symmetric matrix A = L⁻¹KL⁻ᵀ, and diagonalizes it by Jacobi rotations. The mode vectors u = L⁻ᵀy are mass-normalized: uᵀMu = 1.</p><h3>3 · Forced response by modal superposition</h3><p>A force F₀ sin(pt) at x = a gives each mode the modal force F₀φ<sub>n</sub>(a). The steady-state deflection is</p><div class="eq">w(x,t) = Im[ Σ φ<sub>n</sub>(x) φ<sub>n</sub>(a) F₀ e<sup>ipt</sup> / (ω<sub>n</sub>² − p² + 2iζω<sub>n</sub>p) ]</div><p>with the same damping ratio ζ in every mode (Equations 4.19 and 4.24).</p><h3>Suggested experiments</h3><ol><li>Cantilever, 1 to 8 elements: reproduce Table 4.3.</li><li>Simply supported beam, force at midspan: sweep the frequency through f₂ and notice that mode 2 is not excited. Move the force to x/L = 0.25 and repeat.</li><li>Footbridge preset: tune to f₁ and read the 14.4 mm midspan amplitude of Example 4.3. Halve ζ and compare.</li><li>Free–free: note the two rigid-body modes at 0 Hz that the table omits.</li></ol></article>
+<footer><a href="../chapters/04-beam-vibration.html">← Return to Chapter 4 — Transverse Vibration of Beams</a></footer>
+</div>
+<script>
+// ---- Beam FE core: Hermite cubic elements, consistent mass, Cholesky + Jacobi eigen solver ----
+function restrainedDofs(sup,ne){const last=2*ne;return sup==='ss'?[0,last]:sup==='cant'?[0,1]:sup==='ff'?[0,1,last,last+1]:[]}
+function cholesky(A,n){const L=new Float64Array(n*n);for(let j=0;j<n;j++){let s=A[j*n+j];for(let k=0;k<j;k++)s-=L[j*n+k]*L[j*n+k];if(!(s>0))throw new Error('Mass matrix is not positive definite');const d=Math.sqrt(s);L[j*n+j]=d;for(let i=j+1;i<n;i++){let t=A[i*n+j];for(let k=0;k<j;k++)t-=L[i*n+k]*L[j*n+k];L[i*n+j]=t/d}}return L}
+function forwardSolve(L,B,n){const X=new Float64Array(n*n);for(let c=0;c<n;c++)for(let i=0;i<n;i++){let s=B[i*n+c];for(let k=0;k<i;k++)s-=L[i*n+k]*X[k*n+c];X[i*n+c]=s/L[i*n+i]}return X}
+function jacobiEigen(A,n){const V=new Float64Array(n*n);for(let i=0;i<n;i++)V[i*n+i]=1;
+ for(let sweep=0;sweep<200;sweep++){let off=0,tot=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=A[i*n+j]*A[i*n+j];tot+=v;if(i!==j)off+=v}
+  if(off<=1e-26*tot)break;
+  for(let p=0;p<n-1;p++)for(let q=p+1;q<n;q++){const apq=A[p*n+q];if(apq===0)continue;
+   const th=(A[q*n+q]-A[p*n+p])/(2*apq);const t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+   for(let k=0;k<n;k++){const a=A[k*n+p],b=A[k*n+q];A[k*n+p]=c*a-s*b;A[k*n+q]=s*a+c*b}
+   for(let k=0;k<n;k++){const a=A[p*n+k],b=A[q*n+k];A[p*n+k]=c*a-s*b;A[q*n+k]=s*a+c*b}
+   for(let k=0;k<n;k++){const a=V[k*n+p],b=V[k*n+q];V[k*n+p]=c*a-s*b;V[k*n+q]=s*a+c*b}}}
+ return{d:Array.from({length:n},(_,i)=>A[i*n+i]),V}}
+// Nondimensional model: L = 1, EI = 1, rhoA = 1. Returns modes sorted by frequency, mass-normalized, full DOF vectors.
+function solveBeamFE(sup,ne){const l=1/ne,N=2*(ne+1),K=new Float64Array(N*N),M=new Float64Array(N*N);
+ const ke=[12,6*l,-12,6*l,6*l,4*l*l,-6*l,2*l*l,-12,-6*l,12,-6*l,6*l,2*l*l,-6*l,4*l*l].map(v=>v/(l*l*l));
+ const me=[156,22*l,54,-13*l,22*l,4*l*l,13*l,-3*l*l,54,13*l,156,-22*l,-13*l,-3*l*l,-22*l,4*l*l].map(v=>v*l/420);
+ for(let e=0;e<ne;e++)for(let i=0;i<4;i++)for(let j=0;j<4;j++){K[(2*e+i)*N+2*e+j]+=ke[i*4+j];M[(2*e+i)*N+2*e+j]+=me[i*4+j]}
+ const r=restrainedDofs(sup,ne),free=[];for(let i=0;i<N;i++)if(!r.includes(i))free.push(i);const n=free.length;
+ const Kr=new Float64Array(n*n),Mr=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<n;j++){Kr[i*n+j]=K[free[i]*N+free[j]];Mr[i*n+j]=M[free[i]*N+free[j]]}
+ const L=cholesky(Mr,n),Y=forwardSolve(L,Kr,n),Yt=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)Yt[i*n+j]=Y[j*n+i];
+ const A=forwardSolve(L,Yt,n);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const v=(A[i*n+j]+A[j*n+i])/2;A[i*n+j]=A[j*n+i]=v}
+ const{d,V}=jacobiEigen(A,n);const order=[...d.keys()].sort((a,b)=>d[a]-d[b]);
+ return order.map(k=>{const y=new Float64Array(n);for(let i=0;i<n;i++)y[i]=V[i*n+k];const u=new Float64Array(n);
+  for(let i=n-1;i>=0;i--){let s=y[i];for(let j=i+1;j<n;j++)s-=L[j*n+i]*u[j];u[i]=s/L[i*n+i]}
+  const phi=new Float64Array(N);free.forEach((g,i)=>phi[g]=u[i]);const lam2=d[k];return{lam2,lam:Math.sqrt(Math.max(lam2,0)),phi}})}
+// Hermite interpolation of a full nondimensional DOF vector at xi in [0,1]
+function hermiteAt(phi,ne,xi){const l=1/ne;let e=Math.min(ne-1,Math.max(0,Math.floor(xi/l)));const s=xi/l-e;
+ const N1=1-3*s*s+2*s*s*s,N2=l*(s-2*s*s+s*s*s),N3=3*s*s-2*s*s*s,N4=l*(-s*s+s*s*s);return N1*phi[2*e]+N2*phi[2*e+1]+N3*phi[2*e+2]+N4*phi[2*e+3]}
+// Exact Euler-Bernoulli roots beta_n L
+function bisect(f,a,b){let fa=f(a);for(let i=0;i<200;i++){const m=(a+b)/2,fm=f(m);if((fm<0)===(fa<0)){a=m;fa=fm}else b=m}return(a+b)/2}
+function exactBetaL(sup,count){const out=[];for(let n=1;n<=count;n++){
+ if(sup==='ss')out.push(n*Math.PI);
+ else if(sup==='cant'){const g=(2*n-1)*Math.PI/2;out.push(bisect(x=>Math.cos(x)+1/Math.cosh(x),g-0.6,g+0.6))}
+ else{const g=(2*n+1)*Math.PI/2;out.push(bisect(x=>Math.cos(x)-1/Math.cosh(x),g-0.6,g+0.6))}}return out}
+function exactShape(sup,bL,xi){const x=bL*xi;
+ if(sup==='ss')return Math.sin(x);
+ if(sup==='cant'){const s=(Math.cosh(bL)+Math.cos(bL))/(Math.sinh(bL)+Math.sin(bL));return Math.cosh(x)-Math.cos(x)-s*(Math.sinh(x)-Math.sin(x))}
+ const s=(Math.cosh(bL)-Math.cos(bL))/(Math.sinh(bL)-Math.sin(bL));
+ if(sup==='ff')return Math.cosh(x)-Math.cos(x)-s*(Math.sinh(x)-Math.sin(x));
+ return Math.cosh(x)+Math.cos(x)-s*(Math.sinh(x)+Math.sin(x))}
+if(typeof module!=='undefined')module.exports={solveBeamFE,exactBetaL,hermiteAt,exactShape};
+
+const $=id=>document.getElementById(id);
+const SUPN={ss:'Simply supported',cant:'Cantilever',ff:'Fixed–fixed',fr:'Free–free'};
+const PRESETS=[
+ {sup:'cant',sec:'rect',E:200,rho:7850,L:0.6,b:40,h:8,EI:341.33,rhoA:2.512,ne:4,mode:1,view:'mode',a:1,xr:1,F0:10,zeta:0.02,fMode:1},
+ {sup:'ss',sec:'direct',E:200,rho:7850,b:40,h:8,EI:1.6e8,rhoA:600,L:20,ne:10,mode:1,view:'forced',a:0.5,xr:0.5,F0:280,zeta:0.01,fMode:1}];
+const st={playing:false,phase:0,simT:0,last:0};
+let model=null,frfData=null,W=null,cache={};
+const fmt=(v,d=4)=>{if(!isFinite(v))return '—';const a=Math.abs(v);if(a===0)return '0';if(a>=1e4||a<1e-3)return v.toExponential(3).replace('e','×10^').replace(/\^\+?(-?\d+)/,(m,e)=>toSup(e));return v.toPrecision(d).replace(/\.?0+$/,m=>m.includes('.')?'':m)};
+function toSup(e){const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>m[c]).join('')}
+const fx=(v,d)=>isFinite(v)?v.toFixed(d):'—';
+function mmStr(m){const a=Math.abs(m);if(a>=1e-3)return fx(m*1000,a>=0.1?1:a>=0.01?2:3)+' mm';if(a>=1e-6)return fx(m*1e6,a>=1e-4?1:2)+' µm';return fmt(m*1e9,3)+' nm'}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+function props(){const L=num('L');let EI,rhoA;
+ if($('sec').value==='rect'){const E=num('E')*1e9,rho=num('rho'),b=num('b')/1000,h=num('h')/1000;EI=E*b*h*h*h/12;rhoA=rho*b*h}else{EI=num('EI');rhoA=num('rhoA')}
+ return{L,EI,rhoA,ok:L>0&&EI>0&&rhoA>0}}
+function build(){const p=props(),sup=$('sup').value,ne=+$('ne').value;
+ $('neOut').textContent=ne;$('rectFields').classList.toggle('hidden',$('sec').value!=='rect');$('directFields').classList.toggle('hidden',$('sec').value==='rect');
+ if(!p.ok){$('derived').textContent='Enter positive values for every property.';return false}
+ $('derived').innerHTML='EI = '+fmt(p.EI)+' N·m² · ρA = '+fmt(p.rhoA)+' kg/m · mass = '+fmt(p.rhoA*p.L)+' kg';
+ const key=sup+ne;if(!cache[key])cache[key]=solveBeamFE(sup,ne);const all=cache[key];
+ const c=Math.sqrt(p.EI/(p.rhoA*Math.pow(p.L,4)));
+ const modes=all.map(m=>({lam:m.lam,phi:m.phi,w:m.lam*c,rigid:m.lam<1e-3}));
+ const elastic=modes.filter(m=>!m.rigid);
+ const bL=exactBetaL(sup,8);
+ const NS=241,xs=[],shapes=[];for(let i=0;i<NS;i++)xs.push(i/(NS-1));
+ for(const m of modes){const s=new Float64Array(NS);for(let i=0;i<NS;i++)s[i]=hermiteAt(m.phi,ne,xs[i]);m.samp=s}
+ model={sup,ne,p,c,modes,elastic,bL,xs,NS,s2:1/(p.rhoA*p.L)};
+ const nm=Math.min(8,elastic.length);if(st.mode>nm)st.mode=nm;if(st.mode<1)st.mode=1;
+ table();tunes();setFRange();forced();return true}
+function table(){const m=model,rows=[];
+ $('freqNote').textContent=SUPN[m.sup]+', '+m.ne+' element'+(m.ne>1?'s':'')+', '+m.elastic.length+' elastic finite element mode'+(m.elastic.length>1?'s':'')+(m.sup==='fr'?' (plus two rigid-body modes at 0 Hz, not listed).':'.');
+ for(let i=0;i<5;i++){const e=m.elastic[i],lx=m.bL[i]*m.bL[i],fxa=lx*m.c/2/Math.PI;
+  const fe=e?'<b>'+fmt(e.w/2/Math.PI,5)+' Hz</b><small>λ = '+fmt(e.lam,6)+'</small>':'—';
+  const err=e?(e.lam/lx-1)*100:NaN;const cls=!e?'':Math.abs(err)<1?'good':'warn';
+  rows.push('<tr'+(i+1===st.mode?' style="background:#eef7f8"':'')+'><td>'+(i+1)+'</td><td>'+fe+'</td><td>'+fmt(fxa,5)+' Hz<small>λ = '+fmt(lx,6)+'</small></td><td class="'+cls+'">'+(e?(err>=0?'+':'')+(Math.abs(err)<0.01?err.toFixed(4):err.toFixed(2))+'%':'—')+'</td></tr>')}
+ $('ftable').innerHTML=rows.join('')}
+function tunes(){const m=model;let h='';for(let i=0;i<Math.min(3,m.elastic.length);i++)h+='<button data-k="'+i+'">Tune to f'+'₁₂₃'[i]+'</button>';$('tunes').innerHTML=h;
+ $('tunes').querySelectorAll('button').forEach(b=>b.onclick=()=>{setF(model.elastic[+b.dataset.k].w/2/Math.PI);forced();draw()})}
+function fmaxRange(){const m=model;const k=Math.min(3,m.elastic.length)-1;return Math.max(1.3*m.elastic[Math.max(k,0)].w/2/Math.PI,1e-3)}
+function setFRange(){const fm=fmaxRange();$('f').max=fm;$('f').step=fm/2000}
+function setF(f){f=Math.max(0,f);$('fNum').value=+f.toPrecision(6);$('f').value=Math.min(f,+$('f').max)}
+// complex steady-state response
+function forced(){const m=model;if(!m)return;const F0=num('F0')||0,f=Math.max(num('fNum')||0,0),z=Math.max(num('zNum')||0,0),a=+$('a').value,xr=+$('xr').value,p=2*Math.PI*f;
+ $('aOut').textContent=a.toFixed(2);$('xrOut').textContent=xr.toFixed(2);
+ const g=[];let singular=false;if(z===0)for(const md of m.modes){if(!md.rigid&&Math.abs(md.w-p)<=1e-4*md.w)singular=true}
+ for(const md of m.modes){const wa=hermiteAt(md.phi,m.ne,a),w=md.rigid?0:md.w;const dr=w*w-p*p,di=2*z*w*p,den=dr*dr+di*di;if(den<1e-30){singular=true;g.push([0,0]);continue}
+  const G=m.s2*F0*wa;g.push([G*dr/den,-G*di/den])}
+ const re=new Float64Array(m.NS),im=new Float64Array(m.NS);
+ m.modes.forEach((md,k)=>{for(let i=0;i<m.NS;i++){re[i]+=g[k][0]*md.samp[i];im[i]+=g[k][1]*md.samp[i]}});
+ let amax=0,imax=0;for(let i=0;i<m.NS;i++){const A=Math.hypot(re[i],im[i]);if(A>amax){amax=A;imax=i}}
+ const rr=[0,0];m.modes.forEach((md,k)=>{const v=hermiteAt(md.phi,m.ne,xr);rr[0]+=g[k][0]*v;rr[1]+=g[k][1]*v});
+ W={re,im,amax,xmax:m.xs[imax],r:rr,f,p,F0,z,a,xr,singular};frfCalc()}
+function respAt(p,a,xr,F0,z){const m=model;let re=0,im=0;for(const md of m.modes){const w=md.rigid?0:md.w;const dr=w*w-p*p,di=2*z*w*p,den=dr*dr+di*di;if(den<1e-30)return Infinity;const G=m.s2*F0*hermiteAt(md.phi,m.ne,a)*hermiteAt(md.phi,m.ne,xr);re+=G*dr/den;im-=G*di/den}return Math.hypot(re,im)}
+function frfCalc(){const m=model;const fmax=Math.max(fmaxRange(),W.f*1.1);const fs=[];for(let i=1;i<=500;i++)fs.push(fmax*i/500);
+ m.elastic.forEach(e=>{const f=e.w/2/Math.PI;if(f<fmax)fs.push(f)});if(W.f>0)fs.push(W.f);fs.sort((x,y)=>x-y);
+ const amp=fs.map(f=>respAt(2*Math.PI*f,W.a,W.xr,Math.abs(W.F0)||1,W.z));frfData={fs,amp,fmax}}
+// ---------- canvas helpers ----------
+function fit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return{ctx,W:r.width,H:r.height}}
+function supports(ctx,x0,x1,y,sup){ctx.strokeStyle='#dce8f2';ctx.fillStyle='#2a4260';ctx.lineWidth=2;
+ const pin=(x)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10,y+17);ctx.lineTo(x+10,y+17);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x-15,y+21);ctx.lineTo(x+15,y+21);ctx.stroke()};
+ const roller=(x)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10,y+15);ctx.lineTo(x+10,y+15);ctx.closePath();ctx.fill();ctx.stroke();[-5,5].forEach(d=>{ctx.beginPath();ctx.arc(x+d,y+19,3.5,0,7);ctx.stroke()});ctx.beginPath();ctx.moveTo(x-15,y+24);ctx.lineTo(x+15,y+24);ctx.stroke()};
+ const clamp=(x,s)=>{ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-40);ctx.lineTo(x,y+40);ctx.stroke();ctx.lineWidth=1.5;for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(x,y-36+i*10);ctx.lineTo(x+s*9,y-44+i*10);ctx.stroke()}};
+ if(sup==='ss'){pin(x0);roller(x1)}if(sup==='cant')clamp(x0,-1);if(sup==='ff'){clamp(x0,-1);clamp(x1,1)}}
+function draw(){if(!model||!W)return;const m=model,{ctx,W:cw,H:ch}=fit($('beam'));ctx.clearRect(0,0,cw,ch);
+ const x0=30,x1=cw-30,y0=ch/2,A=ch*0.34,X=xi=>x0+(x1-x0)*xi;
+ ctx.setLineDash([4,5]);ctx.strokeStyle='#4f6680';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();ctx.setLineDash([]);
+ supports(ctx,x0,x1,y0,m.sup);const ro=[];const mode=st.view==='mode';
+ if(mode){const e=m.elastic[st.mode-1];let mx=0;for(const v of e.samp)mx=Math.max(mx,Math.abs(v));
+  const bL=m.bL[st.mode-1];const ex=m.xs.map(x=>exactShape(m.sup,bL,x));let dot=0,emx=0;ex.forEach((v,i)=>{dot+=v*e.samp[i];emx=Math.max(emx,Math.abs(v))});const sg=(dot<0?-1:1)/emx;
+  const cph=Math.cos(st.phase);
+  ctx.setLineDash([7,6]);ctx.strokeStyle='#ffca76';ctx.lineWidth=2;ctx.beginPath();m.xs.forEach((x,i)=>{const y=y0-A*cph*ex[i]*sg;i?ctx.lineTo(X(x),y):ctx.moveTo(X(x),y)});ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#65dfc4';ctx.lineWidth=4;ctx.beginPath();m.xs.forEach((x,i)=>{const y=y0-A*cph*e.samp[i]/mx;i?ctx.lineTo(X(x),y):ctx.moveTo(X(x),y)});ctx.stroke();
+  ctx.fillStyle='white';for(let k=0;k<=m.ne;k++){const xi=k/m.ne;const y=y0-A*cph*hermiteAt(e.phi,m.ne,xi)/mx;ctx.beginPath();ctx.arc(X(xi),y,3.2,0,7);ctx.fill()}
+  const nodes=[];for(let i=1;i<m.NS;i++){const a=e.samp[i-1]/mx,b=e.samp[i]/mx;const xa=m.xs[i-1],xb=m.xs[i];if(a===0&&i>1)continue;if(a*b<0||b===0){const xz=b===0?xb:xa+(xb-xa)*a/(a-b);if(xz>0.005&&xz<0.995)nodes.push(xz)}}
+  ctx.strokeStyle='#ff8a7a';ctx.lineWidth=2.5;nodes.forEach(xz=>{ctx.beginPath();ctx.arc(X(xz),y0,7,0,7);ctx.stroke()});
+  const fFE=e.w/2/Math.PI,lx=bL*bL,fEx=lx*m.c/2/Math.PI;
+  $('modeLabel').textContent='Mode '+st.mode+' of '+Math.min(8,m.elastic.length);
+  ro.push(['Mode',String(st.mode)],['FE frequency',fmt(fFE,5)+' Hz'],['Exact frequency',fmt(fEx,5)+' Hz'],['FE error',((e.lam/lx-1)*100).toFixed(3)+'%'],['Period',fmt(1/fFE,4)+' s'],['Elapsed time',fmt(st.simT,4)+' s'],['Shape factor cos ωt',cph.toFixed(3)],['Nodes x/L',nodes.length?nodes.map(v=>v.toFixed(3)).join(', '):'none'],['Slow-motion factor','× '+fmt(fFE/+$('speed').value,3)]);
+  $('legend').innerHTML='<span><i class="sw" style="color:#65dfc4"></i>Finite element shape</span><span><i class="sw" style="color:#ffca76;border-top-style:dashed"></i>Exact shape</span><span>● element nodes</span><span style="color:#ff8a7a">○ vibration nodes</span>';
+ }else{const ph=st.phase,s=Math.sin(ph),c=Math.cos(ph);const sc=W.amax>0?A/W.amax:0;
+  ctx.strokeStyle='#65dfc4';ctx.lineWidth=4;ctx.beginPath();m.xs.forEach((x,i)=>{const w=W.re[i]*s+W.im[i]*c;const y=y0-sc*w;i?ctx.lineTo(X(x),y):ctx.moveTo(X(x),y)});ctx.stroke();
+  // force arrow F0 sin(pt), positive upward
+  const xa=X(W.a),fl=-(W.F0>=0?1:-1)*38*s;const ib=W.re.length-1;const ia=Math.round(W.a*ib);const ya=y0-sc*(W.re[ia]*s+W.im[ia]*c);
+  ctx.strokeStyle='#ffca76';ctx.fillStyle='#ffca76';ctx.lineWidth=3;if(Math.abs(fl)>2){ctx.beginPath();ctx.moveTo(xa,ya-fl);ctx.lineTo(xa,ya);ctx.stroke();const d=fl>0?1:-1;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xa-6,ya-9*d);ctx.lineTo(xa+6,ya-9*d);ctx.closePath();ctx.fill()}
+  ctx.font='600 14px system-ui';ctx.fillText('F',xa+8,ya-fl/2);
+  const ir=Math.round(W.xr*ib),yr=y0-sc*(W.re[ir]*s+W.im[ir]*c);ctx.fillStyle='#82dfd0';ctx.beginPath();ctx.moveTo(X(W.xr),yr-7);ctx.lineTo(X(W.xr)+7,yr);ctx.lineTo(X(W.xr),yr+7);ctx.lineTo(X(W.xr)-7,yr);ctx.closePath();ctx.fill();
+  const amp=Math.hypot(W.r[0],W.r[1]),now=W.r[0]*s+W.r[1]*c,lag=-Math.atan2(W.r[1],W.r[0])*180/Math.PI;const f1=m.elastic[0].w/2/Math.PI;
+  ro.push(['Forcing frequency',fmt(W.f,5)+' Hz'],['f / f₁',fmt(W.f/f1,4)],['w at response point now',W.singular?'unbounded':mmStr(now)],['Amplitude at response point',W.singular?'unbounded (ζ = 0 at resonance)':mmStr(amp)],['Phase lag',W.singular?'—':fx(lag,1)+'°'],['Acceleration amplitude',W.singular?'—':fmt(amp*W.p*W.p,4)+' m/s²'],['Largest amplitude on span',W.singular?'—':mmStr(W.amax)+' at x/L = '+W.xmax.toFixed(2)],['Force now',fmt(W.F0*s,4)+' N'],['Elapsed time',fmt(st.simT,4)+' s']);
+  $('legend').innerHTML='<span><i class="sw" style="color:#65dfc4"></i>Steady-state deflection (exaggerated)</span><span style="color:#ffca76">↑ applied force</span><span style="color:#82dfd0">◆ response point</span>';
+  drawFRF()}
+ $('readouts').innerHTML=ro.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')}
+function drawFRF(){const d=frfData;if(!d)return;const{ctx,W:cw,H:ch}=fit($('frf'));ctx.clearRect(0,0,cw,ch);
+ const L=52,R=12,T=12,B=34,pw=cw-L-R,phh=ch-T-B;const fin=d.amp.filter(v=>isFinite(v)&&v>0);if(!fin.length)return;
+ let hi=Math.max(...fin),lo=Math.max(Math.min(...fin),hi*1e-5);const lhi=Math.ceil(Math.log10(hi)),llo=Math.floor(Math.log10(lo));
+ const X=f=>L+pw*f/d.fmax,Y=v=>T+phh*(lhi-Math.log10(Math.max(v,Math.pow(10,llo))))/(lhi-llo);
+ ctx.font='12px system-ui';ctx.fillStyle='#bdcddd';ctx.strokeStyle='#2a3e57';ctx.lineWidth=1;
+ for(let e=llo;e<=lhi;e++){const y=Y(Math.pow(10,e));ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.textAlign='right';ctx.fillText(mmStr(Math.pow(10,e)).replace(/\.0+ /,' '),L-4,y+4)}
+ const step=niceStep(d.fmax/5);ctx.textAlign='center';for(let f=0;f<=d.fmax+1e-9;f+=step){const x=X(f);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+phh);ctx.stroke();ctx.fillText(fmt(f,3),x,T+phh+15)}
+ ctx.fillText('Frequency (Hz)',L+pw/2,ch-4);
+ model.elastic.forEach((e,i)=>{const f=e.w/2/Math.PI;if(f>d.fmax)return;ctx.setLineDash([3,4]);ctx.strokeStyle='#ff8a7a';ctx.beginPath();ctx.moveTo(X(f),T);ctx.lineTo(X(f),T+phh);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ff8a7a';ctx.textAlign='left';ctx.fillText('f'+(i+1),X(f)+3,T+12)});
+ ctx.strokeStyle='#65dfc4';ctx.lineWidth=2.2;ctx.beginPath();let st0=false;d.fs.forEach((f,i)=>{const v=d.amp[i];const y=isFinite(v)?Y(v):T;st0?ctx.lineTo(X(f),y):ctx.moveTo(X(f),y);st0=true});ctx.stroke();
+ const cf=W.f;if(cf>=0&&cf<=d.fmax){ctx.strokeStyle='#ffca76';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(cf),T);ctx.lineTo(X(cf),T+phh);ctx.stroke();const v=respAt(W.p,W.a,W.xr,Math.abs(W.F0)||1,W.z);if(isFinite(v)){ctx.fillStyle='#ffca76';ctx.beginPath();ctx.arc(X(cf),Y(v),5,0,7);ctx.fill()}}
+ $('frf').dataset.l=L;$('frf').dataset.pw=pw}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),r=x/p;return(r<1.5?1:r<3.5?2:r<7.5?5:10)*p}
+// ---------- animation ----------
+function tick(now){if(!st.playing)return;const dt=Math.min(0.1,(now-st.last)/1000);st.last=now;const rate=+$('speed').value;
+ st.phase+=2*Math.PI*rate*dt;const f=st.view==='mode'?model.elastic[st.mode-1].w/2/Math.PI:W.f;st.simT+=f>0?rate*dt/f:dt;draw();requestAnimationFrame(tick)}
+function play(on){st.playing=on;$('play').textContent=on?'Pause':'Play';if(on){st.last=performance.now();requestAnimationFrame(tick)}}
+function reset(){st.phase=st.view==='mode'?0:(W&&!W.singular?Math.PI/2-Math.atan2(W.r[1],W.r[0]):Math.PI/2);st.simT=0;draw()}
+function view(v){st.view=v;$('tabMode').setAttribute('aria-pressed',v==='mode');$('tabForced').setAttribute('aria-pressed',v==='forced');$('modeRow').classList.toggle('hidden',v!=='mode');$('frfBox').classList.toggle('hidden',v!=='forced');$('forceBox').open=v==='forced'||$('forceBox').open;reset();table()}
+function applyPreset(i){const p=PRESETS[i];$('sup').value=p.sup;$('sec').value=p.sec;['E','rho','b','h','EI','rhoA','L','F0'].forEach(k=>$(k).value=p[k]);$('ne').value=p.ne;$('a').value=p.a;$('xr').value=p.xr;$('zNum').value=p.zeta;$('z').value=p.zeta;st.mode=p.mode;
+ if(build()){setF(model.elastic[p.fMode-1].w/2/Math.PI);forced()}view(p.view)}
+function custom(){$('preset').value='c'}
+// ---------- wiring ----------
+$('preset').onchange=e=>{if(e.target.value!=='c')applyPreset(+e.target.value)};
+['sup','sec','E','rho','b','h','EI','rhoA','L'].forEach(id=>{$(id).addEventListener('change',()=>{custom();if(build())draw()});if($(id).tagName==='INPUT')$(id).addEventListener('input',()=>{if(build())draw()})});
+$('ne').oninput=()=>{custom();if(build())draw()};
+$('a').oninput=$('xr').oninput=()=>{forced();draw()};
+$('F0').oninput=()=>{forced();draw()};
+$('f').oninput=()=>{$('fNum').value=+(+$('f').value).toPrecision(5);forced();draw()};
+$('fNum').oninput=()=>{const v=num('fNum');if(v>=0){$('f').value=Math.min(v,+$('f').max);forced();draw()}};
+$('z').oninput=()=>{$('zNum').value=$('z').value;forced();draw()};
+$('zNum').oninput=()=>{const v=num('zNum');if(v>=0){$('z').value=Math.min(v,0.1);forced();draw()}};
+$('mPrev').onclick=()=>{st.mode=Math.max(1,st.mode-1);table();draw()};
+$('mNext').onclick=()=>{st.mode=Math.min(Math.min(8,model.elastic.length),st.mode+1);table();draw()};
+$('tabMode').onclick=()=>view('mode');$('tabForced').onclick=()=>view('forced');
+$('play').onclick=()=>play(!st.playing);$('reset').onclick=reset;$('speed').onchange=draw;
+$('frf').onclick=e=>{const r=$('frf').getBoundingClientRect(),L=+$('frf').dataset.l,pw=+$('frf').dataset.pw;const f=(e.clientX-r.left-L)/pw*frfData.fmax;if(f>=0){setF(f);forced();draw()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+if(window.ResizeObserver)new ResizeObserver(()=>draw()).observe($('screen'));else window.addEventListener('resize',draw);
+applyPreset(0);
+</script>
+</body></html>
