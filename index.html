@@ -311,6 +311,102 @@
       .toc .chap-title, .lab-list .lab-title { font-size: 1.2rem; }
     }
 
+    /* ---------- A different kind of textbook ---------- */
+    .different {
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--copper);
+      border-radius: 6px;
+      padding: clamp(1.25rem, 4vw, 2rem) clamp(1.1rem, 4vw, 2rem) clamp(1.25rem, 4vw, 1.75rem);
+    }
+    section.different { border-top: 1px solid var(--rule); }
+    .different-title {
+      margin: 0 0 1rem;
+      color: var(--navy);
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+      line-height: 1.1;
+    }
+    .different-prose p { margin: 0 0 1rem; }
+    .different-prose p:last-child { margin-bottom: 0; }
+    .dk-steps {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0.6rem;
+    }
+    .dk-step {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--copper);
+      border-radius: 6px;
+      padding: 0.85rem 1rem 0.4rem;
+    }
+    .dk-num {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper-deep);
+    }
+    .dk-label {
+      margin: 0.3rem 0 0.6rem;
+      font-family: var(--display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .dk-link {
+      margin: auto 0 0;
+      border-top: 1px solid var(--rule);
+    }
+    .dk-link a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 44px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--navy-mid);
+      text-decoration: none;
+    }
+    .dk-link a::after { content: "\2192"; color: var(--copper-deep); flex: none; }
+    .dk-link a:hover { color: var(--copper-deep); text-decoration: underline; }
+    .dk-more {
+      margin: 1rem 0 0;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .dk-more a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+    }
+    .dk-arrow {
+      align-self: center;
+      font-family: var(--sans);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--copper);
+    }
+    @media (max-width: 760px) {
+      .dk-steps { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+      .dk-arrow { justify-self: center; transform: rotate(90deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
@@ -350,6 +446,35 @@
         <a class="btn btn-secondary" href="#contents">Go to the chapters</a>
       </div>
     </header>
+
+    <section class="different" id="different-kind-of-textbook" aria-labelledby="different-heading">
+      <h2 class="different-title" id="different-heading">A different kind of textbook</h2>
+      <div class="different-prose">
+        <p>Traditional textbooks are printed on a page. Many also supply example code, so that a reader can run a few of the examples in the book. That was the standard practice, and for most textbooks it still is.</p>
+        <p>This is a different kind of book: an integrated, interactive textbook in which the theory is supported by simulations. You do not need to work through five different problems to figure out what is going on. Change a variable, such as a mass, a stiffness, a damping ratio or the pace of a walker crossing a footbridge, and you see the exact response at once. The equations explain why the motion changes; the simulator lets you watch it change, and try the next case straight away.</p>
+        <p>So read a section, open the simulator that accompanies it, and set up the case the text describes. Then change one parameter and see what follows. The pattern that once took several problems to uncover is there on the screen, ready for you to explore.</p>
+      </div>
+      <ol class="dk-steps" aria-label="How to learn with this book">
+        <li class="dk-step">
+          <p class="dk-num">Step 1</p>
+          <p class="dk-label">Read the theory</p>
+          <p class="dk-link"><a href="simulations/sdof_simulator_v5.html">SIM-001 &middot; Single-degree-of-freedom system</a></p>
+        </li>
+        <li class="dk-arrow" aria-hidden="true">&rarr;</li>
+        <li class="dk-step">
+          <p class="dk-num">Step 2</p>
+          <p class="dk-label">Change the parameters</p>
+          <p class="dk-link"><a href="simulations/beam_mode_simulator.html">SIM-004 &middot; Beam mode simulator</a></p>
+        </li>
+        <li class="dk-arrow" aria-hidden="true">&rarr;</li>
+        <li class="dk-step">
+          <p class="dk-num">Step 3</p>
+          <p class="dk-label">See the exact response</p>
+          <p class="dk-link"><a href="simulations/footbridge_resonance_simulator.html">SIM-005 &middot; Footbridge resonance</a></p>
+        </li>
+      </ol>
+      <p class="dk-more"><a href="#simulations">See all five simulators</a></p>
+    </section>
 
     <section id="experiments" aria-labelledby="exp-heading">
       <h2 class="section-title" id="exp-heading">Try the experiments</h2>
