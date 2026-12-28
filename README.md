@@ -1,6 +1,6 @@
 # Mechanical Vibrations — The Teacher as Course Designer
 
-What should a student be able to predict, change, and measure after reading an engineering lesson? This repository is a phone-first mechanical vibrations prototype by Javed Alam that explores how teachers can design, test, and publish their own interactive course material for students and independent learners. The prototype contains four chapters and four browser simulators, which serve as the working examples.
+What should a student be able to predict, change, and measure after reading an engineering lesson? This repository is a phone-first mechanical vibrations prototype by Javed Alam that explores how teachers can design, test, and publish their own interactive course material for students and independent learners. The prototype contains four chapters and five browser simulators, which serve as the working examples.
 
 - **Live site:** https://jalam1001.github.io/mechanical-vibrations/
 - **The study (HTML):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.html
@@ -23,6 +23,7 @@ What should a student be able to predict, change, and measure after reading an e
 | SIM-002 — Two-Degree-of-Freedom Spring–Mass System | Chapter 3 | https://jalam1001.github.io/mechanical-vibrations/simulations/vibration_lab_v5.html |
 | SIM-003 — Rolling Disk in a Spring-Supported Bowl | Chapter 3 | https://jalam1001.github.io/mechanical-vibrations/simulations/rolling_disk_simulator.html |
 | SIM-004 — Beam Mode Simulator | Chapter 4 | https://jalam1001.github.io/mechanical-vibrations/simulations/beam_mode_simulator.html |
+| SIM-005 — Footbridge Resonance | Chapter 4 | https://jalam1001.github.io/mechanical-vibrations/simulations/footbridge_resonance_simulator.html |
 
 ## Repository layout
 
@@ -42,7 +43,8 @@ What should a student be able to predict, change, and measure after reading an e
 │   ├── sdof_simulator_v5.html          SIM-001
 │   ├── vibration_lab_v5.html           SIM-002
 │   ├── rolling_disk_simulator.html     SIM-003
-│   └── beam_mode_simulator.html        SIM-004
+│   ├── beam_mode_simulator.html        SIM-004
+│   └── footbridge_resonance_simulator.html  SIM-005
 ├── assets/
 │   ├── css/site.css           Shared top navigation, skip link (scoped under .site-nav / .site-skip)
 │   ├── fonts/                 Noto Sans Math, used only when printing the study PDF

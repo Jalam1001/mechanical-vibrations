@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footbridge Resonance Simulator (SIM-005)</title>
+<meta name="description" content="SIM-005: one walker crossing a footbridge. Modal model of a simply supported or fixed–fixed beam, a moving harmonic walking force, Sétra comfort bands and a pace sweep.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet"><style>
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#eff3f5;color:#152b40;font:16px/1.5 system-ui,sans-serif;overflow-x:hidden}.page{max-width:1250px;margin:auto;padding:24px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;line-height:1.15}h2{font-size:21px}h3{font-size:17px;margin-top:18px}header small{color:#006a72;font-weight:750;letter-spacing:2px}section,article{background:white;padding:20px;border-radius:16px;margin:14px 0;min-width:0}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}details{border-top:1px solid #dce4eb}button,select,input{font:inherit;accent-color:#007688}button,select,input[type=number]{border:1px solid #b6c7d3;background:white;color:#152b40;padding:6px 10px;border-radius:8px;min-height:44px}button,select,input[type=range]{cursor:pointer}button{padding:7px 13px;font-weight:650;touch-action:manipulation}button:hover{background:#d9edf5}select{max-width:100%}input[type=range]{width:100%;margin:4px 0 8px;height:32px}input[type=number]{width:118px;text-align:right}label,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.row{flex-wrap:wrap}label{font-size:15px;margin:6px 0}.field{margin:4px 0 2px}.unit{color:#4a6175;font-size:14px}#preset{width:100%;margin:4px 0 10px}#screen{background:#101e31;color:white;font-variant-numeric:tabular-nums}#screen h2{margin:0}#screen small{color:#bdcddd}#screen a{color:#82dfd0}canvas{width:100%;display:block;border-radius:10px}#beam{height:230px;background:#0b1626;margin:10px 0}#frf{height:250px;background:#0b1626;margin:10px 0 4px;touch-action:pan-y;cursor:crosshair}#play{background:#65dfc4;min-width:96px;border-color:transparent;color:#0b1626}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:#1b2d45;color:#dce8f2;border-color:#3b516b}.tabs button[aria-pressed=true]{background:#82dfd0;color:#0b1626;border-color:transparent}#screen .row button,#screen select{background:#1b2d45;color:white;border-color:#3b516b}#screen #play{background:#65dfc4;color:#0b1626}.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px 18px;margin:10px 0 4px}.given>div{border-top:1px solid #40546b;padding-top:5px;min-width:0}.given b{display:block;font:650 13px system-ui;color:#bdcddd}.given span{font:18px/1.35 Cambria,Georgia,serif;overflow-wrap:anywhere}.eq{background:#edf4f7;padding:12px;border-radius:8px;line-height:1.85;overflow-wrap:anywhere;font:17px/1.8 Cambria,Georgia,serif}.note{color:#4a6175;font-size:14px}a{color:#006a72}nav.local{display:flex;gap:6px 18px;font-weight:650;flex-wrap:wrap}nav.local a{padding:8px 0;display:inline-block}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;border-bottom:1px solid #dce4eb;text-align:right}th:first-child,td:first-child{text-align:left}thead th{border-bottom:2px solid #007688;font-size:14px}td small{color:#4a6175;display:block;font-size:13px}.good{color:#007054}.warn{color:#9a4b00}.hidden{display:none!important}.derived{font-size:14px;color:#4a6175;margin:6px 0 4px}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#bdcddd}.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}.tunes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}footer{margin:24px 0 8px}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:0}section{width:100%;margin:6px 0}.page{padding:12px}article,section{padding:14px}#screen{padding:12px}#beam{height:190px}#frf{height:220px}#screen h2{font-size:18px}}
+#bridge{height:240px;background:#0b1626;margin:10px 0}.plot{height:190px;background:#0b1626;margin:8px 0 4px}#sweep{height:250px;touch-action:pan-y;cursor:crosshair}#meter{height:74px;background:#0b1626;margin:8px 0 4px}#screen h3{margin:14px 0 2px;font-size:16px;color:#dce8f2}#scrub{margin:6px 0 0}.chk{justify-content:flex-start;gap:10px;min-height:44px}.chk input{width:22px;height:22px}.status{font-size:13px;color:#bdcddd;min-height:18px}#comfortLabel{font-weight:700}.cl0{color:#65dfc4}.cl1{color:#d8e36a}.cl2{color:#ffb35c}.cl3{color:#ff7a6e}
+#screen .tabs button[aria-pressed=true]{background:#82dfd0;color:#0b1626;border-color:transparent}
+@media(max-width:800px){#bridge{height:200px}.plot{height:170px}#sweep{height:220px}}
+</style><link rel="stylesheet" href="../assets/css/site.css"></head><body>
+<a class="site-skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="28" height="28">Mechanical Vibrations</a>
+    <ul class="site-nav-links">
+      <li><a class="site-nav-link" href="../index.html">Home</a></li>
+      <li><a class="site-nav-link" href="../study/teacher-as-course-designer.html">The study</a></li>
+      <li><a class="site-nav-link" href="../index.html#contents">Chapters</a></li>
+      <li><a class="site-nav-link" href="../index.html#simulations">Simulators</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-context">
+    <div class="site-nav-context-inner">
+      <a class="site-nav-seq-link" href="../chapters/04-beam-vibration.html">&larr; Back to Chapter 4</a>
+    </div>
+  </div>
+</nav>
+<div class="page">
+<header id="main"><small>MECHANICAL VIBRATIONS · SIM-005</small><h1>Footbridge Resonance</h1><p>One person walks across a footbridge. Every footstep pushes on the deck, about twice a second. When that pace matches the bridge’s own natural frequency, the small pushes add up and the deck starts to bounce. Choose the bridge and the walker, press <b>Walk</b>, and see how far the deck moves and how the motion would feel, judged on the Sétra comfort bands used in Example 4.3.</p><nav class="local"><a href="#controls">Inputs</a><a href="#screen">Bridge motion</a><a href="#sweepBox">Pace sweep</a><a href="#readoutsBox">Readouts</a><a href="#theory">How it works</a></nav></header>
+<main><section id="controls"><h2>System inputs</h2>
+<select id="preset" aria-label="Preset"><option value="0">Example 4.3 — 20 m footbridge</option><option value="1">Example 4.3 bridge, fixed–fixed</option><option value="2">Chapter 4, Problem 1 — 8 m floor girder</option><option value="c" disabled>Custom values</option></select>
+<details open><summary>Bridge</summary>
+<label>Supports <select id="sup"><option value="ss">Simply supported</option><option value="ff">Fixed–fixed</option></select></label>
+<label>Span L <span><input id="LNum" type="number" inputmode="decimal" step="any" min="5" max="60"> <span class="unit">m</span></span></label><input id="L" type="range" min="5" max="60" step="0.5" aria-label="Span L">
+<label>Flexural rigidity EI <span><input id="EINum" type="number" inputmode="decimal" step="any" min="1e6" max="1e10"> <span class="unit">N·m²</span></span></label><input id="EI" type="range" min="6" max="10" step="0.005" aria-label="Flexural rigidity EI, logarithmic scale">
+<label>Mass per length ρA <span><input id="mNum" type="number" inputmode="decimal" step="any" min="100" max="5000"> <span class="unit">kg/m</span></span></label><input id="m" type="range" min="100" max="5000" step="10" aria-label="Mass per unit length">
+<label>Damping ratio ζ <span><input id="zNum" type="number" inputmode="decimal" step="0.001" min="0.002" max="0.05"></span></label><input id="z" type="range" min="0.002" max="0.05" step="0.001" aria-label="Damping ratio">
+<p class="derived" id="derived"></p></details>
+<details open><summary>Walker</summary>
+<label>Step frequency f<sub>p</sub> <span><input id="fpNum" type="number" inputmode="decimal" step="0.01" min="1" max="10"> <span class="unit">Hz</span></span></label><input id="fp" type="range" min="1" max="2.6" step="0.01" aria-label="Step frequency">
+<div class="tunes"><button id="slow">Slow 1.6 Hz</button><button id="tune">Tune to f₁</button><button id="brisk">Brisk 2.4 Hz</button></div>
+<label>Step length ℓ<sub>s</sub> <span><input id="lsNum" type="number" inputmode="decimal" step="0.01" min="0.5" max="1"> <span class="unit">m</span></span></label><input id="ls" type="range" min="0.5" max="1" step="0.01" aria-label="Step length">
+<label>Weight G₀ <span><input id="G0Num" type="number" inputmode="decimal" step="10" min="500" max="1000"> <span class="unit">N</span></span></label><input id="G0" type="range" min="500" max="1000" step="10" aria-label="Walker weight">
+<label class="chk"><input type="checkbox" id="h2"><span>Include second harmonic, G₀α₂ sin(4πf<sub>p</sub>t − π/2) with α₂ = 0.1</span></label>
+<p class="derived" id="walkDerived"></p></details>
+<a href="#screen">View motion ↓</a></section>
+<section id="screen"><div class="row"><h2>Bridge motion</h2><div class="tabs" role="group" aria-label="Load"><button id="tabWalk" aria-pressed="true">Moving walker</button><button id="tabStat" aria-pressed="false">Stationary at midspan</button></div></div>
+<canvas id="bridge" aria-label="Animated footbridge with the walker"></canvas>
+<div class="legend" id="legend"></div>
+<div class="row" style="margin-top:10px"><button id="play">Walk</button><button id="reset">Reset</button><select id="speed" aria-label="Playback speed"><option value="1" selected>Real time</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select></div>
+<label for="scrub" style="margin-top:8px"><small>Time</small><small id="scrubOut"></small></label><input id="scrub" type="range" min="0" max="20" step="0.01" value="0" aria-label="Time">
+<h3>Comfort meter</h3><canvas id="meter" aria-label="Comfort meter on the Sétra bands"></canvas><p class="status" id="comfortLabel"></p>
+<h3>Midspan displacement w(L/2, t)</h3><canvas id="cDisp" class="plot" aria-label="Midspan displacement against time"></canvas><div class="legend" id="legDisp"></div>
+<h3>Midspan acceleration</h3><canvas id="cAcc" class="plot" aria-label="Midspan acceleration against time"></canvas><div class="legend" id="legAcc"></div>
+<div id="sweepBox"><h3>Pace sweep</h3><canvas id="sweep" class="plot" aria-label="Peak midspan acceleration against step frequency"></canvas><div class="legend"><span><i class="sw" style="color:#65dfc4"></i>Walker crossing, peak</span><span><i class="sw" style="color:#c9d6e3;border-top-style:dashed"></i>Stationary at midspan, steady state</span><span style="color:#ffca76">| current pace</span></div><p class="status" id="sweepStatus"></p></div>
+<div id="readoutsBox"><h3>Readouts</h3><div class="given" id="readouts"></div></div>
+<p style="margin-top:10px"><small>The walker moves at the true speed. Real time, half speed or quarter speed only change how fast the playback runs; the readouts always give true time. Drag the time slider to step through the crossing.</small></p></section></main>
+<article id="theory"><h2>How it works</h2>
+<p>A footbridge is a long, slender beam. It bends most easily in its first mode, a single smooth bow, and it has a natural frequency at which it likes to bounce. For the 20 m bridge of Example 4.3 that frequency is f₁ = 2.03 Hz, right in the middle of the range people walk at, about 1.6 to 2.4 steps per second. Each step is a small push. If the pushes arrive in time with the bounce, every step adds a little more motion. This is resonance. The simulator asks how much motion a single walker can build up on the way across, and whether people on the bridge would notice it.</p>
+<h3>1 · The bridge, one mode at a time</h3><p>The deflection is written as a sum of mode shapes, w(x,t) = Σ W<sub>n</sub>(x) q<sub>n</sub>(t). Each mode then behaves like its own mass–spring–damper, Equation (4.19):</p><div class="eq">q̈<sub>n</sub> + 2ζω<sub>n</sub>q̇<sub>n</sub> + ω<sub>n</sub>²q<sub>n</sub> = Q<sub>n</sub>(t)/M<sub>n</sub>, &nbsp; ω<sub>n</sub> = (β<sub>n</sub>L)²√(EI/(ρAL⁴)), &nbsp; M<sub>n</sub> = ∫₀ᴸ ρA W<sub>n</sub>² dx</div><p>For a simply supported span β<sub>n</sub>L = nπ, W<sub>n</sub> = sin(nπx/L) and M<sub>n</sub> = ρAL/2 (6000 kg for Example 4.3). For a span fixed at both ends β₁L = 4.7300 (Table 4.2); with the first mode scaled to 1 at midspan, M₁ = 0.3965 ρAL. Change any bridge property and f₁, f₂, f₃ and M₁ are recomputed at once.</p>
+<h3>2 · The walking force</h3><p>A walker’s vertical force repeats with every step. Leaving out the steady weight, which only sags the deck slightly, the dynamic part is</p><div class="eq">F(t) = G₀α₁ sin(2πf<sub>p</sub>t) [+ G₀α₂ sin(4πf<sub>p</sub>t − π/2)]</div><p>with weight G₀ = 700 N and α₁ = 0.4, so G₀α₁ = 280 N, the force of Example 4.3. The optional second harmonic uses α₂ = 0.1 (Sétra 2006).</p>
+<h3>3 · A walker moves</h3><p>The walker enters at x = 0 and moves at v = ℓ<sub>s</sub>f<sub>p</sub>, so the crossing takes T<sub>c</sub> = L/(ℓ<sub>s</sub>f<sub>p</sub>). Each mode only feels the force in proportion to how much it moves where the walker is standing:</p><div class="eq">Q<sub>n</sub>(t) = F(t) · W<sub>n</sub>(vt) &nbsp; for 0 ≤ vt ≤ L, &nbsp; and 0 otherwise</div><p>Near the supports the deck hardly moves, so steps there do almost nothing. Near midspan they count fully. The gold bar under the bridge shows this weighting W₁(vt).</p>
+<h3>4 · Why one walker gives less than Example 4.3</h3><p>Example 4.3 holds a 280 N force at midspan for as long as it takes to reach the steady state, 14.37 mm and 2.333 m/s². A real walker has only one crossing, about 15 s at the resonant pace, while the motion needs a time 1/(ζω₁) ≈ 7.9 s to build up by about two thirds. And the walker spends part of that time near the supports. With the default inputs the peak is 8.82 mm and 1.43 m/s², about 61% of the steady value. Switch to <b>Stationary at midspan</b> to see the full build-up for comparison.</p>
+<h3>5 · Comfort</h3><div class="tbl"><table><thead><tr><th>Peak vertical acceleration</th><th>Comfort (Sétra)</th><th>Class</th></tr></thead><tbody><tr><td>below 0.5 m/s²</td><td>maximum</td><td>CL 1</td></tr><tr><td>0.5 to 1.0 m/s²</td><td>mean</td><td>CL 2</td></tr><tr><td>1.0 to 2.5 m/s²</td><td>minimum</td><td>CL 3</td></tr><tr><td>above 2.5 m/s²</td><td>unacceptable</td><td>CL 4</td></tr></tbody></table></div><p>The meter shows the largest midspan acceleration reached so far, while the walker is on the bridge and during the free decay afterwards.</p>
+<h3>6 · Numerical method</h3><p>The modal equations are integrated from rest by the classical fourth-order Runge–Kutta method with a fixed step of 0.5 ms, using modes 1 to 7. Modes above 200 Hz, which a walker cannot excite, are left out (the readouts say how many modes are used). The midspan acceleration comes straight from the modal equations, so no numerical differentiation is needed. The animated crossing starts with zero force as the walker steps on; the readout “Peak, worst step phase” repeats the crossing with the first step at other points of the cycle, which changes the peak by less than 0.5%. The pace sweep repeats the whole crossing at each pace (time step 2 ms, three step phases) and compares it with the steady state under the same force held at midspan, Equation (4.24) summed over the modes.</p>
+<h3>Suggested experiments</h3><ol><li>Example 4.3 preset, f<sub>p</sub> = f₁: record the peak displacement and acceleration and compare them with 14.37 mm and 2.333 m/s². (Expected: about 8.82 mm and 1.43 m/s².)</li><li>Step the pace from 1.6 to 2.4 Hz in 0.1 Hz steps and note the comfort class at each. Over what range is the comfort worse than maximum?</li><li>At resonance, change the step length from 0.60 m to 0.90 m. How do the crossing time and the peak change, and why?</li><li>At resonance, raise ζ from 0.005 to 0.04. At what damping does the bridge reach mean comfort? Compare with SIM-004, where the resonant amplitude goes as 1/(2ζ).</li><li>Switch to <b>Stationary at midspan</b> and let the motion become steady. Compare the time history with the crossing walker at the same pace: find the build-up, the peak and the free decay.</li><li>Change the supports to fixed–fixed with the same deck. Read f₁ and M₁, then try 2.03 Hz and “Tune to f₁”. Why is the fixed–fixed bridge less lively under walking?</li></ol>
+<h3>What is left out</h3><p>One walker, vertical motion only. Crowds, sideways lock-in of the kind seen on the London Millennium Bridge, the walker’s own mass and changes in gait on a moving deck are not modelled. A tuned mass damper can be imitated roughly by raising ζ.</p>
+<p class="note">Sources: Chapter 4, Example 4.3 and Equations (4.19) and (4.24); Sétra, <i>Footbridges: Assessment of vibrational behaviour of footbridges under pedestrian loading</i>, Technical guide, 2006; HiVoSS, <i>Design of Footbridges: Guideline</i>, 2008.</p></article>
+<footer><a href="../chapters/04-beam-vibration.html">← Return to Chapter 4 — Transverse Vibration of Beams</a></footer>
+</div>
+<script>
+// ==== SIM005 CORE START (modal model, walker load, RK4) ====
+const FF_BL=[4.730040744862704,7.853204624095838,10.995607838001671,14.137165491257464,17.27875965739948,20.42035224562606,23.561944901923447];
+const NMODES=7,FMAX_HZ=200,ALPHA1=0.4,ALPHA2=0.1,PHI2=Math.PI/2;
+function makeShape(sup,n){
+ if(sup==='ss'){const k=n*Math.PI;return{bL:k,W:xi=>Math.sin(k*xi),norm:1,massFactor:0.5}}
+ const b=FF_BL[n-1];const sh=Math.sinh(b),sn=Math.sin(b);
+ const oneMinusSig=(Math.cos(b)-sn-Math.exp(-b))/(sh-sn),sig=1-oneMinusSig;
+ // cosh y - sig sinh y = ((1-sig)e^y + (1+sig)e^-y)/2, written to avoid cancellation
+ const raw=xi=>{const y=b*xi;return 0.5*(oneMinusSig*Math.exp(y)+(1+sig)*Math.exp(-y))-Math.cos(y)+sig*Math.sin(y)};
+ const N=2000;let mx=0;for(let i=0;i<=N;i++)mx=Math.max(mx,Math.abs(raw(i/N)));
+ let s=0;for(let i=0;i<=N;i++){const v=raw(i/N)/mx;s+=(i===0||i===N?1:i%2?4:2)*v*v}
+ const T=new Float64Array(N+1);for(let i=0;i<=N;i++)T[i]=raw(i/N)/mx;
+ return{bL:b,W:xi=>raw(xi)/mx,T,norm:mx,massFactor:s/(3*N)}}
+function bridgeModel(p){const c=Math.sqrt(p.EI/(p.m*Math.pow(p.L,4)));const modes=[];
+ for(let n=1;n<=NMODES;n++){const sh=makeShape(p.sup,n);const w=sh.bL*sh.bL*c,f=w/(2*Math.PI);
+  modes.push({n,w,f,M:sh.massFactor*p.m*p.L,W:sh.W,T:sh.T,mid:sh.W(0.5),keep:n===1||f<=FMAX_HZ})}
+ const used=modes.filter(m=>m.keep),nm=used.length;
+ // shapesAt(xi,out): mode shapes of the retained modes at xi = x/L
+ let shapesAt;
+ if(p.sup==='ss')shapesAt=(xi,out)=>{const s=Math.sin(Math.PI*xi),c2=2*Math.cos(Math.PI*xi);out[0]=s;if(nm>1)out[1]=c2*s;for(let i=2;i<nm;i++)out[i]=c2*out[i-1]-out[i-2]};
+ else{const N=used[0].T.length-1,Ts=used.map(m=>m.T);shapesAt=(xi,out)=>{const u=Math.min(Math.max(xi,0),1)*N,k=Math.min(N-1,Math.floor(u)),r=u-k;for(let i=0;i<nm;i++){const T=Ts[i];out[i]=T[k]+(T[k+1]-T[k])*r}}}
+ return{...p,c,modes,used,shapesAt,f1:modes[0].f,M1:modes[0].M}}
+function walkForce(t,o,ph){let F=o.G0*ALPHA1*Math.sin(2*Math.PI*o.fp*t+ph);if(o.harm2)F+=o.G0*ALPHA2*Math.sin(4*Math.PI*o.fp*t+2*ph-PHI2);return F}
+// o: {fp, ls, G0, harm2, moving, phase, dt, tEnd, rec (record interval in s, 0 = none)}
+function simulate(B,o){const md=B.used,nm=md.length,L=B.L,z=B.zeta,ph=o.phase||0;
+ const v=o.ls*o.fp,Tc=L/v;let tEnd=o.tEnd;if(tEnd==null)tEnd=o.moving?Tc+3:Math.min(180,Math.max(Tc+3,9/(z*md[0].w)));
+ const wmax=md[nm-1].w;let dt=Math.min(o.dt||0.0005,0.5/wmax);const ns=Math.round(tEnd/dt);
+ const w=md.map(m=>m.w),M=md.map(m=>m.M),mid=md.map(m=>m.mid),Wf=md.map(m=>m.W);
+ const q=new Float64Array(nm),qd=new Float64Array(nm),Q=new Float64Array(nm);
+ const k1q=new Float64Array(nm),k1v=new Float64Array(nm),k2q=new Float64Array(nm),k2v=new Float64Array(nm),k3q=new Float64Array(nm),k3v=new Float64Array(nm),k4v=new Float64Array(nm),tq=new Float64Array(nm),tv=new Float64Array(nm);
+ const force=(t)=>{if(o.moving){const x=v*t;if(x>L||t<0){Q.fill(0);return}const F=walkForce(t,o,ph);B.shapesAt(x/L,Q);for(let i=0;i<nm;i++)Q[i]*=F}else{const F=walkForce(t,o,ph);for(let i=0;i<nm;i++)Q[i]=F*mid[i]}};
+ const acc=(qq,vv,out)=>{for(let i=0;i<nm;i++)out[i]=Q[i]/M[i]-2*z*w[i]*vv[i]-w[i]*w[i]*qq[i]};
+ let pd=0,tpd=0,pa=0,tpa=0,pdC=0,paC=0;const recEvery=o.rec?Math.max(1,Math.round(o.rec/dt)):0;
+ const R=recEvery?{t:[],wm:[],am:[],q:[],F:[],pw:[],pa:[]}:null;
+ for(let s=0;s<=ns;s++){const t=s*dt;force(t);let wm=0,am=0;for(let i=0;i<nm;i++){const a=Q[i]/M[i]-2*z*w[i]*qd[i]-w[i]*w[i]*q[i];wm+=mid[i]*q[i];am+=mid[i]*a}
+  const aw=Math.abs(wm),aa=Math.abs(am);if(aw>pd){pd=aw;tpd=t}if(aa>pa){pa=aa;tpa=t}if(t<=Tc+1e-9){if(aw>pdC)pdC=aw;if(aa>paC)paC=aa}
+  if(recEvery&&s%recEvery===0){R.t.push(t);R.wm.push(wm);R.am.push(am);R.q.push(Float64Array.from(q));R.F.push(o.moving&&v*t>L?0:walkForce(t,o,ph));R.pw.push(pd);R.pa.push(pa)}
+  if(s===ns)break;
+  // RK4: k1
+  acc(q,qd,k1v);for(let i=0;i<nm;i++){k1q[i]=qd[i];tq[i]=q[i]+dt/2*k1q[i];tv[i]=qd[i]+dt/2*k1v[i]}
+  force(t+dt/2);acc(tq,tv,k2v);for(let i=0;i<nm;i++){k2q[i]=tv[i];tq[i]=q[i]+dt/2*k2q[i];tv[i]=qd[i]+dt/2*k2v[i]}
+  acc(tq,tv,k3v);for(let i=0;i<nm;i++){k3q[i]=tv[i];tq[i]=q[i]+dt*k3q[i];tv[i]=qd[i]+dt*k3v[i]}
+  force(t+dt);acc(tq,tv,k4v);
+  for(let i=0;i<nm;i++){const k4q=tv[i];q[i]+=dt/6*(k1q[i]+2*k2q[i]+2*k3q[i]+k4q);qd[i]+=dt/6*(k1v[i]+2*k2v[i]+2*k3v[i]+k4v[i])}}
+ return{v,Tc,tEnd,dt,peakDisp:pd,tPeakDisp:tpd,peakAcc:pa,tPeakAcc:tpa,peakDispCross:pdC,peakAccCross:paC,rec:R}}
+// Worst case over the phase of the first step (half a cycle suffices for the first harmonic alone)
+function worstPhase(B,o,nphase){const np=nphase||(o.harm2?12:6),span=o.harm2?2*Math.PI:Math.PI;let best=null;
+ for(let j=0;j<np;j++){const r=simulate(B,{...o,phase:span*j/np,rec:0});if(!best||r.peakAcc>best.peakAcc){best=r;best.phase=span*j/np}}return best}
+// Steady state under a stationary harmonic force at midspan, Eq. (S5.9) summed over the modes
+function steadyMid(B,F0,f){const p=2*Math.PI*f;let re=0,im=0;for(const m of B.used){const a=m.w*m.w-p*p,b=2*B.zeta*m.w*p,d=a*a+b*b,g=F0*m.mid*m.mid/m.M;re+=g*a/d;im-=g*b/d}const amp=Math.hypot(re,im);return{amp,acc:amp*p*p}}
+function stationarySteady(B,o){const s1=steadyMid(B,o.G0*ALPHA1,o.fp);if(!o.harm2)return s1;const s2=steadyMid(B,o.G0*ALPHA2,2*o.fp);return{amp:s1.amp+s2.amp,acc:s1.acc+s2.acc}}
+function comfortClass(a){return a<0.5?0:a<1?1:a<=2.5?2:3}
+const COMFORT=[['maximum comfort','CL 1'],['mean comfort','CL 2'],['minimum comfort','CL 3'],['unacceptable','CL 4']];
+// ==== SIM005 CORE END ====
+
+// ==== UI ====
+const $=id=>document.getElementById(id);
+const PRESETS=[{sup:'ss',L:20,EI:1.6e8,m:600,zeta:0.01,tune:true},{sup:'ff',L:20,EI:1.6e8,m:600,zeta:0.01},{sup:'ss',L:8,EI:4.2e7,m:450,zeta:0.01}];
+const LIM={L:[5,60],EI:[1e6,1e10],m:[100,5000],zeta:[0.002,0.05],fp:[1,10],ls:[0.5,1],G0:[500,1000]};
+const REC=0.01,WALK=[1.6,2.4],CL_COL=['#65dfc4','#d8e36a','#ffb35c','#ff7a6e'];
+const st={B:null,run:null,cmp:null,steady:null,t:0,playing:false,last:0,load:'walk',fp:2,sweep:null,worst:null,gen:0,timer:0,heavyTimer:0};
+function toSup(e){const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>m[c]).join('')}
+const fmt=(v,d=4)=>{if(!isFinite(v))return '—';const a=Math.abs(v);if(a===0)return '0';if(a>=1e5||a<1e-3)return v.toExponential(d-1).replace(/\.?0+e/,'e').replace('e','×10^').replace(/\^\+?(-?\d+)/,(m,e)=>toSup(e));return v.toPrecision(d).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'')};
+const fx=(v,d)=>isFinite(v)?v.toFixed(d):'—';
+const grp=v=>Math.round(v).toLocaleString('en-US');
+function mmStr(m){const a=Math.abs(m);if(a>=1e-3)return fx(m*1000,a>=0.1?1:2)+' mm';if(a>=1e-6)return fx(m*1000,a>=1e-4?4:5)+' mm';return fmt(m*1e6,3)+' µm'}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+const within=(v,k)=>v>=LIM[k][0]-1e-12&&v<=LIM[k][1]+1e-12;
+function bridgeInputs(){return{sup:$('sup').value,L:num('LNum'),EI:num('EINum'),m:num('mNum'),zeta:num('zNum')}}
+function walkerInputs(){return{fp:st.fp,ls:num('lsNum'),G0:num('G0Num'),harm2:$('h2').checked}}
+function inputsOK(){const p=bridgeInputs(),w=walkerInputs();return within(p.L,'L')&&within(p.EI,'EI')&&within(p.m,'m')&&within(p.zeta,'zeta')&&within(w.fp,'fp')&&within(w.ls,'ls')&&within(w.G0,'G0')}
+function fpMax(B){return Math.max(2.6,Math.min(10,Math.ceil((B?B.f1:2)*1.15*10)/10))}
+function setFp(v){st.fp=Math.min(10,Math.max(1,v));$('fpNum').value=+st.fp.toFixed(3);$('fp').value=Math.min(st.fp,+$('fp').max)}
+function custom(){$('preset').value='c'}
+function syncSlider(k){if(k==='L')$('L').value=num('LNum');if(k==='EI')$('EI').value=Math.log10(num('EINum'));if(k==='m')$('m').value=num('mNum');if(k==='z')$('z').value=num('zNum');if(k==='ls')$('ls').value=num('lsNum');if(k==='G0')$('G0').value=num('G0Num')}
+function applyPreset(i){const p=PRESETS[i];$('sup').value=p.sup;$('LNum').value=p.L;$('EINum').value=p.EI.toExponential(1).replace('e+','e');$('mNum').value=p.m;$('zNum').value=p.zeta;['L','EI','m','z'].forEach(syncSlider);$('preset').value=String(i);
+ const B=bridgeModel(bridgeInputs());if(p.tune)setFp(B.f1,true);recompute(true)}
+function derivedText(){const p=bridgeInputs();if(!(within(p.L,'L')&&within(p.EI,'EI')&&within(p.m,'m')&&within(p.zeta,'zeta'))){$('derived').innerHTML='<span class="warn">Keep L within 5–60 m, EI within 10⁶–10¹⁰ N·m², ρA within 100–5000 kg/m and ζ within 0.002–0.05.</span>';return null}
+ const B=bridgeModel(p),f=B.modes;const inBand=B.f1>=WALK[0]&&B.f1<=WALK[1];
+ $('derived').innerHTML='<b>f₁ = '+fx(f[0].f,2)+' Hz</b> · f₂ = '+f[1].f.toPrecision(3)+' Hz · f₃ = '+f[2].f.toPrecision(3)+' Hz<br>Modal mass M₁ = '+grp(B.M1)+' kg · modes used: '+B.used.length+'<br>'+(inBand?'<span class="warn">f₁ lies inside the walking range, 1.6–2.4 Hz.</span>':'<span class="good">f₁ lies outside the walking range, 1.6–2.4 Hz.</span>');
+ $('tune').textContent='Tune to f₁ = '+fx(B.f1,2)+' Hz';$('tune').disabled=!(B.f1>=1&&B.f1<=10);
+ const mx=fpMax(B);$('fp').max=mx;$('fp').value=Math.min(st.fp,mx);return B}
+function recompute(resetTime){clearTimeout(st.timer);const B=derivedText();const w=walkerInputs();
+ if(!B||!inputsOK()){if(B&&!within(w.fp,'fp'))$('walkDerived').innerHTML='<span class="warn">Step frequency must be 1–10 Hz.</span>';else if(B)$('walkDerived').innerHTML='<span class="warn">Keep ℓₛ within 0.50–1.00 m and G₀ within 500–1000 N.</span>';return}
+ st.B=B;const mov=st.load==='walk';
+ st.run=simulate(B,{...w,moving:mov,rec:REC});st.cmp=mov?simulate(B,{...w,moving:false,tEnd:st.run.tEnd,rec:REC}):null;st.steady=stationarySteady(B,w);
+ const R=st.run.rec;st.recDt=R.t.length>1?R.t[1]-R.t[0]:REC;
+ let mx=st.run.peakDisp;if(st.cmp)mx=Math.max(mx,st.cmp.peakDisp);st.wScale=mx>0?mx:1;
+ const v=w.ls*w.fp;$('walkDerived').innerHTML='Walking speed v = '+fx(v,2)+' m/s · crossing time T<sub>c</sub> = '+fx(B.L/v,1)+' s · '+fx(B.L/w.ls,1)+' steps · force G₀α₁ = '+grp(w.G0*ALPHA1)+' N'+(w.fp>WALK[1]+0.2?'<br><span class="warn">This pace is faster than walking.</span>':'');
+ $('scrub').max=st.run.tEnd;st.worst=null;
+ if(resetTime){st.t=0;play(false)}else st.t=Math.min(st.t,st.run.tEnd);
+ $('play').textContent=st.playing?'Pause':(mov?'Walk':'Start');
+ draw();scheduleHeavy()}
+function later(){clearTimeout(st.timer);st.timer=setTimeout(()=>recompute(true),160)}
+function scheduleHeavy(){clearTimeout(st.heavyTimer);const g=++st.gen;$('sweepStatus').textContent='Computing the pace sweep…';st.sweep=null;drawSweep();st.heavyTimer=setTimeout(()=>heavy(g),250)}
+function heavy(g){if(g!==st.gen||!st.B)return;const B=st.B,w=walkerInputs();
+ if(st.load==='walk'){st.worst=worstPhase(B,{...w,moving:true});readouts()}
+ const f0=1,f9=fpMax(B),N=48,fps=[];for(let i=0;i<=N;i++)fps.push(+(f0+(f9-f0)*i/N).toFixed(4));if(B.f1>f0&&B.f1<f9)fps.push(B.f1);fps.sort((a,b)=>a-b);
+ const S={fp:fps,walk:new Array(fps.length).fill(NaN),stat:fps.map(f=>stationarySteady(B,{...w,fp:f}).acc),done:0};st.sweep=S;let i=0;
+ const step=()=>{if(g!==st.gen)return;const t0=performance.now();
+  while(i<fps.length&&performance.now()-t0<28){let best=0;for(let j=0;j<3;j++){const r=simulate(B,{...w,fp:fps[i],moving:true,phase:Math.PI*j/3,dt:0.002});best=Math.max(best,r.peakAcc)}S.walk[i]=best;i++}
+  S.done=i;$('sweepStatus').textContent=i<fps.length?'Computing the pace sweep… '+Math.round(100*i/fps.length)+'%':'Tap the plot to set the pace. Shaded column: normal walking, 1.6–2.4 Hz.';drawSweep();if(i<fps.length)setTimeout(step,0)};step()}
+// ---------- drawing ----------
+function fit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return{ctx,W:r.width,H:r.height}}
+function supports(ctx,x0,x1,y,sup){ctx.strokeStyle='#dce8f2';ctx.fillStyle='#2a4260';ctx.lineWidth=2;
+ const pin=(x)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10,y+17);ctx.lineTo(x+10,y+17);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x-15,y+21);ctx.lineTo(x+15,y+21);ctx.stroke()};
+ const roller=(x)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10,y+15);ctx.lineTo(x+10,y+15);ctx.closePath();ctx.fill();ctx.stroke();[-5,5].forEach(d=>{ctx.beginPath();ctx.arc(x+d,y+19,3.5,0,7);ctx.stroke()});ctx.beginPath();ctx.moveTo(x-15,y+24);ctx.lineTo(x+15,y+24);ctx.stroke()};
+ const clamp=(x,s)=>{ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-40);ctx.lineTo(x,y+40);ctx.stroke();ctx.lineWidth=1.5;for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(x,y-36+i*10);ctx.lineTo(x+s*9,y-44+i*10);ctx.stroke()}};
+ if(sup==='ss'){pin(x0);roller(x1)}if(sup==='ff'){clamp(x0,-1);clamp(x1,1)}}
+function idx(){const R=st.run.rec;return Math.max(0,Math.min(R.t.length-1,Math.round(st.t/st.recDt)))}
+function draw(){if(!st.run)return;drawBridge();drawMeter();drawHist('d');drawHist('a');drawSweep();readouts();$('scrub').value=st.t;$('scrubOut').textContent='t = '+fx(st.t,2)+' s of '+fx(st.run.tEnd,1)+' s'}
+function drawBridge(){const B=st.B,R=st.run.rec,i=idx(),q=R.q[i],nm=B.used.length;const {ctx,W:cw,H:ch}=fit($('bridge'));ctx.clearRect(0,0,cw,ch);
+ const x0=34,x1=cw-34,y0=ch*0.5,A=ch*0.24/st.wScale,X=xi=>x0+(x1-x0)*xi,mov=st.load==='walk',w=walkerInputs(),v=w.ls*w.fp;
+ ctx.setLineDash([4,5]);ctx.strokeStyle='#4f6680';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();ctx.setLineDash([]);
+ supports(ctx,x0,x1,y0,B.sup);const sh=new Float64Array(nm);const defl=xi=>{B.shapesAt(xi,sh);let s=0;for(let k=0;k<nm;k++)s+=sh[k]*q[k];return s};
+ ctx.strokeStyle='#65dfc4';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();for(let k=0;k<=120;k++){const xi=k/120,y=y0+A*defl(xi);k?ctx.lineTo(X(xi),y):ctx.moveTo(X(xi),y)}ctx.stroke();
+ const t=R.t[i],F=R.F[i],Fs=w.G0*(ALPHA1+(w.harm2?ALPHA2:0));let xi=0.5,on=true;if(mov){xi=v*t/B.L;on=xi<=1}
+ const xp=X(Math.min(xi,1)),yd=y0+A*defl(Math.min(xi,1));
+ if(on){const al=30*F/Fs,ax=mov?xp+16:xp,ya=yd-5;ctx.strokeStyle='#ffca76';ctx.fillStyle='#ffca76';ctx.lineWidth=3;if(Math.abs(al)>2){const a0=al>0?ya-al:ya,a1=al>0?ya:ya+al,tip=al>0?a1:a1,dir=al>0?1:-1,tipY=al>0?ya:ya-Math.abs(al);ctx.beginPath();ctx.moveTo(ax,ya-Math.abs(al));ctx.lineTo(ax,ya);ctx.stroke();ctx.beginPath();ctx.moveTo(ax,tipY+(dir>0?2:-2));ctx.lineTo(ax-5,tipY-dir*8);ctx.lineTo(ax+5,tipY-dir*8);ctx.closePath();ctx.fill()}}
+ if(mov&&on){const sw=0.5*Math.sin(Math.PI*w.fp*t),hy=yd-4,hip=hy-17,neck=hip-15;ctx.strokeStyle='white';ctx.fillStyle='white';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(xp,hip);ctx.lineTo(xp+15*Math.sin(sw),hy);ctx.moveTo(xp,hip);ctx.lineTo(xp-15*Math.sin(sw),hy);ctx.moveTo(xp,hip);ctx.lineTo(xp,neck);ctx.moveTo(xp,neck+3);ctx.lineTo(xp-11*Math.sin(sw),neck+14);ctx.moveTo(xp,neck+3);ctx.lineTo(xp+11*Math.sin(sw),neck+14);ctx.stroke();ctx.beginPath();ctx.arc(xp,neck-6,5.5,0,7);ctx.fill()}
+ if(!mov){ctx.fillStyle='#ffca76';ctx.beginPath();ctx.arc(xp,yd,4,0,7);ctx.fill()}
+ ctx.font='13px system-ui';ctx.fillStyle='#bdcddd';ctx.textAlign='left';ctx.fillText('t = '+fx(t,2)+' s',x0-20,18);ctx.textAlign='right';
+ const mag=A/((x1-x0)/B.L);ctx.fillText('deflection × '+grp(mag),x1+20,18);ctx.textAlign='left';
+ // mode-shape weighting bar
+ const W1=mov?(on?B.used[0].W(Math.min(xi,1)):0):1;const by=ch-16,bw=Math.min(150,(x1-x0)*0.4);ctx.fillStyle='#bdcddd';ctx.fillText('W₁ = '+fx(W1,2),x0-20,by-8);ctx.fillStyle='#24364f';ctx.fillRect(x0-20,by-2,bw,8);ctx.fillStyle='#ffca76';ctx.fillRect(x0-20,by-2,bw*Math.max(0,Math.min(1,Math.abs(W1))),8);
+ ctx.textAlign='right';ctx.fillStyle='#bdcddd';ctx.fillText(mov?(on?'walker at x = '+fx(v*t,1)+' m':'walker has left'):'force at midspan',x1+20,by+6);ctx.textAlign='left';
+ $('legend').innerHTML=mov?'<span><i class="sw" style="color:#65dfc4"></i>Deck (deflection exaggerated)</span><span style="color:#ffca76">↓ walking force F(t)</span><span style="color:#ffca76">▬ mode-shape weighting W₁(vt)</span>':'<span><i class="sw" style="color:#65dfc4"></i>Deck (deflection exaggerated)</span><span style="color:#ffca76">↓ force F(t) held at midspan</span>'}
+function drawMeter(){const R=st.run.rec,i=idx(),a=R.pa[i],aF=st.run.peakAcc;const {ctx,W:cw,H:ch}=fit($('meter'));ctx.clearRect(0,0,cw,ch);
+ const x0=14,x1=cw-14,y=18,h=22,amax=3,X=v=>x0+(x1-x0)*Math.min(v,amax)/amax;const edges=[0,0.5,1,2.5,amax];
+ for(let k=0;k<4;k++){ctx.fillStyle=CL_COL[k];ctx.globalAlpha=0.85;ctx.fillRect(X(edges[k]),y,X(edges[k+1])-X(edges[k]),h)}ctx.globalAlpha=1;
+ ctx.font='12px system-ui';ctx.fillStyle='#bdcddd';ctx.textAlign='center';[0,0.5,1,1.5,2,2.5,3].forEach(v=>ctx.fillText(String(v),X(v),y+h+14));ctx.textAlign='right';ctx.fillText('m/s²',x1,y-6);ctx.textAlign='left';
+ ctx.strokeStyle='#dce8f2';ctx.setLineDash([3,3]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(aF),y-4);ctx.lineTo(X(aF),y+h+4);ctx.stroke();ctx.setLineDash([]);
+ const xn=X(a);ctx.fillStyle='white';ctx.strokeStyle='#0b1626';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xn,y+h+2);ctx.lineTo(xn-7,y-9);ctx.lineTo(xn+7,y-9);ctx.closePath();ctx.fill();ctx.stroke();
+ const c=comfortClass(a),cF=comfortClass(aF);$('comfortLabel').innerHTML='Peak so far: <b>'+fx(a,3)+' m/s²</b> — <span class="cl'+c+'">'+COMFORT[c][0]+' ('+COMFORT[c][1]+')</span> · whole run (dotted): '+fx(aF,3)+' m/s², <span class="cl'+cF+'">'+COMFORT[cF][0]+'</span>'}
+function envPath(ctx,ts,ys,X,Y,pw,i1){const n=Math.min(i1,ts.length-1);if(n<1)return;const per=Math.max(1,Math.floor(n/(pw*1.5)));ctx.beginPath();ctx.moveTo(X(ts[0]),Y(ys[0]));
+ for(let k=1;k<=n;k+=per){let lo=Infinity,hi=-Infinity,ilo=k,ihi=k;const e=Math.min(n,k+per-1);for(let j=k;j<=e;j++){if(ys[j]<lo){lo=ys[j];ilo=j}if(ys[j]>hi){hi=ys[j];ihi=j}}if(ilo<ihi){ctx.lineTo(X(ts[ilo]),Y(lo));ctx.lineTo(X(ts[ihi]),Y(hi))}else{ctx.lineTo(X(ts[ihi]),Y(hi));ctx.lineTo(X(ts[ilo]),Y(lo))}}ctx.stroke()}
+function drawHist(kind){const cv=$(kind==='d'?'cDisp':'cAcc');const {ctx,W:cw,H:ch}=fit(cv);ctx.clearRect(0,0,cw,ch);const R=st.run.rec,C=st.cmp?st.cmp.rec:null,mov=st.load==='walk';
+ const ys=kind==='d'?R.wm.map(v=>v*1000):R.am,yc=C?(kind==='d'?C.wm.map(v=>v*1000):null):null;
+ let top=kind==='d'?st.wScale*1000:Math.max(st.run.peakAcc,0.05);if(kind==='d'&&!mov)top=Math.max(top,st.steady.amp*1000);top*=1.12;
+ const Lm=48,Rm=10,T=18,Bm=26,pw=cw-Lm-Rm,ph=ch-T-Bm,tE=st.run.tEnd,X=t=>Lm+pw*t/tE,Y=v=>T+ph/2-ph/2*v/top,Tc=st.run.Tc;
+ ctx.font='12px system-ui';ctx.lineWidth=1;
+ if(mov&&Tc<tE){ctx.fillStyle='rgba(130,223,208,0.08)';ctx.fillRect(X(Tc),T,X(tE)-X(Tc),ph);ctx.setLineDash([2,4]);ctx.strokeStyle='#82dfd0';ctx.beginPath();ctx.moveTo(X(Tc),T);ctx.lineTo(X(Tc),T+ph);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#82dfd0';ctx.textAlign=X(Tc)>cw-90?'right':'left';ctx.fillText(X(Tc)>cw-90?'walker leaves ':' walker leaves',X(Tc),T-5)}
+ ctx.strokeStyle='#2a3e57';ctx.fillStyle='#bdcddd';const tick=nice(top/2);ctx.textAlign='right';for(let v=-Math.floor(top/tick)*tick;v<=top+1e-12;v+=tick){const y=Y(v);ctx.beginPath();ctx.moveTo(Lm,y);ctx.lineTo(cw-Rm,y);ctx.stroke();ctx.fillText(fmt(v,3),Lm-5,y+4)}
+ const tt=nice(tE/5);ctx.textAlign='center';for(let t=0;t<=tE+1e-9;t+=tt)if(X(t)<cw-Rm-40)ctx.fillText(fmt(t,3),X(t),ch-8);ctx.textAlign='left';ctx.fillText(kind==='d'?'mm':'m/s²',4,12);ctx.textAlign='right';ctx.fillText('t (s)',cw-Rm,ch-8);ctx.textAlign='left';
+ if(kind==='a'){[[0.5,0],[1,1],[2.5,2]].forEach(([v,k])=>{if(v<top){ctx.strokeStyle=CL_COL[k+1];ctx.setLineDash([6,4]);[v,-v].forEach(s=>{ctx.beginPath();ctx.moveTo(Lm,Y(s));ctx.lineTo(cw-Rm,Y(s));ctx.stroke()});ctx.setLineDash([])}})}
+ if(kind==='d'&&!mov){ctx.strokeStyle='#ffca76';ctx.setLineDash([6,4]);const s=st.steady.amp*1000;[s,-s].forEach(v=>{ctx.beginPath();ctx.moveTo(Lm,Y(v));ctx.lineTo(cw-Rm,Y(v));ctx.stroke()});ctx.setLineDash([])}
+ if(yc){ctx.strokeStyle='#8696a8';ctx.lineWidth=1.2;ctx.setLineDash([5,4]);envPath(ctx,C.t,yc,X,Y,pw,C.t.length-1);ctx.setLineDash([])}
+ const i=idx();ctx.strokeStyle='rgba(101,223,196,0.28)';ctx.lineWidth=1.2;envPath(ctx,R.t,ys,X,Y,pw,R.t.length-1);ctx.strokeStyle='#65dfc4';ctx.lineWidth=1.6;envPath(ctx,R.t,ys,X,Y,pw,i);
+ ctx.strokeStyle='#ffca76';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(st.t),T);ctx.lineTo(X(st.t),T+ph);ctx.stroke();
+ if(kind==='d')$('legDisp').innerHTML=mov?'<span><i class="sw" style="color:#65dfc4"></i>Walker crossing</span><span><i class="sw" style="color:#8696a8;border-top-style:dashed"></i>Same force held at midspan</span><span style="color:#82dfd0">shaded: free decay after the walker leaves</span>':'<span><i class="sw" style="color:#65dfc4"></i>Force held at midspan, starting from rest</span><span><i class="sw" style="color:#ffca76;border-top-style:dashed"></i>Steady-state amplitude, Eq. (4.24)</span>';
+ else $('legAcc').innerHTML='<span><i class="sw" style="color:#65dfc4"></i>Midspan acceleration</span><span><i class="sw" style="color:'+CL_COL[1]+';border-top-style:dashed"></i>0.5</span><span><i class="sw" style="color:'+CL_COL[2]+';border-top-style:dashed"></i>1.0</span><span><i class="sw" style="color:'+CL_COL[3]+';border-top-style:dashed"></i>2.5 m/s² comfort limits</span>'}
+function nice(r){const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f<1.5?1:f<3?2:f<7?5:10)*e}
+function drawSweep(){const cv=$('sweep');const {ctx,W:cw,H:ch}=fit(cv);ctx.clearRect(0,0,cw,ch);const S=st.sweep;if(!S||!st.B)return;
+ const fa=S.fp[0],fb=S.fp[S.fp.length-1];let top=0;for(let k=0;k<S.fp.length;k++){if(isFinite(S.walk[k]))top=Math.max(top,S.walk[k]);top=Math.max(top,S.stat[k])}top=Math.max(top*1.1,0.6);
+ const Lm=44,Rm=12,T=20,Bm=28,pw=cw-Lm-Rm,ph=ch-T-Bm,X=f=>Lm+pw*(f-fa)/(fb-fa),Y=a=>T+ph*(1-Math.min(a,top)/top);cv.dataset.l=Lm;cv.dataset.pw=pw;cv.dataset.fa=fa;cv.dataset.fb=fb;
+ const edges=[0,0.5,1,2.5,1e9];for(let k=0;k<4;k++){if(edges[k]>=top)break;ctx.fillStyle=CL_COL[k];ctx.globalAlpha=0.13;ctx.fillRect(Lm,Y(Math.min(edges[k+1],top)),pw,Y(edges[k])-Y(Math.min(edges[k+1],top)))}ctx.globalAlpha=1;
+ ctx.fillStyle='rgba(220,232,242,0.07)';ctx.fillRect(X(WALK[0]),T,X(WALK[1])-X(WALK[0]),ph);
+ ctx.font='12px system-ui';ctx.strokeStyle='#2a3e57';ctx.fillStyle='#bdcddd';ctx.lineWidth=1;const tk=nice(top/4);ctx.textAlign='right';for(let a=0;a<=top+1e-9;a+=tk){ctx.beginPath();ctx.moveTo(Lm,Y(a));ctx.lineTo(cw-Rm,Y(a));ctx.stroke();ctx.fillText(fmt(a,3),Lm-5,Y(a)+4)}
+ const ft=fb-fa>3?1:fb-fa>1.2?0.2:0.1;ctx.textAlign='center';for(let f=Math.ceil(fa/ft-1e-9)*ft;f<=fb+1e-9;f+=ft)if(X(f)<cw-Rm-58)ctx.fillText(fmt(f,3),X(f),ch-10);ctx.textAlign='right';ctx.fillText('fₚ (Hz)',cw-Rm,ch-10);ctx.textAlign='left';ctx.fillText('m/s²',4,12);
+ const f1=st.B.f1;if(f1>=fa&&f1<=fb){ctx.strokeStyle='#82dfd0';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(X(f1),T);ctx.lineTo(X(f1),T+ph);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#82dfd0';ctx.fillText(' f₁',X(f1),T+24)}
+ ctx.strokeStyle='#c9d6e3';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);ctx.beginPath();S.fp.forEach((f,k)=>{k?ctx.lineTo(X(f),Y(S.stat[k])):ctx.moveTo(X(f),Y(S.stat[k]))});ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#65dfc4';ctx.lineWidth=2.5;ctx.beginPath();let st0=false;S.fp.forEach((f,k)=>{const a=S.walk[k];if(!isFinite(a))return;st0?ctx.lineTo(X(f),Y(a)):(ctx.moveTo(X(f),Y(a)),st0=true)});ctx.stroke();
+ const fp=st.fp;if(fp>=fa&&fp<=fb){ctx.strokeStyle='#ffca76';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(fp),T);ctx.lineTo(X(fp),T+ph);ctx.stroke()}}
+function readouts(){if(!st.run)return;const B=st.B,w=walkerInputs(),R=st.run.rec,i=idx(),mov=st.load==='walk',v=w.ls*w.fp,t=R.t[i];
+ const F0=w.G0*ALPHA1,stat=(B.sup==='ss'?48:192),ro=[];
+ ro.push(['Time',fx(t,2)+' s']);
+ if(mov)ro.push(['Walker position',v*t<=B.L?fx(v*t,2)+' m of '+fmt(B.L,3)+' m':'off the bridge'],['Walking speed v',fx(v,3)+' m/s'],['Crossing time T<sub>c</sub>',fx(st.run.Tc,1)+' s']);
+ ro.push(['Midspan deflection now',mmStr(R.wm[i])],['Peak deflection so far',mmStr(R.pw[i])],['Peak acceleration so far',fx(R.pa[i],3)+' m/s²']);
+ const c=comfortClass(st.run.peakAcc);ro.push(['Peak deflection, whole run',mmStr(st.run.peakDisp)+' at '+fx(st.run.tPeakDisp,2)+' s'],['Peak acceleration, whole run',fx(st.run.peakAcc,3)+' m/s² at '+fx(st.run.tPeakAcc,2)+' s'],['Comfort, whole run','<span class="cl'+c+'">'+COMFORT[c][0]+' ('+COMFORT[c][1]+')</span>']);
+ if(mov)ro.push(['Peak, worst step phase',st.worst?fx(st.worst.peakAcc,3)+' m/s² · '+mmStr(st.worst.peakDisp):'computing…']);
+ ro.push(['Stationary steady state at f<sub>p</sub>',mmStr(st.steady.amp)+' · '+fx(st.steady.acc,3)+' m/s²']);
+ if(mov)ro.push(['Walker / stationary',fx(100*st.run.peakDisp/st.steady.amp,0)+'% of the steady amplitude']);
+ ro.push(['f₁ · f₂ · f₃',fx(B.modes[0].f,3)+' · '+fmt(B.modes[1].f,4)+' · '+fmt(B.modes[2].f,4)+' Hz'],['Modal mass M₁',grp(B.M1)+' kg'],['f<sub>p</sub> / f₁',fx(w.fp/B.f1,3)],['Static midspan deflection, '+grp(F0)+' N',mmStr(F0*Math.pow(B.L,3)/(stat*B.EI))],['Modes used',B.used.length+' (RK4, Δt = '+fmt(st.run.dt*1000,2)+' ms)']);
+ $('readouts').innerHTML=ro.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')}
+// ---------- playback ----------
+function tick(now){if(!st.playing)return;const dt=Math.min(0.1,(now-st.last)/1000);st.last=now;st.t+=dt*+$('speed').value;if(st.t>=st.run.tEnd){st.t=st.run.tEnd;play(false)}draw();if(st.playing)requestAnimationFrame(tick)}
+function play(on){st.playing=on&&!!st.run;if(st.playing&&st.t>=st.run.tEnd-1e-9)st.t=0;$('play').textContent=st.playing?'Pause':(st.load==='walk'?'Walk':'Start');if(st.playing){st.last=performance.now();requestAnimationFrame(tick)}}
+function setLoad(l){st.load=l;$('tabWalk').setAttribute('aria-pressed',l==='walk');$('tabStat').setAttribute('aria-pressed',l!=='walk');recompute(true)}
+// ---------- wiring ----------
+$('preset').onchange=e=>{if(e.target.value!=='c')applyPreset(+e.target.value)};
+$('sup').onchange=()=>{custom();recompute(true)};
+const pairs=[['L','LNum',v=>v,v=>v],['EI','EINum',v=>Math.pow(10,v),v=>Math.log10(v)],['m','mNum',v=>v,v=>v],['z','zNum',v=>v,v=>v]];
+pairs.forEach(([s,n,toV])=>{$(s).addEventListener('input',()=>{const v=toV(+$(s).value);$(n).value=s==='EI'?(+v.toPrecision(3)).toExponential().replace('e+','e'):(s==='z'?(+v).toFixed(3):v);custom();derivedText();later()});
+ $(n).addEventListener('input',()=>{custom();syncSlider(s);derivedText();later()});
+ $(n).addEventListener('change',()=>{const k={L:'L',EI:'EI',m:'m',z:'zeta'}[s];const v=num(n);if(isFinite(v)){const c=Math.min(LIM[k][1],Math.max(LIM[k][0],v));if(c!==v){$(n).value=c;syncSlider(s)}}recompute(true)})});
+$('fp').addEventListener('input',()=>{st.fp=+$('fp').value;$('fpNum').value=st.fp;later()});
+$('fpNum').addEventListener('input',()=>{const v=num('fpNum');if(within(v,'fp')){st.fp=v;$('fp').value=Math.min(v,+$('fp').max);later()}});
+$('fpNum').addEventListener('change',()=>{const v=num('fpNum');if(isFinite(v))setFp(v,true);recompute(true)});
+[['ls','lsNum',2],['G0','G0Num',0]].forEach(([s,n,d])=>{$(s).addEventListener('input',()=>{$(n).value=(+$(s).value).toFixed(d);later()});$(n).addEventListener('input',()=>{syncSlider(s);later()});$(n).addEventListener('change',()=>{const k=s;const v=num(n);if(isFinite(v)){const c=Math.min(LIM[k][1],Math.max(LIM[k][0],v));$(n).value=c;syncSlider(s)}recompute(true)})});
+$('h2').onchange=()=>recompute(true);
+$('slow').onclick=()=>{setFp(1.6,true);recompute(true)};$('brisk').onclick=()=>{setFp(2.4,true);recompute(true)};$('tune').onclick=()=>{if(st.B){setFp(st.B.f1,true);recompute(true)}};
+$('tabWalk').onclick=()=>setLoad('walk');$('tabStat').onclick=()=>setLoad('stat');
+$('play').onclick=()=>play(!st.playing);$('reset').onclick=()=>{play(false);st.t=0;draw()};
+$('scrub').addEventListener('input',()=>{play(false);st.t=+$('scrub').value;draw()});
+$('sweep').onclick=e=>{const cv=$('sweep');if(!cv.dataset.pw)return;const r=cv.getBoundingClientRect(),f=+cv.dataset.fa+(e.clientX-r.left-cv.dataset.l)/cv.dataset.pw*(cv.dataset.fb-cv.dataset.fa);if(f>=1&&f<=10){setFp(f,true);recompute(true)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+if(window.ResizeObserver)new ResizeObserver(()=>draw()).observe($('screen'));else window.addEventListener('resize',draw);
+$('lsNum').value='0.66';$('G0Num').value='700';syncSlider('ls');syncSlider('G0');
+applyPreset(0);
+</script>
+</body></html>
