@@ -6,6 +6,24 @@ What should a student be able to predict, change, and measure after reading an e
 - **The study (HTML):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.html
 - **The study (PDF):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.pdf
 
+## Future Additions — Planned Engineering Modules
+
+> **Placeholders only.** The four modules below are planned, upcoming work. None of them has been built yet, and there is nothing to open or run.
+
+Chapter 4 ends by looking ahead to plates: floors, bridge decks, ship hulls and panels vibrate in two dimensions, their modes have nodal lines that can be made visible as Chladni patterns, and exact solutions exist only for a few shapes and supports. The planned modules take that step, from the closed-form beam solutions of Chapter 4 to numerical modal analysis of plates.
+
+| Planned module | Status | What it will do |
+| --- | --- | --- |
+| **FEM-PLATE-1** — General 2D FEM / FDM Plate Eigen-Solvers | Planned · not yet built | Numerical modal analysis beyond analytical closed-form solutions: assemble the plate stiffness and mass matrices, solve the eigenproblem for the natural frequencies ωₙ and mode shapes, and show the nodal lines. |
+| **FEM-PLATE-2** — Arbitrary Plate Geometries | Planned · not yet built | Extend the solvers from rectangles and circles to polygons, plates with cutouts, L-shapes and custom contours. |
+| **FEM-PLATE-3** — Mixed & Elastic Boundary Conditions | Planned · not yet built | Combine free, clamped, simply supported and point-supported edges on one plate, add elastic (spring) edge supports, and include the center-clamped Chladni plate. |
+| **FEM-PLATE-4** — Experimental Validation & Modal Comparison | Planned · not yet built | Compare the computed eigenmodes and natural frequencies with published benchmarks, such as Leissa's *Vibration of Plates* (NASA SP-160, 1969), and with laboratory measurements. |
+
+### Why these modules belong here
+
+- **An engineering home for the numerical work.** *Mechanical Vibrations* is kept as the engineering-grade home for rigorous numerical solvers, boundary-value problems, and course and laboratory teaching. Each module will state its physical model, its governing equations and boundary conditions, and a check on the result, in the same way as the existing chapters and simulators.
+- **A companion for the visual side.** The visual and artistic side of plate vibration lives in the companion experience, [Psychedelic Visions — Cymatics](https://jalam1001.github.io/psychedelic-visions/#/cymatics), which focuses on interactive classical plates, free-edge Chladni art, audio reactivity and water cymatics. The two projects complement each other: one is for exploring and seeing the patterns, the other for computing and checking them.
+
 ## Chapters
 
 | Chapter | Live URL |

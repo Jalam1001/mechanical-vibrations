@@ -407,6 +407,102 @@
       .dk-arrow { justify-self: center; transform: rotate(90deg); }
     }
 
+    /* ---------- Future additions (planned placeholders) ---------- */
+    .future {
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--copper);
+      border-radius: 6px;
+      padding: clamp(1.25rem, 4vw, 2rem) clamp(1.1rem, 4vw, 2rem) clamp(1.25rem, 4vw, 1.75rem);
+    }
+    section.future { border-top: 1px solid var(--rule); }
+    .future-kicker {
+      margin: 0 0 0.35rem;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper-deep);
+    }
+    .future-title {
+      margin: 0 0 1rem;
+      color: var(--navy);
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.8rem, 5.2vw, 2.5rem);
+      line-height: 1.1;
+    }
+    .future-note {
+      margin: 0 0 1rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--badge-bg);
+      border-radius: 6px;
+      color: var(--badge-ink);
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .future-prose p { margin: 0 0 1rem; }
+    .future-prose p:last-child { margin-bottom: 0; }
+    .future-grid {
+      list-style: none;
+      margin: 1.4rem 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .future-card {
+      background: var(--paper);
+      border: 1px dashed var(--rule-strong);
+      border-top: 3px dashed var(--copper);
+      border-radius: 6px;
+      padding: 1rem 1.1rem 1.05rem;
+    }
+    .future-id {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper-deep);
+    }
+    .future-badge {
+      padding: 0.1rem 0.5rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+    }
+    .future-name {
+      margin: 0.4rem 0 0.45rem;
+      font-family: var(--display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .future-desc { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
+    .future-why-title {
+      margin: 1.6rem 0 0.6rem;
+      color: var(--navy);
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+    @media (max-width: 640px) {
+      .future-grid { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
@@ -474,6 +570,42 @@
         </li>
       </ol>
       <p class="dk-more"><a href="#simulations">See all five simulators</a></p>
+    </section>
+
+    <section class="future" id="future-additions" aria-labelledby="future-heading">
+      <p class="future-kicker">Coming soon &middot; Planned</p>
+      <h2 class="future-title" id="future-heading">Future Additions &mdash; Planned Engineering Modules</h2>
+      <p class="future-note"><strong>Placeholders only.</strong> The four modules below are planned, upcoming work. None of them has been built yet, and there is nothing to open or run.</p>
+      <div class="future-prose">
+        <p>Chapter 4 ends by looking ahead to plates: floors, bridge decks, ship hulls and panels vibrate in two dimensions, their modes have nodal lines that can be made visible as Chladni patterns, and exact solutions exist only for a few shapes and supports. The planned modules take that step, from the closed-form beam solutions of Chapter 4 to numerical modal analysis of plates.</p>
+      </div>
+      <ul class="future-grid">
+        <li class="future-card">
+          <p class="future-id">FEM-PLATE-1 <span class="future-badge">Planned</span></p>
+          <p class="future-name">General 2D FEM / FDM Plate Eigen-Solvers</p>
+          <p class="future-desc">Numerical modal analysis beyond analytical closed-form solutions: assemble the plate stiffness and mass matrices, solve the eigenproblem for the natural frequencies &omega;<sub>n</sub> and mode shapes, and show the nodal lines.</p>
+        </li>
+        <li class="future-card">
+          <p class="future-id">FEM-PLATE-2 <span class="future-badge">Planned</span></p>
+          <p class="future-name">Arbitrary Plate Geometries</p>
+          <p class="future-desc">Extend the solvers from rectangles and circles to polygons, plates with cutouts, L-shapes and custom contours.</p>
+        </li>
+        <li class="future-card">
+          <p class="future-id">FEM-PLATE-3 <span class="future-badge">Planned</span></p>
+          <p class="future-name">Mixed &amp; Elastic Boundary Conditions</p>
+          <p class="future-desc">Combine free, clamped, simply supported and point-supported edges on one plate, add elastic (spring) edge supports, and include the center-clamped Chladni plate.</p>
+        </li>
+        <li class="future-card">
+          <p class="future-id">FEM-PLATE-4 <span class="future-badge">Planned</span></p>
+          <p class="future-name">Experimental Validation &amp; Modal Comparison</p>
+          <p class="future-desc">Compare the computed eigenmodes and natural frequencies with published benchmarks, such as Leissa&rsquo;s <em>Vibration of Plates</em> (NASA SP-160, 1969), and with laboratory measurements.</p>
+        </li>
+      </ul>
+      <h3 class="future-why-title">Why these modules belong here</h3>
+      <div class="future-prose">
+        <p><strong>An engineering home for the numerical work.</strong> <em>Mechanical Vibrations</em> is kept as the engineering-grade home for rigorous numerical solvers, boundary-value problems, and course and laboratory teaching. Each module will state its physical model, its governing equations and boundary conditions, and a check on the result, in the same way as the existing chapters and simulators.</p>
+        <p><strong>A companion for the visual side.</strong> The visual and artistic side of plate vibration lives in the companion experience, <a href="https://jalam1001.github.io/psychedelic-visions/#/cymatics">Psychedelic Visions &mdash; Cymatics</a>, which focuses on interactive classical plates, free-edge Chladni art, audio reactivity and water cymatics. The two projects complement each other: one is for exploring and seeing the patterns, the other for computing and checking them.</p>
+      </div>
     </section>
 
     <section id="experiments" aria-labelledby="exp-heading">
@@ -579,6 +711,7 @@
       <li><a href="study/teacher-as-course-designer.html">The study: The Teacher as Course Designer</a></li>
       <li><a href="#contents">Chapters</a></li>
       <li><a href="#simulations">Simulators</a></li>
+      <li><a href="#future-additions">Future additions</a></li>
       <li><a href="https://github.com/Jalam1001/mechanical-vibrations">GitHub repository</a></li>
     </ul>
   </footer>
