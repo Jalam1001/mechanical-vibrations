@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earthquake Response Lab (SIM-006)</title>
+<meta name="description" content="SIM-006: the El Centro 1940 record shaking a one-story frame, a one- to five-story shear building and a base-isolated building. Exact response histories, response spectra built point by point, modal analysis with SRSS and CQC, and a base isolation switch.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet"><style>
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#eff3f5;color:#152b40;font:16px/1.5 system-ui,sans-serif;overflow-x:hidden}.page{max-width:1250px;margin:auto;padding:24px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;line-height:1.15}h2{font-size:21px}h3{font-size:17px;margin-top:18px}header small{color:#006a72;font-weight:750;letter-spacing:2px}section,article{background:white;padding:20px;border-radius:16px;margin:14px 0;min-width:0}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}details{border-top:1px solid #dce4eb}button,select,input{font:inherit;accent-color:#007688}button,select,input[type=number]{border:1px solid #b6c7d3;background:white;color:#152b40;padding:6px 10px;border-radius:8px;min-height:44px}button,select,input[type=range]{cursor:pointer}button{padding:7px 13px;font-weight:650;touch-action:manipulation}button:hover{background:#d9edf5}select{max-width:100%}input[type=range]{width:100%;margin:4px 0 8px;height:32px}input[type=number]{width:118px;text-align:right}label,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.row{flex-wrap:wrap}label{font-size:15px;margin:6px 0}.field{margin:4px 0 2px}.unit{color:#4a6175;font-size:14px}#preset{width:100%;margin:4px 0 10px}#screen{background:#101e31;color:white;font-variant-numeric:tabular-nums}#screen h2{margin:0}#screen small{color:#bdcddd}#screen a{color:#82dfd0}canvas{width:100%;display:block;border-radius:10px}#beam{height:230px;background:#0b1626;margin:10px 0}#frf{height:250px;background:#0b1626;margin:10px 0 4px;touch-action:pan-y;cursor:crosshair}#play{background:#65dfc4;min-width:96px;border-color:transparent;color:#0b1626}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:#1b2d45;color:#dce8f2;border-color:#3b516b}.tabs button[aria-pressed=true]{background:#82dfd0;color:#0b1626;border-color:transparent}#screen .row button,#screen select{background:#1b2d45;color:white;border-color:#3b516b}#screen #play{background:#65dfc4;color:#0b1626}.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px 18px;margin:10px 0 4px}.given>div{border-top:1px solid #40546b;padding-top:5px;min-width:0}.given b{display:block;font:650 13px system-ui;color:#bdcddd}.given span{font:18px/1.35 Cambria,Georgia,serif;overflow-wrap:anywhere}.eq{background:#edf4f7;padding:12px;border-radius:8px;line-height:1.85;overflow-wrap:anywhere;font:17px/1.8 Cambria,Georgia,serif}.note{color:#4a6175;font-size:14px}a{color:#006a72}nav.local{display:flex;gap:6px 18px;font-weight:650;flex-wrap:wrap}nav.local a{padding:8px 0;display:inline-block}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;border-bottom:1px solid #dce4eb;text-align:right}th:first-child,td:first-child{text-align:left}thead th{border-bottom:2px solid #007688;font-size:14px}td small{color:#4a6175;display:block;font-size:13px}.good{color:#007054}.warn{color:#9a4b00}.hidden{display:none!important}.derived{font-size:14px;color:#4a6175;margin:6px 0 4px}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#bdcddd}.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}.tunes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}footer{margin:24px 0 8px}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:0}section{width:100%;margin:6px 0}.page{padding:12px}article,section{padding:14px}#screen{padding:12px}#beam{height:190px}#frf{height:220px}#screen h2{font-size:18px}}
+#bridge{height:240px;background:#0b1626;margin:10px 0}.plot{height:190px;background:#0b1626;margin:8px 0 4px}#sweep{height:250px;touch-action:pan-y;cursor:crosshair}#meter{height:74px;background:#0b1626;margin:8px 0 4px}#screen h3{margin:14px 0 2px;font-size:16px;color:#dce8f2}#scrub{margin:6px 0 0}.chk{justify-content:flex-start;gap:10px;min-height:44px}.chk input{width:22px;height:22px}.status{font-size:13px;color:#bdcddd;min-height:18px}#comfortLabel{font-weight:700}.cl0{color:#65dfc4}.cl1{color:#d8e36a}.cl2{color:#ffb35c}.cl3{color:#ff7a6e}
+#screen .tabs button[aria-pressed=true]{background:#82dfd0;color:#0b1626;border-color:transparent}
+@media(max-width:800px){#bridge{height:200px}.plot{height:170px}#sweep{height:220px}}
+
+.main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.tabs.top{margin:14px 0 0}.tabs.top button{background:#dfe9ef;color:#152b40;border-color:#b6c7d3}.tabs.top button[aria-pressed=true]{background:#007688;color:#fff;border-color:transparent}
+.screen{background:#101e31;color:#fff;font-variant-numeric:tabular-nums}.screen h2{margin:0;font-size:19px}.screen h3{margin:16px 0 4px;font-size:16px;color:#dce8f2}.screen a{color:#82dfd0}
+.screen select,.screen button{background:#1b2d45;color:#fff;border-color:#3b516b}.screen button:hover{background:#26405f}.screen .play{background:#65dfc4;color:#0b1626;min-width:96px;border-color:transparent}.screen label{color:#dce8f2}
+.screen .tabs button[aria-pressed=true]{background:#82dfd0;color:#0b1626;border-color:transparent}
+.anim{height:270px;background:#0b1626;margin:10px 0}.plot{height:200px;background:#0b1626;margin:8px 0 4px}.plot.tall{height:270px}.spec{height:210px;margin:0}
+.specs{display:grid;gap:8px;margin:8px 0 4px}@media(min-width:1180px){.specs{grid-template-columns:repeat(3,minmax(0,1fr))}.spec{height:230px}}
+.ctl{flex-wrap:nowrap;gap:8px}.ctl .scrub{flex:1;min-width:60px;margin:0}.status{font-size:13px;color:#bdcddd;min-height:18px}
+.screen table{font-size:14px}.screen th,.screen td{border-bottom-color:#2c4058}.screen thead th{border-bottom-color:#65dfc4;color:#bdcddd}.screen caption{caption-side:bottom;text-align:left;font-size:13px;color:#bdcddd;padding-top:6px}.screen tr.off td{color:#6f86a0}
+table.edit{font-size:14px}table.edit th{font-size:12.5px;text-align:center}table.edit td{padding:4px 3px}table.edit input{width:100%;min-width:58px;padding:6px;text-align:right}
+.given small.sub{display:block;font-size:13px;color:#bdcddd}
+.try{background:#f4fafb;border:1.5px dashed #007688;border-radius:10px;padding:2px 14px 4px;margin:14px 0 4px}.try h3{margin:10px 0 4px;color:#006a72}.try ul{padding-left:18px;margin:4px 0 8px}.try li{margin:5px 0;font-size:15px}
+.seg{display:flex;gap:4px 16px;flex-wrap:wrap}.seg .chk input{width:20px;height:20px}.dim{opacity:.55}.switch{font-size:16px}.switch input{width:24px;height:24px}
+.view[hidden]{display:none!important}.screen .play:hover{background:#82dfd0}@media(max-width:600px){.screen table{font-size:13px}.screen th,.screen td{padding:7px 4px}}#theory .eq{margin:8px 0 12px}
+@media(max-width:800px){.main{display:flex;flex-direction:column;gap:0}.screen{padding:12px}.anim{height:230px}.plot{height:180px}.plot.tall{height:250px}.spec{height:200px}.tabs.top button{flex:1 1 auto}}
+</style><link rel="stylesheet" href="../assets/css/site.css"></head><body>
+<a class="site-skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="28" height="28">Mechanical Vibrations</a>
+    <ul class="site-nav-links">
+      <li><a class="site-nav-link" href="../index.html">Home</a></li>
+      <li><a class="site-nav-link" href="../study/teacher-as-course-designer.html">The study</a></li>
+      <li><a class="site-nav-link" href="../index.html#contents">Chapters</a></li>
+      <li><a class="site-nav-link" href="../index.html#simulations">Simulators</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-context">
+    <div class="site-nav-context-inner">
+      <a class="site-nav-seq-link" href="../chapters/05-earthquake-response.html">&larr; Back to Chapter 5</a>
+    </div>
+  </div>
+</nav>
+<div class="page">
+<header id="main"><small>MECHANICAL VIBRATIONS · SIM-006</small><h1>Earthquake Response Lab</h1><p>Shake a building with the 1940 El Centro record and watch what it does. Change its period, its damping or its number of stories, or set it on isolators, and the exact response is recomputed in your browser. Each preset reproduces a worked example of Chapter 5, so you can check the book against the simulation, then change one thing and see what happens.</p>
+<div class="tabs top" role="tablist" aria-label="Views"><button role="tab" id="tab-single" aria-controls="view-single" aria-pressed="true">1 · One story &amp; spectrum</button><button role="tab" id="tab-building" aria-controls="view-building" aria-pressed="false">2 · Multistory building</button><button role="tab" id="tab-isolation" aria-controls="view-isolation" aria-pressed="false">3 · Base isolation</button></div></header>
+
+<!-- ============ VIEW 1 ============ -->
+<div class="view" id="view-single" role="tabpanel" aria-labelledby="tab-single">
+<div class="main"><section class="controls"><h2>One-story frame</h2>
+<select id="p1" class="preset" aria-label="Preset"><option value="ex52">Example 5.2 — one-story frame (Tₙ = 0.599 s)</option><option value="ex53">Example 5.3 — elevated water tank (Tₙ = 1.4 s, ζ = 2%)</option><option value="c" disabled>Custom values</option></select>
+<details open><summary>Structure</summary>
+<div class="seg" role="radiogroup" aria-label="Set the structure by"><label class="chk"><input type="radio" name="by" value="T" id="byT"> <span>Set T<sub>n</sub></span></label><label class="chk"><input type="radio" name="by" value="mk" id="byMK" checked> <span>Set m and k</span></label></div>
+<div id="grpT"><label><span>Natural period T<sub>n</sub></span> <span><input id="TNum" type="number" inputmode="decimal" step="any" min="0.05" max="5"> <span class="unit">s</span></span></label><input id="T" type="range" min="-1.301" max="0.699" step="0.001" aria-label="Natural period, logarithmic scale"></div>
+<div id="grpMK"><label><span>Mass m</span> <span><input id="mNum" type="number" inputmode="decimal" step="any" min="1" max="1000"> <span class="unit">t</span></span></label><input id="m" type="range" min="1" max="500" step="1" aria-label="Mass in tonnes">
+<label><span>Stiffness k</span> <span><input id="kNum" type="number" inputmode="decimal" step="any" min="0.05" max="500"> <span class="unit">MN/m</span></span></label><input id="k" type="range" min="-1.3" max="2.7" step="0.001" aria-label="Stiffness, logarithmic scale"></div>
+<label><span>Damping ratio ζ</span> <span><input id="zNum" type="number" inputmode="decimal" step="0.005" min="0" max="0.3"></span></label><input id="z" type="range" min="0" max="0.3" step="0.005" aria-label="Damping ratio">
+<label><span>Column height h</span> <span><input id="hNum" type="number" inputmode="decimal" step="any" min="1" max="60"> <span class="unit">m</span></span></label>
+<p class="derived" id="der1"></p></details>
+<details open><summary>Ground motion</summary>
+<select id="gm" aria-label="Ground motion" style="width:100%"><option value="ec">El Centro 1940, NS (recorded)</option><option value="pulse">Half-sine acceleration pulse</option><option value="sine">Sine-wave shaking, 10 s</option></select>
+<div id="gmPar" class="hidden"><label><span>Peak acceleration</span> <span><input id="gaNum" type="number" inputmode="decimal" step="0.01" min="0.01" max="1"> <span class="unit">g</span></span></label><input id="ga" type="range" min="0.01" max="1" step="0.01" aria-label="Peak ground acceleration">
+<label><span id="gTlab">Pulse duration t<sub>d</sub></span> <span><input id="gTNum" type="number" inputmode="decimal" step="0.01" min="0.05" max="3"> <span class="unit">s</span></span></label><input id="gT" type="range" min="0.05" max="3" step="0.01" aria-label="Pulse duration or shaking period"></div>
+<p class="derived" id="gmInfo"></p></details>
+<div class="try"><h3>What to try</h3><ul><li>Press <b>Play</b> on Example 5.2. The peak, 6.84 cm at 2.16 s, arrives just after the strongest ground pulse.</li><li>Choose <b>Set T<sub>n</sub></b> and drag T<sub>n</sub> slowly from 0.2 s to 3 s. Every value you stop at drops an orange point on the spectra: the force falls as the frame softens, but the sway grows.</li><li>Hold T<sub>n</sub> = 1 s, press <b>Keep this curve</b>, then move ζ from 2% to 20% and watch the whole spectrum drop.</li><li>Switch to the half-sine pulse. A stiff frame rides with the ground and hardly deforms. A very flexible frame leaves its roof almost still, so the ground slides out from under it and the deformation becomes the ground displacement itself.</li></ul></div>
+</section>
+<section class="screen" id="screen1"><div class="row"><h2>The frame during the shaking</h2><span class="status" id="st1"></span></div>
+<canvas id="anim1" class="anim" aria-label="Animated one-story frame on moving ground"></canvas>
+<div class="row ctl"><button class="play" id="play1">Play</button><select id="spd1" aria-label="Playback speed"><option value="1">Real time</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select><input id="scrub1" class="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time"></div>
+<canvas id="hist1" class="plot tall" aria-label="Ground acceleration and frame deformation against time"></canvas>
+<div class="legend"><span><i class="sw" style="color:#9fb3c8"></i>Ground acceleration ẍ<sub>g</sub>(t)</span><span><i class="sw" style="color:#65dfc4"></i>Deformation x(t)</span><span style="color:#ffca76">● peak x<sub>0</sub></span></div>
+<h3>Peak response</h3><div class="given" id="ro1"></div>
+<div class="row"><h3>Response spectra, built point by point</h3><span class="status" id="specSt"></span></div>
+<div class="specs"><canvas id="spD" class="plot spec" aria-label="Deformation spectrum"></canvas><canvas id="spV" class="plot spec" aria-label="Pseudo-velocity spectrum"></canvas><canvas id="spA" class="plot spec" aria-label="Pseudo-acceleration spectrum"></canvas></div>
+<div class="legend"><span><i class="sw" style="color:#65dfc4"></i>Spectrum at the current ζ</span><span style="color:#ffca76">● your runs</span><span style="color:#ff7a6e">| current T<sub>n</sub></span><span><i class="sw" style="color:#6f86a0;border-top-style:dashed"></i>kept curves</span></div>
+<div class="row tunes"><button id="sweep1">Sweep the spectrum again</button><button id="keep1">Keep this curve</button><button id="clear1">Clear points and curves</button></div>
+<p class="status" id="specPk"></p>
+</section></div></div>
+
+<!-- ============ VIEW 2 ============ -->
+<div class="view" hidden id="view-building" role="tabpanel" aria-labelledby="tab-building">
+<div class="main"><section class="controls"><h2>Shear building</h2>
+<select id="p2" class="preset" aria-label="Preset"><option value="ex56">Example 5.6 — five-story building</option><option value="ex55">Example 5.5 — two-story frame of Example 3.1</option><option value="c" disabled>Custom values</option></select>
+<details open><summary>Building</summary>
+<label>Number of stories <select id="ns" aria-label="Number of stories"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<div class="tbl"><table class="edit"><thead><tr><th>Story</th><th>Floor mass m<sub>j</sub> (t)</th><th>Story stiffness k<sub>j</sub> (MN/m)</th><th>Height (m)</th></tr></thead><tbody id="stTab"></tbody></table></div>
+<label><span>Damping ratio ζ, every mode</span> <span><input id="z2Num" type="number" inputmode="decimal" step="0.005" min="0.005" max="0.2"></span></label><input id="z2" type="range" min="0.005" max="0.2" step="0.005" aria-label="Modal damping ratio">
+<label>Modes included <select id="nu" aria-label="Modes included"></select></label>
+<p class="derived">Ground motion: El Centro 1940 NS. Floors are numbered from the bottom; the roof is the top floor.</p></details>
+<div class="try"><h3>What to try</h3><ul><li>Load Example 5.6 and compare the three base shears: SRSS 1280 kN and CQC 1282 kN from the spectrum, 1251 kN from the full response history.</li><li>Animate <b>Mode 2</b> and <b>Mode 3</b> to see the floors move against each other, then go back to the earthquake.</li><li>Set <b>Modes included</b> to 1. The base shear hardly changes, but the top-story drift does: that is where the higher modes matter.</li><li>Halve the top story's stiffness and watch the periods, the mode shapes and the roof response change.</li></ul></div>
+</section>
+<section class="screen" id="screen2"><div class="row"><h2>The building during the shaking</h2><span class="status" id="st2"></span></div>
+<div class="row tabs" id="animSel" aria-label="What to animate"></div>
+<canvas id="anim2" class="anim" aria-label="Animated shear building"></canvas>
+<div class="row ctl"><button class="play" id="play2">Play</button><select id="spd2" aria-label="Playback speed"><option value="1">Real time</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select><input id="scrub2" class="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time"></div>
+<h3>Modes</h3><canvas id="modes2" class="plot" aria-label="Mode shapes"></canvas>
+<div class="tbl"><table id="modeTab"></table></div>
+<h3>Floor response</h3><label>Show floor <select id="fl2" aria-label="Floor shown"></select></label>
+<canvas id="hist2" class="plot tall" aria-label="Floor displacement and base shear against time"></canvas>
+<div class="legend"><span><i class="sw" style="color:#65dfc4"></i>Floor displacement relative to the ground</span><span><i class="sw" style="color:#ffca76"></i>Base shear V<sub>b</sub>(t)</span></div>
+<h3>Spectrum analysis against response history</h3><div class="tbl"><table id="cmpTab"></table></div>
+</section></div></div>
+
+<!-- ============ VIEW 3 ============ -->
+<div class="view" hidden id="view-isolation" role="tabpanel" aria-labelledby="tab-isolation">
+<div class="main"><section class="controls"><h2>Base isolation</h2>
+<select id="p3" class="preset" aria-label="Preset"><option value="ex57">Example 5.7 — five-story building on isolators</option><option value="c" disabled>Custom values</option></select>
+<details open><summary>Isolators</summary>
+<label class="chk switch"><input type="checkbox" id="isoOn" checked> <b>Isolators on</b></label>
+<label><span>Isolated period T<sub>b</sub></span> <span><input id="TbNum" type="number" inputmode="decimal" step="0.05" min="1" max="4"> <span class="unit">s</span></span></label><input id="Tb" type="range" min="1" max="4" step="0.05" aria-label="Isolated period">
+<label><span>Isolator damping ζ<sub>b</sub></span> <span><input id="zbNum" type="number" inputmode="decimal" step="0.01" min="0.02" max="0.3"></span></label><input id="zb" type="range" min="0.02" max="0.3" step="0.01" aria-label="Isolator damping ratio">
+<label><span>Base slab mass m<sub>b</sub></span> <span><input id="mbNum" type="number" inputmode="decimal" step="any" min="5" max="500"> <span class="unit">t</span></span></label><input id="mb" type="range" min="5" max="300" step="1" aria-label="Base slab mass">
+<p class="derived" id="der3"></p></details>
+<div class="try"><h3>What to try</h3><ul><li>Load Example 5.7 and flip the switch. The roof acceleration falls from 1.15 g to 0.17 g and the first-story drift from 20.9 mm to 5.4 mm, but the isolators must move 22 cm.</li><li>Lengthen T<sub>b</sub> from 1.5 s to 3.5 s: the force falls while the isolator displacement grows (Table 5.8).</li><li>At T<sub>b</sub> = 2.5 s raise ζ<sub>b</sub> from 10% to 20% and see how much of that displacement the damping takes back.</li><li>Change the building in view 2 (fewer stories, softer stories), then come back here.</li></ul></div>
+</section>
+<section class="screen" id="screen3"><div class="row"><h2>Fixed base and isolated, side by side</h2><span class="status" id="st3"></span></div>
+<canvas id="anim3" class="anim" aria-label="Fixed-base and isolated buildings animated side by side"></canvas>
+<div class="row ctl"><button class="play" id="play3">Play</button><select id="spd3" aria-label="Playback speed"><option value="1">Real time</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select><input id="scrub3" class="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time"></div>
+<h3>Peak response</h3><div class="given" id="ro3"></div>
+<h3>Roof acceleration</h3><canvas id="hist3" class="plot" aria-label="Roof absolute acceleration against time"></canvas>
+<div class="legend"><span><i class="sw" style="color:#ff9b7a"></i>Fixed base</span><span><i class="sw" style="color:#65dfc4"></i>On isolators</span></div>
+<h3>Height profiles</h3><canvas id="prof3" class="plot tall" aria-label="Peak floor acceleration and story drift against height"></canvas>
+<div class="tbl"><table id="isoTab"></table></div>
+</section></div></div>
+
+<article id="theory"><h2>How it works</h2>
+<p>All three views solve the same equation, Section 5.3: a mass on a spring and damper whose base moves with the ground. For a one-story frame, with x the deformation of the columns,</p>
+<div class="eq">ẍ + 2ζω<sub>n</sub>ẋ + ω<sub>n</sub>²x = −ẍ<sub>g</sub>(t), &nbsp; ω<sub>n</sub> = √(k/m) = 2π/T<sub>n</sub></div>
+<p><b>Solving it.</b> The record is a list of accelerations every 0.02 s. Between two samples the simulator lets ẍ<sub>g</sub> vary in a straight line, and for that input the response can be stepped forward exactly (Section 5.4). This is the method used for the tables of Chapter 5, so the presets reproduce the book's numbers. Each step is divided into finer sub-steps (at least 2, and at least 100 per natural period) only so that the peak is not missed between samples; the response is followed for 10 s after the record ends.</p>
+<p><b>Peaks and forces.</b> The peak deformation is x<sub>0</sub>. The base shear is V<sub>b0</sub> = k x<sub>0</sub> = m A, where A = ω<sub>n</sub>²x<sub>0</sub> is the pseudo-acceleration, and the overturning moment is M<sub>b0</sub> = h V<sub>b0</sub>. The total roof acceleration ẍ<sup>t</sup> = −(2ζω<sub>n</sub>ẋ + ω<sub>n</sub>²x) is reported as well; with light damping it is close to A.</p>
+<p><b>The spectrum (Section 5.6).</b> Repeat the calculation for 340 periods from 0.02 s to 10 s at the same ζ and plot the peaks: D = x<sub>0</sub>, the pseudo-velocity V = ω<sub>n</sub>D and the pseudo-acceleration A = ω<sub>n</sub>²D. Mass and stiffness enter only through T<sub>n</sub>, so one curve serves every one-story structure.</p>
+<p><b>Multistory buildings (Section 5.10).</b> Each floor is a lumped mass and each story a lateral spring. The periods and mode shapes φ<sub>n</sub> (scaled to 1 at the roof) come from the eigenproblem Kφ = ω²Mφ, and the participation factor is Γ<sub>n</sub> = φ<sub>n</sub>ᵀMι / φ<sub>n</sub>ᵀMφ<sub>n</sub>. The response history adds the modal responses Γ<sub>n</sub>φ<sub>n</sub>x<sub>n</sub>(t), each found exactly as above with Δt = 0.005 s. Spectrum analysis takes the modal peaks Γ<sub>n</sub>φ<sub>n</sub>D<sub>n</sub> instead and combines them by SRSS, or by CQC with the correlation coefficients ρ<sub>in</sub>. Story shears and the overturning moment follow from the equivalent static forces K u.</p>
+<p><b>Base isolation (Section 5.11).</b> A base slab of mass m<sub>b</sub> sits on isolators with stiffness k<sub>b</sub> = (m<sub>b</sub> + Σm<sub>j</sub>)(2π/T<sub>b</sub>)² and damping c<sub>b</sub> = 2ζ<sub>b</sub>(2π/T<sub>b</sub>)(m<sub>b</sub> + Σm<sub>j</sub>), so T<sub>b</sub> is the period the building would have if it were rigid. The superstructure keeps its modal damping. Because the isolator damping differs from that of the building, the modes are not uncoupled by the damping, so both the isolated and the fixed-base buildings are solved by Newmark's average-acceleration method on the full matrix equations, Δt = 0.005 s.</p>
+<p><b>What the numbers are and are not.</b> These are the responses of linear elastic models to one recorded ground motion, El Centro 1940 NS (or to the simple pulse and sine inputs of view 1). They are not design values and are not taken from any building code; a design spectrum (Section 5.9) smooths many records and adds code factors. Real structures crack and yield in strong shaking, which a linear model cannot show (Section 5.12).</p>
+<p class="note" id="sources"><b>Sources.</b> Ground motion: El Centro 1940, north–south component, the 1,560-point version sampled every 0.02 s (31.18 s long, peak 0.319 g) distributed by Vibrationdata: T. Irvine, “El Centro Earthquake,” <a href="https://www.vibrationdata.com/elcentro.htm">vibrationdata.com/elcentro.htm</a> (data file elcentro.dat, time in s and acceleration in g; accessed 28 December 2026). The record is embedded in this page unchanged. The worked examples, structures and methods are those of <a href="../chapters/05-earthquake-response.html">Chapter 5</a>, where the full references are listed.</p>
+</article>
+<footer><a href="../chapters/05-earthquake-response.html">← Return to Chapter 5 — Earthquake Response of Structures</a></footer>
+</div>
+<script>
+// ==== SIM006 CORE START (ground motion, exact piecewise-linear SDOF, modal RHA, Newmark MDOF) ====
+const G=9.80665,DT=0.02,PAD=10;
+function decodeEC(s){const a=s.split(',');const o=new Float64Array(a.length);for(let i=0;i<a.length;i++)o[i]=(+a[i])*1e-6*G;return o}
+function makeMotion(kind,amp,Tp,ec){
+ if(kind==='ec')return ec;
+ const dur=kind==='pulse'?Math.max(Tp+1,3):10,n=Math.round(dur/DT)+1,o=new Float64Array(n);
+ for(let i=0;i<n;i++){const t=i*DT;o[i]=kind==='pulse'?(t<=Tp?amp*G*Math.sin(Math.PI*t/Tp):0):amp*G*Math.sin(2*Math.PI*t/Tp)}
+ return o}
+function padRec(ag){const o=new Float64Array(ag.length+Math.round(PAD/DT));o.set(ag);return o}
+// exact recurrence for a ground acceleration that varies linearly over each step (Section 5.4)
+function plc(wn,z,h){const s1=Math.sqrt(1-z*z),wd=wn*s1,e=Math.exp(-z*wn*h),s=Math.sin(wd*h),c=Math.cos(wd*h),k=wn*wn;
+ return[e*(z/s1*s+c),e*(s/wd),
+  1/k*(2*z/(wn*h)+e*(((1-2*z*z)/(wd*h)-z/s1)*s-(1+2*z/(wn*h))*c)),
+  1/k*(1-2*z/(wn*h)+e*((2*z*z-1)/(wd*h)*s+2*z/(wn*h)*c)),
+  -e*(wn/s1*s),e*(c-z/s1*s),
+  1/k*(-1/h+e*((wn/s1+z/(h*s1))*s+1/h*c)),
+  1/(k*h)*(1-e*(z/s1*s+c))]}
+// peak |x| only (spectrum ordinates); fac sub-steps per record interval
+function peakX(wn,z,agp,fac){const h=DT/fac,[A,B,C,D,Ap,Bp,Cp,Dp]=plc(wn,z,h),N=agp.length;let x=0,v=0,mx=0,p0=-agp[0];
+ for(let i=0;i<N-1;i++){const a0=agp[i],da=(agp[i+1]-a0)/fac;
+  for(let j=1;j<=fac;j++){const p1=-(a0+da*j),xn=A*x+B*v+C*p0+D*p1;v=Ap*x+Bp*v+Cp*p0+Dp*p1;x=xn;p0=p1;const ax=x<0?-x:x;if(ax>mx)mx=ax}}
+ return mx}
+function specFac(T){return Math.max(2,Math.ceil(100*DT/T))}
+function peakD(T,z,agp){return peakX(2*Math.PI/T,z,agp,specFac(T))}
+// full history; stores x and v at every sub-step k (time k*h)
+function sdofHist(wn,z,agp,fac){const h=DT/fac,[A,B,C,D,Ap,Bp,Cp,Dp]=plc(wn,z,h),N=agp.length,M=(N-1)*fac+1;
+ const X=new Float64Array(M),V=new Float64Array(M);let x=0,v=0,p0=-agp[0],k=0;
+ for(let i=0;i<N-1;i++){const a0=agp[i],da=(agp[i+1]-a0)/fac;
+  for(let j=1;j<=fac;j++){const p1=-(a0+da*j),xn=A*x+B*v+C*p0+D*p1;v=Ap*x+Bp*v+Cp*p0+Dp*p1;x=xn;p0=p1;k++;X[k]=x;V[k]=v}}
+ return{X,V,h}}
+function sdofRun(T,z,agp){const wn=2*Math.PI/T,fac=Math.max(40,Math.ceil(1000*DT/T)),r=sdofHist(wn,z,agp,fac),M=r.X.length;
+ let mx=0,im=0,am=0,ia=0,vm=0;for(let k=0;k<M;k++){const x=r.X[k],ax=Math.abs(x);if(ax>mx){mx=ax;im=k}
+  const at=Math.abs(2*z*wn*r.V[k]+wn*wn*x);if(at>am){am=at;ia=k}const av=Math.abs(r.V[k]);if(av>vm)vm=av}
+ const n=agp.length,xs=new Float32Array(n);for(let i=0;i<n;i++)xs[i]=r.X[i*fac];
+ return{wn,peak:mx,tpk:im*r.h,sgn:Math.sign(r.X[im]),atot:am,tat:ia*r.h,vmax:vm,x:xs}}
+function specGrid(){const a=Math.log10(0.02),b=1,o=[];for(let i=0;i<320;i++)o.push(Math.pow(10,a+(b-a)*i/319));
+ o.push(0.1,0.2,0.3,0.4,0.5,0.6,0.75,0.8,1,1.2,1.4,1.5,2,2.5,3,3.5,4,5,6,8,10);o.sort((p,q)=>p-q);return o.filter((v,i)=>i===0||v!==o[i-1])}
+// symmetric eigenproblem by cyclic Jacobi rotations
+function jacobi(S){const n=S.length,a=S.map(r=>r.slice()),V=a.map((r,i)=>r.map((_,j)=>i===j?1:0));
+ for(let sw=0;sw<100;sw++){let off=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)off+=a[i][j]*a[i][j];if(off<1e-30*(1+a.reduce((s,r,i)=>s+r[i]*r[i],0)))break;
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(a[p][q]===0)continue;const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+   for(let k=0;k<n;k++){const akp=a[k][p],akq=a[k][q];a[k][p]=c*akp-s*akq;a[k][q]=s*akp+c*akq}
+   for(let k=0;k<n;k++){const apk=a[p][k],aqk=a[q][k];a[p][k]=c*apk-s*aqk;a[q][k]=s*apk+c*aqk}
+   for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=a.map((_,i)=>i).sort((i,j)=>a[i][i]-a[j][j]);return{vals:idx.map(i=>a[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+// generalized K phi = w^2 M phi with diagonal M; returns mass-normalized mode vectors
+function eigDiagM(K,m){const n=m.length,r=m.map(Math.sqrt),S=K.map((row,i)=>row.map((v,j)=>v/(r[i]*r[j]))),e=jacobi(S);
+ return{w2:e.vals,phi:e.vecs.map(y=>y.map((v,i)=>v/r[i]))}}
+function shearK(ks){const n=ks.length,K=ks.map(()=>new Array(n).fill(0));
+ for(let j=0;j<n;j++){K[j][j]+=ks[j];if(j>0){K[j-1][j-1]+=ks[j];K[j-1][j]-=ks[j];K[j][j-1]-=ks[j]}}return K}
+function cqcRho(b,z){return 8*z*z*(1+b)*Math.pow(b,1.5)/((1-b*b)**2+4*z*z*b*(1+b)**2)}
+function storyQty(ks,hs,U){const n=ks.length,dr=U.map((u,j)=>j?u-U[j-1]:u),fs=new Array(n).fill(0),K=shearK(ks);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)fs[i]+=K[i][j]*U[j];
+ const V=new Array(n);let acc=0;for(let j=n-1;j>=0;j--){acc+=fs[j];V[j]=acc}let H=0,Mb=0;for(let j=0;j<n;j++){H+=hs[j];Mb+=H*fs[j]}
+ return{u:U.slice(),drift:dr,V,Mb:[Mb]}}
+function modalAnalysis(ms,ks,hs,z,agp,nUse){
+ const n=ms.length,K=shearK(ks),e=eigDiagM(K,ms),modes=[];const Mt=ms.reduce((s,v)=>s+v,0);
+ for(let i=0;i<n;i++){const w=Math.sqrt(e.w2[i]),raw=e.phi[i],top=raw[n-1],phi=raw.map(v=>v/top);
+  let Mn=0,Ln=0;for(let j=0;j<n;j++){Mn+=ms[j]*phi[j]*phi[j];Ln+=ms[j]*phi[j]}
+  const T=2*Math.PI/w,Gam=Ln/Mn,Dn=peakD(T,z,agp);modes.push({w,T,phi,Gam,Meff:Ln*Ln/Mn,pct:100*Ln*Ln/Mn/Mt,Dn,An:Dn*w*w,q:storyQty(ks,hs,phi.map(v=>v*Gam*Dn))})}
+ const use=Math.min(nUse||n,n),comb={};
+ for(const key of['u','drift','V','Mb']){const L=modes[0].q[key].length,srss=[],cqc=[];
+  for(let r=0;r<L;r++){let s=0,c=0;for(let i=0;i<use;i++){const ri=modes[i].q[key][r];s+=ri*ri;for(let j=0;j<use;j++)c+=ri*cqcRho(modes[j].w/modes[i].w,z)*modes[j].q[key][r]}srss.push(Math.sqrt(s));cqc.push(Math.sqrt(Math.max(c,0)))}
+  comb[key]={srss,cqc}}
+ // response history by modes: x_n(t) exact, h = 0.005 s
+ const fac=4,hist=[];for(let i=0;i<use;i++)hist.push(sdofHist(modes[i].w,z,agp,fac).X);
+ const Mlen=hist[0].length,U=ms.map(()=>new Float32Array(Mlen)),Vb=new Float32Array(Mlen);
+ const pk={u:new Array(n).fill(0),drift:new Array(n).fill(0),V:new Array(n).fill(0),Mb:[0]};let tVb=0;const u=new Array(n);
+ for(let k=0;k<Mlen;k++){for(let j=0;j<n;j++){let s=0;for(let i=0;i<use;i++)s+=modes[i].phi[j]*modes[i].Gam*hist[i][k];u[j]=s;U[j][k]=s}
+  const q=storyQty(ks,hs,u);Vb[k]=q.V[0];if(Math.abs(q.V[0])>pk.V[0])tVb=k*DT/fac;
+  for(const key of['u','drift','V','Mb'])for(let r=0;r<q[key].length;r++){const a=Math.abs(q[key][r]);if(a>pk[key][r])pk[key][r]=a}}
+ return{modes,comb,rha:pk,U,Vb,h:DT/fac,use,tVb,Mt}}
+function newmarkMDOF(m,C,K,agp,fac){const n=m.length,h=DT/fac,N=agp.length,M=(N-1)*fac+1;
+ const Kh=K.map((r,i)=>r.map((v,j)=>v+2/h*C[i][j]+(i===j?4/h/h*m[i]:0))),Ki=inv(Kh);
+ const X=[],V=[],A=[];for(let j=0;j<n;j++){X.push(new Float64Array(M));V.push(new Float64Array(M));A.push(new Float64Array(M))}
+ const ag=k=>{const i=Math.min(Math.floor(k/fac),N-2),j=k-i*fac;return agp[i]+(agp[i+1]-agp[i])*j/fac};
+ for(let j=0;j<n;j++)A[j][0]=-ag(0);
+ const dP=new Array(n),v=new Array(n),a=new Array(n);
+ for(let k=0;k<M-1;k++){const g0=ag(k),g1=ag(k+1);for(let j=0;j<n;j++){v[j]=V[j][k];a[j]=A[j][k]}
+  for(let i=0;i<n;i++){let s=-m[i]*(g1-g0)+4/h*m[i]*v[i]+2*m[i]*a[i];for(let j=0;j<n;j++)s+=2*C[i][j]*v[j];dP[i]=s}
+  for(let i=0;i<n;i++){let dx=0;for(let j=0;j<n;j++)dx+=Ki[i][j]*dP[j];X[i][k+1]=X[i][k]+dx;V[i][k+1]=-v[i]+2/h*dx;A[i][k+1]=4/h/h*dx-4/h*v[i]-a[i]}}
+ return{X,V,A,h,ag}}
+function inv(A){const n=A.length,a=A.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(a[r][c])>Math.abs(a[p][c]))p=r;[a[c],a[p]]=[a[p],a[c]];const d=a[c][c];for(let j=0;j<2*n;j++)a[c][j]/=d;
+  for(let r=0;r<n;r++)if(r!==c){const f=a[r][c];if(f)for(let j=0;j<2*n;j++)a[r][j]-=f*a[c][j]}}return a.map(r=>r.slice(n))}
+function isolationAnalysis(ms,ks,z,mb,Tb,zb,agp){
+ const n=ms.length,Ks=shearK(ks),e=eigDiagM(Ks,ms),Cs=ms.map(()=>new Array(n).fill(0));
+ // classical 5% (z) modal damping of the fixed-base building: C = M Phi diag(2 z w) Phi^T M
+ for(let r=0;r<n;r++){const w=Math.sqrt(e.w2[r]),ph=e.phi[r];for(let i=0;i<n;i++)for(let j=0;j<n;j++)Cs[i][j]+=ms[i]*ph[i]*2*z*w*ph[j]*ms[j]}
+ const Ms=ms.reduce((s,v)=>s+v,0),Mtot=Ms+mb,wb=2*Math.PI/Tb,kb=Mtot*wb*wb,cb=2*zb*wb*Mtot,N1=n+1;
+ const mi=[mb,...ms],Ki=[],Ci=[];for(let i=0;i<N1;i++){Ki.push(new Array(N1).fill(0));Ci.push(new Array(N1).fill(0))}
+ // relative story coordinates: u_j - u_b ; Tm = [-1 | I]
+ const Tm=(i,j)=>j===0?-1:(j-1===i?1:0);
+ for(let a=0;a<N1;a++)for(let b=0;b<N1;b++){let sk=0,sc=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const t=Tm(i,a)*Tm(j,b);if(t){sk+=t*Ks[i][j];sc+=t*Cs[i][j]}}Ki[a][b]=sk;Ci[a][b]=sc}
+ Ki[0][0]+=kb;Ci[0][0]+=cb;
+ const ei=eigDiagM(Ki,mi),Tiso=ei.w2.map(v=>2*Math.PI/Math.sqrt(v));
+ const fac=4,ri=newmarkMDOF(mi,Ci,Ki,agp,fac),rf=newmarkMDOF(ms,Cs,Ks,agp,fac);
+ const summ=(r,iso)=>{const M=r.X[0].length,o={drift:new Array(n).fill(0),acc:new Array(n).fill(0),Vst:new Array(n).fill(0),roofRel:0,ub:0,fiso:0};
+  const roofAcc=new Float32Array(M),d1=new Float32Array(M),ubH=new Float32Array(M),U=ms.map(()=>new Float32Array(M));
+  for(let k=0;k<M;k++){const g=r.ag(k),ub=iso?r.X[0][k]:0;let prev=0;
+   for(let j=0;j<n;j++){const c=iso?j+1:j,u=r.X[c][k]-ub,d=u-prev;prev=u;U[j][k]=u;const ad=Math.abs(d);if(ad>o.drift[j])o.drift[j]=ad;const vs=Math.abs(ks[j]*d);if(vs>o.Vst[j])o.Vst[j]=vs;
+    const at=r.A[c][k]+g;if(Math.abs(at)>o.acc[j])o.acc[j]=Math.abs(at);if(j===0)d1[k]=d;if(j===n-1){roofAcc[k]=at;if(Math.abs(u)>o.roofRel)o.roofRel=Math.abs(u)}}
+   if(iso){ubH[k]=ub;if(Math.abs(ub)>o.ub)o.ub=Math.abs(ub);const f=Math.abs(kb*ub+cb*r.V[0][k]);if(f>o.fiso)o.fiso=f}}
+  return{...o,roofAcc,d1,ubH,U}};
+ return{kb,cb,Mtot,Tiso,fixed:summ(rf,false),iso:summ(ri,true),h:DT/fac}}
+// ==== SIM006 CORE END ====
+
+const EC_TXT="6300,3640,990,4280,7580,10870,6820,2770,-1280,3680,8640,13600,7270,940,4200,2210,210,4440,8670,12900,17130,-3430,-24000,-9920,4160,5280,16530,27790,39040,24490,9950,9610,9260,8920,-4860,-18640,-32420,-33650,-57230,-45340,-33460,-32010,-30560,-29110,-27660,-41160,-54660,-68160,-81660,-68460,-55270,-42080,-42590,-43110,-24280,-5450,13380,32210,51040,69870,88700,45240,1790,-41670,-85130,-128580,-172040,-129080,-86130,-89020,-91920,-94820,-93240,-91660,-94780,-97890,-129020,-76520,-24010,28490,80990,133500,186000,238500,219930,201350,182770,164200,145620,161430,177250,132150,87050,41960,-3140,-48240,-93340,-138430,-183530,-228630,-273720,-318820,-250240,-181660,-113090,-44510,24070,92650,161230,229810,298390,231970,165540,99120,32700,-33720,-100140,-166560,-232990,-299410,-4210,290990,223800,156620,89430,22240,-44950,18340,81630,144910,208200,189730,171250,137590,103930,70270,36610,2950,-30710,-5610,19480,44580,64680,84780,104870,58950,13030,-32890,-78820,-35560,7710,50970,10130,-30710,-71560,-112400,-153240,-113140,-73040,-32940,7150,-63500,-134150,-204800,-124820,-44850,35130,115100,195080,123010,50940,-21130,-93200,-26630,39950,106530,173110,112830,52550,-7720,10640,29000,47370,65730,20210,-25300,-70810,-41070,-11330,2880,17090,31310,-22780,-76860,-130950,-185040,-143470,-101900,-60340,-18770,22800,-9960,-42720,-21470,-210,21040,-14590,-50220,-85850,-121480,-157110,-192740,-228370,-181450,-134530,-87610,-40690,6230,53160,100080,147000,97540,48080,-1380,51410,104200,156990,209790,262580,169960,77340,-15270,-107890,-200510,-67860,64790,16710,-31370,-79450,-127530,-175610,-223690,-271770,-158510,-45250,68020,181280,144640,108000,71370,34730,96660,158600,220530,182960,145380,107800,70230,32650,66490,100330,134170,103370,72570,41770,10970,-19830,44380,108600,172810,104160,35510,-33150,-101800,-72620,-43440,-14260,14920,-20250,-55430,-90600,-125780,-160950,-196130,-147840,-99550,-51270,-2980,-19520,-36050,-52590,-41820,-31060,-29030,-26990,25150,17700,22130,26560,4190,-18190,-40570,-62940,-24170,14600,53370,24280,-4800,-33890,-5570,22740,6790,-9150,-25090,-41030,-56980,-18260,20460,4540,-11380,-2150,7080,4960,2850,740,-5340,-11410,3610,18630,33650,48670,30400,12130,-6140,-24410,13750,10990,8230,5470,8120,10770,-6920,-24610,-42300,-59990,-77680,-95380,-62090,-28800,4480,37770,17730,-2310,-22350,17910,58160,37380,16600,-4180,-24960,-45740,-20710,4320,29350,15260,18060,20860,7930,-5010,-17950,-30890,-18410,-5930,6550,-25190,-56930,-40450,-23980,-7500,8970,3840,-1290,-6420,-11560,-26190,-40820,-55450,-43660,-31880,-69640,-56340,-43030,-29720,-16420,-3110,10200,23500,36810,50110,24360,-1390,-27140,-3090,20960,45010,69060,57730,46400,35070,33570,32070,30570,32500,34440,36370,13480,-9420,-32310,-29970,-30950,-31920,-25880,-19840,-13790,-7750,-14490,-21230,15230,51700,88160,124630,161090,129870,98640,67410,36180,4950,4200,3450,2690,-59220,-121120,-183030,-120430,-57820,4790,67400,130010,83730,37450,69790,102130,-35170,-172470,-137630,-102780,-67940,-33100,-36470,-39840,-5170,29500,64170,98830,133500,59240,-15030,-89290,-163550,-60960,41640,15510,-10610,-36740,-62870,-88990,-54300,-19610,15080,49770,84460,50230,16000,-18230,-52460,-86690,-67690,-48700,-29700,-10710,8290,-3140,29660,62460,-2340,-67140,-40510,-13880,12740,8050,30240,52430,23510,-5410,-34320,-63240,-92150,-121070,-84500,-47940,-11370,25200,61770,40280,18800,44560,70320,96080,121840,63500,5170,-53170,-31240,-9300,12630,34570,32830,31090,29350,45110,60870,76630,92390,57420,22450,-12520,6800,26110,45430,15710,-14020,-43740,-73470,-39900,-6330,27240,60800,36690,12580,-11530,-35640,-6770,22100,50980,79850,69150,58450,47750,37060,26360,58220,90090,121960,100690,79430,58160,36890,15630,-5640,-26900,-48170,-69440,-90700,-111970,-115210,-118460,-121700,-124940,-165000,-205050,-157130,-109210,-61290,-13370,34550,82470,75760,69060,62360,87350,112350,137340,121750,106160,90570,74980,80110,85240,90370,62080,33780,5490,-22810,-54440,-40300,-26150,-12010,-20280,-28550,-62430,-35240,-8050,-49480,-36430,-23370,-33680,-18790,-3890,11000,25890,14460,3030,-8400,4630,17660,30690,43720,21650,-420,-22490,-44560,-36380,-28190,-20010,-11820,-24450,-37070,-49690,-58820,-67950,-77070,-86200,-95330,-62760,-30180,2390,34960,43990,53010,31760,10510,-10730,-31980,-53230,1860,56960,19850,-17260,-54380,-12040,30310,72650,114990,72370,29750,-12880,12120,37110,35170,33230,18530,3830,3420,-21810,-47040,-72270,-97500,-122730,-83170,-43620,-4070,35490,75040,114600,77690,40780,3870,2840,1820,-55130,47320,52230,57150,62060,66980,71890,27050,-17790,-62630,-107470,-152320,-125910,-99500,-73090,-46680,-20270,6140,32550,8590,-15370,-39320,-63280,-33220,-3150,26910,11960,-3000,3350,9700,16050,22390,42150,61910,81670,34770,-12120,-13090,-14070,-52740,-25440,1860,29160,56460,83760,17540,-48690,-20740,7220,35170,-5280,-45720,-86170,-69600,-53030,-36460,-19890,-3320,13250,29820,11010,-7810,-26620,-5630,15360,36350,57340,31590,5840,-19920,-2010,15890,-10240,-36360,-62490,-47800,-33110,-49410,-65700,-82000,-49800,-17600,14600,46800,79000,47500,16000,-15500,-1020,13470,27950,42440,56920,37810,18700,-410,-19520,-4270,10980,26230,41480,18210,-5060,-8740,-37260,-65790,-26000,13800,53590,93380,58830,24290,-10260,-44800,-10830,-18690,-26550,-34410,-25030,-15640,-6260,-10090,-13920,14900,43720,34630,20980,7330,-6320,-19970,7670,35320,34090,32870,31640,24030,16420,9820,3220,-3390,22020,-19410,-60850,-102280,-78470,-54660,-30840,-7030,16780,19460,22140,24830,18090,-2020,-22130,-2780,16560,35900,55250,74590,62030,49480,36920,-1450,45990,40790,35580,30370,36260,42150,48030,53920,49470,45020,40560,36110,31660,6140,-19370,-44890,-70400,-95920,-77450,-58990,-40520,-22060,-3590,14870,10050,5230,410,-4410,-9230,-11890,-15230,-18560,-21900,-9830,2240,14310,3350,-7600,-18560,-7370,3830,15020,26220,10160,-5900,-21960,-1210,19530,40270,28260,16250,4240,1960,-310,-2580,-4860,-7130,-9410,-11680,-13960,-17500,-21040,-24580,-28130,-31670,-35210,-42050,-48890,-35590,-22290,-8990,4310,17620,7140,-3340,-13830,13140,40110,67080,48200,29320,10430,-8450,-27330,-46210,-31550,-16880,-2220,12440,26830,41210,55590,32530,9460,-13600,-14320,-15040,-15760,-42090,-26850,-11610,3630,18870,34110,31150,28190,29170,30150,31130,3880,-23370,-50620,-38200,-25790,-13370,-950,11460,23880,36290,10470,-15350,-41170,-66990,-52070,-37150,-22220,-7300,7620,22540,37470,40010,42560,45070,47590,50100,45450,40800,28760,16710,4670,-7380,-1160,5060,11280,17500,-2110,-21730,-41350,-60960,-80580,-69950,-59310,-48680,-38050,-25570,-13100,-630,11850,24320,36800,49270,29740,10210,-9320,-28840,-48370,-67900,-48620,-29340,-10060,9220,28510,47790,24560,1330,-21900,-45130,-68360,-49780,-31200,-12620,5960,24530,43110,61690,80270,98850,64520,30190,-4140,-38480,-72810,-59990,-47170,-34350,-32310,-30280,-28240,-3960,20320,3130,-14060,-31240,-48430,-65620,-51320,-37020,-22720,-8430,5870,20170,26980,33790,40610,47420,54230,35350,16470,16220,15980,15740,7470,-800,-9070,720,10510,20300,30090,39890,34780,29670,24570,30750,36940,43130,49310,55500,61680,-5260,-72200,-63360,-54510,-45660,-36810,-36780,-36750,-36720,-17650,1430,20510,39580,58660,35560,12450,-10660,-33760,-56870,-45020,-33170,-21310,-9460,2390,-2080,-6540,-11010,-15480,-12000,-8510,-5030,-1540,1950,510,-920,11350,23630,35900,48180,60450,72730,28470,-15790,-60040,-50690,-41340,-31990,-31350,-30710,-30070,-18630,-7190,4250,15700,27140,38580,29750,20920,23340,25760,28190,30610,33040,13710,-5610,-24940,-22080,-19230,-16380,-13530,-12610,-11700,-1690,8330,18340,28350,38360,48380,37490,26600,15710,4820,-6070,-16960,-7800,1360,10520,19680,28840,-5040,-38930,-23420,-7910,7590,23100,7070,-8950,-24980,-41000,-57030,-29200,-1370,26450,54280,35870,17460,-960,-19370,-37780,-22810,-7840,7130,22100,37070,52040,67010,81980,30850,-20270,-71400,-122530,-86440,-50350,-14260,21830,57920,94000,130090,36110,-57870,-48020,-38170,-28320,-18460,-8610,-36520,-64440,-61690,-58940,-56180,-60730,-65280,-46280,-27280,-8290,10710,29700,31380,33060,34740,36420,45740,55060,64390,73710,83030,36050,-10920,-57900,-46960,-36020,-25080,-14140,-35610,-57080,-78550,-63040,-47530,-32030,-16520,-1020,9220,19460,29700,39930,50170,60410,70650,80890,-1920,-84730,-70320,-55900,-41480,-52960,-64430,-75900,-87380,-98850,-67980,-37100,-6230,24650,55530,86400,117280,148150,87150,26150,-34850,-95840,-71000,-46160,-21320,3530,28370,53210,-4690,-62580,-120480,-99600,-78720,-57840,-36960,-16080,4800,25680,46560,67440,88320,109200,130080,109950,89820,69690,49550,40060,30560,21070,11580,7800,4020,240,-3540,-7320,-11100,-7800,-4500,-1200,2100,5400,-8310,-22030,-35750,-49470,-63190,-50460,-37730,-25000,-12270,460,4820,9190,13550,17910,22280,8830,-4620,-18070,-31520,-22760,-14010,-5260,3500,12250,21010,14370,7730,1100,8230,15370,22510,17130,11750,6370,13760,21140,28520,35910,43290,34580,25870,17150,8440,-270,-8980,-1260,6450,14170,20390,26610,32830,39050,45270,36390,27500,18620,9740,860,-13330,-27520,-41710,-28120,-14530,-940,12640,26230,16900,7560,-1770,-11110,-20440,-29770,-39110,-24420,-9730,4960,19650,34340,20540,6740,-7060,-20860,-34660,-26630,-18600,-10570,-2540,-630,1280,3190,5100,9990,14880,7910,930,-6050,3420,12880,22350,31810,41280,27070,12870,-1340,-15540,-29750,-43950,-36120,-28280,-20440,-12600,-4760,3070,10910,9840,8760,7680,6610,12340,18070,23800,29530,35260,27840,20420,13000,-34150,-6280,-6210,-6150,-6090,-6020,-5960,-5900,-5830,-5770,-5710,-5640,-5580,-5520,-5450,-5390,-5320,-5260,-5200,-5130,-5070,-5010,-4940,-4880,-4820,-4750,-4690,-4630,-4560,-4500,-4440,-4370,-4310,-4250,-4180,-4120,-4060,-3990,-3930,-3870,-3800,-3740,-3680,-3610,-3550,-3490,-3420,-3360,-3300,-3230,-3170,-3110,-3040,-2980,-2920,-2850,-2790,-2730,-2660,-2600,-2540,-2470,-2410,-2350,-2280,-2220,-2160,-2090,-2030,-1970,-1900,-1840,-1780,-1710,-1650,-1580,-1520,-1460,-1390,-1330,-1270,-1200,-1140,-1080,-1010,-950,-890,-820,-760,-700,-630,-570,-510,-440,-380,-320,-250,-190,-130,-60,0,0";
+// ==== SIM006 UI ====
+const $=id=>document.getElementById(id);
+const EC=decodeEC(EC_TXT),ECP=padRec(EC);
+const COL={bg:'#0b1626',grid:'#1f3249',ax:'#3b516b',txt:'#bdcddd',acc:'#65dfc4',or:'#ffca76',red:'#ff7a6e',gh:'#6f86a0',gnd:'#9fb3c8',fix:'#ff9b7a',white:'#e8f0f7'};
+const fx=(v,d)=>Number.isFinite(v)?v.toFixed(d):'—';
+const fmtN=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString('en-US'):Math.abs(v)>=100?v.toFixed(1):Math.abs(v)>=10?v.toFixed(2):v.toFixed(3);
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),W=Math.max(40,Math.round(r.width)),H=Math.max(40,Math.round(r.height));
+ if(cv.width!==W*d||cv.height!==H*d){cv.width=W*d;cv.height=H*d}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.fillStyle=COL.bg;c.fillRect(0,0,W,H);return{c,W,H}}
+function ticks(a,b,n){const span=b-a;if(!(span>0))return[a];const st0=span/n,p=Math.pow(10,Math.floor(Math.log10(st0))),m=st0/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)o.push(Math.abs(v)<st*1e-9?0:v);return o}
+// panel: draws axes inside rectangle (x,y,w,h) of a fitted canvas
+function panel(f,o){const{c}=f,x=o.x,y=o.y,w=o.w,h=o.h,L=o.L??44,R=8,T=o.title?18:6,B=o.xl?28:16,pw=w-L-R,ph=h-T-B;
+ const lx0=Math.log(o.x0),lx1=Math.log(o.x1);
+ const X=v=>x+L+(o.xlog?(Math.log(v)-lx0)/(lx1-lx0):(v-o.x0)/(o.x1-o.x0))*pw,Y=v=>y+T+(o.y1-v)/(o.y1-o.y0)*ph;
+ c.font='11px system-ui,sans-serif';c.lineWidth=1;c.strokeStyle=COL.grid;c.fillStyle=COL.txt;c.textAlign='center';c.textBaseline='top';
+ const xt=o.xlog?(pw<300?[0.02,0.1,0.5,2,10]:[0.02,0.05,0.1,0.2,0.5,1,2,5,10]).filter(v=>v>=o.x0&&v<=o.x1):ticks(o.x0,o.x1,Math.max(3,Math.floor(pw/70)));
+ for(const v of xt){const px=X(v);c.beginPath();c.moveTo(px,y+T);c.lineTo(px,y+T+ph);c.stroke();if(!o.noXlab)c.fillText(String(+v.toPrecision(3)),px,y+T+ph+3)}
+ c.textAlign='right';c.textBaseline='middle';
+ for(const v of ticks(o.y0,o.y1,Math.max(2,Math.floor(ph/34)))){const py=Y(v);c.beginPath();c.moveTo(x+L,py);c.lineTo(x+L+pw,py);c.stroke();c.fillText(String(+v.toPrecision(3)),x+L-4,py)}
+ c.strokeStyle=COL.ax;c.strokeRect(x+L,y+T,pw,ph);
+ if(o.title){c.textAlign='left';c.textBaseline='top';c.fillStyle=COL.white;c.font='600 12px system-ui,sans-serif';c.fillText(o.title,x+L,y+2)}
+ if(o.xl){c.textAlign='center';c.textBaseline='bottom';c.fillStyle=COL.txt;c.font='11px system-ui,sans-serif';c.fillText(o.xl,x+L+pw/2,y+h-1)}
+ return{c,X,Y,L:x+L,T:y+T,pw,ph,clip(){c.save();c.beginPath();c.rect(x+L,y+T,pw,ph);c.clip()}}}
+// min/max envelope per pixel column of a uniformly sampled series
+function series(p,t0,dt,a,col,lw,alpha){const c=p.c;c.save();p.clip();c.strokeStyle=col;c.lineWidth=lw||1.4;c.globalAlpha=alpha??1;c.beginPath();
+ const n=a.length,px0=p.X(t0),px1=p.X(t0+dt*(n-1)),per=Math.max(1,(n-1)/Math.max(1,px1-px0)/1.5);
+ if(per<=2){for(let i=0;i<n;i++){const X=p.X(t0+i*dt),Y=p.Y(a[i]);i?c.lineTo(X,Y):c.moveTo(X,Y)}}
+ else{const step=Math.floor(per);for(let i=0;i<n;i+=step){let lo=Infinity,hi=-Infinity;for(let j=i;j<Math.min(n,i+step);j++){const v=a[j];if(v<lo)lo=v;if(v>hi)hi=v}const X=p.X(t0+i*dt);i?c.lineTo(X,p.Y(lo)):c.moveTo(X,p.Y(lo));c.lineTo(X,p.Y(hi))}}
+ c.stroke();c.restore()}
+function maxAbs(a){let m=0;for(let i=0;i<a.length;i++){const v=Math.abs(a[i]);if(v>m)m=v}return m}
+function setPair(id,v,d){const n=$(id+'Num');if(n&&document.activeElement!==n)n.value=d!=null?(+v).toFixed(d):+(+v).toPrecision(5)}
+function cell(label,val,sub){return '<div><b>'+label+'</b><span>'+val+'</span>'+(sub?'<small class="sub">'+sub+'</small>':'')+'</div>'}
+function debounce(fn,ms){let id;return(...a)=>{clearTimeout(id);id=setTimeout(()=>fn(...a),ms)}}
+// baseline-corrected ground displacement, used only to draw the moving ground
+function groundDisp(ag){const n=ag.length,v=new Float64Array(n),d=new Float64Array(n);for(let i=1;i<n;i++)v[i]=v[i-1]+(ag[i]+ag[i-1])/2*DT;
+ const fitLine=a=>{let sx=0,sy=0,sxx=0,sxy=0;for(let i=0;i<n;i++){sx+=i;sy+=a[i];sxx+=i*i;sxy+=i*a[i]}const b=(n*sxy-sx*sy)/(n*sxx-sx*sx),c0=(sy-b*sx)/n;for(let i=0;i<n;i++)a[i]-=c0+b*i};
+ fitLine(v);for(let i=1;i<n;i++)d[i]=d[i-1]+(v[i]+v[i-1])/2*DT;fitLine(d);return d}
+
+/* ---------- player shared by the views ---------- */
+function Player(k,draw){const P={t:0,tEnd:1,on:false,last:0,draw};const b=$('play'+k),sc=$('scrub'+k),sp=$('spd'+k);
+ P.set=t=>{P.t=Math.max(0,Math.min(P.tEnd,t));sc.value=P.t/P.tEnd;P.draw()};
+ P.stop=()=>{P.on=false;b.textContent='Play'};
+ b.onclick=()=>{if(P.on){P.stop();return}if(P.t>=P.tEnd-1e-6)P.t=0;P.on=true;P.last=performance.now();b.textContent='Pause';loop()};
+ sc.oninput=()=>{P.set(+sc.value*P.tEnd)};
+ P.tick=now=>{if(!P.on)return;P.t+=(now-P.last)/1000*(+sp.value);P.last=now;if(P.t>=P.tEnd){P.t=P.tEnd;P.stop()}sc.value=P.t/P.tEnd;P.draw()};
+ return P}
+let loopOn=false;function loop(){if(loopOn)return;loopOn=true;requestAnimationFrame(function f(now){const P=players[view];P.tick(now);const modeAnim=view==='building'&&s2.anim!=='eq';if(modeAnim)drawAnim2(now);
+ if(P.on||modeAnim)requestAnimationFrame(f);else loopOn=false})}
+
+/* ================= VIEW 1 ================= */
+const P1={ex52:{by:'mk',m:50000,k:5.5e6,z:0.05,h:4,gm:'ec'},ex53:{by:'T',T:1.4,m:120000,z:0.02,h:18,gm:'ec'}};
+const s1={by:'mk',T:0.599,m:50000,k:5.5e6,z:0.05,h:4,gm:'ec',ga:0.3,gT:0.5,pts:[],ghosts:[]};
+let r1=null,ag1=EC,agp1=ECP,xg1=groundDisp(EC),spec={key:'',T:specGrid(),D:null,done:0,shown:0};
+function T1(){return s1.by==='mk'?2*Math.PI*Math.sqrt(s1.m/s1.k):s1.T}
+function syncInputs1(){const T=T1();$('byT').checked=s1.by==='T';$('byMK').checked=s1.by==='mk';
+ $('T').value=Math.log10(T);setPair('T',T,3);$('m').value=s1.m/1000;setPair('m',s1.m/1000);$('k').value=Math.log10(s1.k/1e6);setPair('k',s1.k/1e6);
+ $('z').value=s1.z;setPair('z',s1.z,3);setPair('h',s1.h);$('gm').value=s1.gm;$('ga').value=s1.ga;setPair('ga',s1.ga,2);$('gT').value=s1.gT;setPair('gT',s1.gT,2);
+ $('grpT').classList.toggle('dim',s1.by!=='T');$('grpMK').classList.toggle('dim',s1.by!=='mk');
+ $('gmPar').classList.toggle('hidden',s1.gm==='ec');$('gTlab').innerHTML=s1.gm==='pulse'?'Pulse duration t<sub>d</sub>':'Shaking period T<sub>g</sub>'}
+function motionKey(){return s1.gm==='ec'?'ec':s1.gm+'|'+s1.ga+'|'+s1.gT}
+function applyPreset1(k){const p=P1[k];Object.assign(s1,{ga:0.3,gT:0.5},p);if(p.by==='T')s1.k=s1.m*(2*Math.PI/p.T)**2;else s1.T=2*Math.PI*Math.sqrt(p.m/p.k);$('p1').value=k;syncInputs1();update1(true)}
+function custom1(){$('p1').value='c'}
+const addPointLater=debounce(()=>{if(!r1)return;const T=T1();s1.pts=s1.pts.filter(p=>Math.abs(p.T/T-1)>0.004);s1.pts.push({T,D:r1.peak});if(s1.pts.length>300)s1.pts.shift();drawSpec()},220);
+function update1(motionChanged){const T=T1();
+ if(motionChanged){ag1=makeMotion(s1.gm,s1.ga,s1.gT,EC);agp1=padRec(ag1);xg1=groundDisp(agp1)}
+ r1=sdofRun(T,s1.z,agp1);P1p.tEnd=(agp1.length-1)*DT;if(P1p.t>P1p.tEnd)P1p.t=P1p.tEnd;
+ const wn=r1.wn,W=s1.m*G;
+ $('der1').innerHTML='ω<sub>n</sub> = '+fx(wn,3)+' rad/s · T<sub>n</sub> = '+fx(T,3)+' s · f<sub>n</sub> = '+fx(wn/2/Math.PI,3)+' Hz · k = '+fmtN(s1.k/1e6)+' MN/m · W = mg = '+fmtN(W/1000)+' kN';
+ const pga=maxAbs(ag1)/G;$('gmInfo').innerHTML=s1.gm==='ec'?'1,560 samples at 0.02 s (31.18 s), peak 0.319 g. The response is followed for 10 s after the record ends.':'Peak ground acceleration '+fx(pga,2)+' g. The response is followed for 10 s after the shaking ends.';
+ const A=wn*wn*r1.peak,Vb=s1.k*r1.peak;
+ $('ro1').innerHTML=cell('Peak deformation x<sub>0</sub>',fx(r1.peak*100,2)+' cm','at t = '+fx(r1.tpk,2)+' s')+cell('Drift ratio x<sub>0</sub>/h',fx(r1.peak/s1.h*100,2)+'%')+
+  cell('Pseudo-acceleration A = ω<sub>n</sub>²x<sub>0</sub>',fx(A/G,3)+' g')+cell('Peak total roof acceleration',fx(r1.atot/G,3)+' g','at t = '+fx(r1.tat,2)+' s')+
+  cell('Base shear V<sub>b0</sub> = kx<sub>0</sub>',fmtN(Vb/1000)+' kN',fx(Vb/W,3)+' W')+cell('Overturning moment M<sub>b0</sub>',fmtN(Vb*s1.h/1000)+' kN·m')+cell('Peak velocity ẋ',fx(r1.vmax,3)+' m/s');
+ const key=motionKey()+'|'+s1.z;if(key!==spec.key){if(spec.key&&spec.key.split('|').slice(0,-1).join('|')!==motionKey())s1.ghosts=[];spec.key=key;s1.pts=[];startSpec()}
+ addPointLater();drawHist1();drawAnim1();drawSpec()}
+let specJob=0;
+function startSpec(){const job=++specJob,Ts=spec.T,z=s1.z,agp=agp1;spec.D=new Float64Array(Ts.length);spec.done=0;spec.shown=0;
+ const t0=performance.now();
+ (function chunk(){if(job!==specJob)return;const st=performance.now();while(spec.done<Ts.length&&performance.now()-st<12){spec.D[spec.done]=peakD(Ts[spec.done],z,agp);spec.done++}
+  spec.shown=spec.done;$('specSt').textContent=spec.done<Ts.length?'Computing… '+Math.round(100*spec.done/Ts.length)+'%':'340 periods, '+Math.round(performance.now()-t0)+' ms';drawSpec();
+  if(spec.done<Ts.length)requestAnimationFrame(chunk);else specPeaks()})()}
+function specPeaks(){const Ts=spec.T;let a=[0,0],v=[0,0],d=[0,0];for(let i=0;i<Ts.length;i++){const w=2*Math.PI/Ts[i],D=spec.D[i];if(D>d[0])d=[D,Ts[i]];if(w*D>v[0])v=[w*D,Ts[i]];if(w*w*D/G>a[0])a=[w*w*D/G,Ts[i]]}
+ $('specPk').innerHTML='Spectrum peaks at ζ = '+fx(s1.z*100,1)+'%: A = '+fx(a[0],3)+' g at T<sub>n</sub> = '+fx(a[1],2)+' s · V = '+fx(v[0],3)+' m/s at '+fx(v[1],2)+' s · D = '+fx(d[0]*100,1)+' cm at '+fx(d[1],2)+' s'}
+function sweepAnim(){if(spec.done<spec.T.length)return;spec.shown=0;(function f(){spec.shown=Math.min(spec.done,spec.shown+3);drawSpec();if(spec.shown<spec.done)requestAnimationFrame(f)})()}
+function drawSpec(){const T=T1(),defs=[['spD','Deformation D (cm)',(Tn,D)=>D*100],['spV','Pseudo-velocity V (m/s)',(Tn,D)=>2*Math.PI/Tn*D],['spA','Pseudo-acceleration A (g)',(Tn,D)=>(2*Math.PI/Tn)**2*D/G]];
+ for(const[id,title,fn]of defs){const cv=$(id);if(!cv.offsetParent)continue;const f=fit(cv);let ymax=0;
+  const upd=(Tn,D)=>{const v=fn(Tn,D);if(v>ymax)ymax=v};for(let i=0;i<spec.shown;i++)upd(spec.T[i],spec.D[i]);for(const g of s1.ghosts)for(let i=0;i<g.T.length;i++)upd(g.T[i],g.D[i]);for(const p of s1.pts)upd(p.T,p.D);if(r1)upd(T,r1.peak);
+  const p=panel(f,{x:0,y:0,w:f.W,h:f.H,x0:0.02,x1:10,xlog:true,y0:0,y1:(ymax||1)*1.08,title,xl:'Natural period Tₙ (s)'});const c=p.c;p.clip();
+  for(const g of s1.ghosts){c.strokeStyle=COL.gh;c.setLineDash([5,4]);c.lineWidth=1.3;c.beginPath();g.T.forEach((Tn,i)=>{const X=p.X(Tn),Y=p.Y(fn(Tn,g.D[i]));i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();c.setLineDash([]);
+   const i=Math.floor(g.T.length*0.55);c.fillStyle=COL.gh;c.font='10px system-ui';c.textAlign='left';c.fillText('ζ='+g.lab,p.X(g.T[i])+3,p.Y(fn(g.T[i],g.D[i]))-6)}
+  c.strokeStyle=COL.acc;c.lineWidth=1.6;c.beginPath();for(let i=0;i<spec.shown;i++){const X=p.X(spec.T[i]),Y=p.Y(fn(spec.T[i],spec.D[i]));i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();
+  if(spec.shown<spec.T.length&&spec.shown>0){const i=spec.shown-1;c.fillStyle=COL.acc;c.beginPath();c.arc(p.X(spec.T[i]),p.Y(fn(spec.T[i],spec.D[i])),3.5,0,7);c.fill()}
+  c.fillStyle=COL.or;for(const q of s1.pts){c.beginPath();c.arc(p.X(q.T),p.Y(fn(q.T,q.D)),3.2,0,7);c.fill()}
+  if(T>=0.02&&T<=10){c.strokeStyle=COL.red;c.lineWidth=1.2;c.beginPath();c.moveTo(p.X(T),p.T);c.lineTo(p.X(T),p.T+p.ph);c.stroke();if(r1){c.fillStyle=COL.red;c.beginPath();c.arc(p.X(T),p.Y(fn(T,r1.peak)),4.5,0,7);c.fill()}}
+  c.restore()}}
+function drawHist1(){const cv=$('hist1');if(!cv.offsetParent||!r1)return;const f=fit(cv),h2=f.H/2,tE=P1p.tEnd;
+ const ga=maxAbs(agp1)/G||1,xm=r1.peak*100||1,agG=Float32Array.from(agp1,v=>v/G),xc=Float32Array.from(r1.x,v=>v*100);
+ const pa=panel(f,{x:0,y:0,w:f.W,h:h2,x0:0,x1:tE,y0:-ga*1.1,y1:ga*1.1,title:'Ground acceleration (g)',noXlab:true});series(pa,0,DT,agG,COL.gnd,1.1);
+ const pb=panel(f,{x:0,y:h2,w:f.W,h:h2,x0:0,x1:tE,y0:-xm*1.15,y1:xm*1.15,title:'Deformation x (cm)',xl:'Time t (s)'});series(pb,0,DT,xc,COL.acc,1.4);
+ const c=f.c;c.fillStyle=COL.or;c.beginPath();c.arc(pb.X(r1.tpk),pb.Y(r1.sgn*xm),4.5,0,7);c.fill();
+ c.strokeStyle=COL.red;c.lineWidth=1.2;for(const p of[pa,pb]){const X=p.X(P1p.t);c.beginPath();c.moveTo(X,p.T);c.lineTo(X,p.T+p.ph);c.stroke()}}
+function interp(a,t,dt){const u=t/dt,i=Math.min(Math.floor(u),a.length-2),f=u-i;return a[i]*(1-f)+a[i+1]*f}
+function drawAnim1(){const cv=$('anim1');if(!cv.offsetParent||!r1)return;const f=fit(cv),{c,W,H}=f,t=P1p.t;
+ const x=interp(r1.x,t,DT),xg=interp(xg1,t,DT),ag=interp(agp1,t,DT),Sx=0.16*W/(r1.peak||1),gm=maxAbs(xg1)||1,Sg=0.08*W/gm;
+ const gy=H-34,top=Math.max(40,H*0.2),cx=W/2+xg*Sg,bw=Math.min(W*0.42,240),rx=cx+x*Sx;
+ c.fillStyle='#16263b';c.fillRect(0,gy,W,H-gy);c.strokeStyle='#4f6680';c.lineWidth=1;for(let i=-2;i<W/14+2;i++){const X=i*14+((xg*Sg)%14);c.beginPath();c.moveTo(X,gy+12);c.lineTo(X+10,gy+2);c.stroke()}
+ c.fillStyle='#2b3f57';c.fillRect(cx-bw/2-20,gy-8,bw+40,8);
+ c.strokeStyle=COL.white;c.lineWidth=5;c.lineCap='round';for(const s of[-1,1]){c.beginPath();for(let i=0;i<=20;i++){const q=i/20,y=gy-8-(gy-8-top-14)*q,X=cx+s*bw/2+(rx-cx)*(3*q*q-2*q*q*q);i?c.lineTo(X,y):c.moveTo(X,y)}c.stroke()}
+ c.fillStyle=COL.acc;c.fillRect(rx-bw/2-14,top,bw+28,16);c.fillStyle='#0b1626';c.font='600 11px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('m',rx,top+8);
+ c.strokeStyle=COL.red;c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(cx,top-10);c.lineTo(cx,gy);c.stroke();c.setLineDash([]);
+ c.fillStyle=COL.txt;c.font='12px system-ui';c.textAlign='left';c.textBaseline='top';c.fillText('t = '+fx(t,2)+' s   ẍg = '+fx(ag/G,3)+' g   x = '+fx(x*100,2)+' cm',8,8);
+ c.font='11px system-ui';c.fillStyle=COL.gh;c.fillText('Sway x drawn to a larger scale than the ground motion',8,24)}
+function draw1(){drawAnim1();drawHist1()}
+const P1p=Player(1,draw1);
+
+/* ================= VIEW 2 ================= */
+const TPL={ms:[45,45,45,45,36],ks:[60,55,48,40,30],hs:[4,3.5,3.5,3.5,3.5]};
+const P2={ex56:{ms:[45,45,45,45,36],ks:[60,55,48,40,30],hs:[4,3.5,3.5,3.5,3.5],z:0.05},ex55:{ms:[24,18],ks:[36,24],hs:[3.6,3.6],z:0.05}};
+const s2={ms:[],ks:[],hs:[],z:0.05,nUse:5,floor:5,anim:'eq',bname:'Example 5.6'};let r2=null;
+function buildTable(){const n=s2.ms.length;$('ns').value=n;let h='';for(let j=n-1;j>=0;j--)h+='<tr><td>'+(j+1)+(j===n-1?' (roof)':'')+'</td><td><input type="number" inputmode="decimal" step="any" min="0.1" data-f="ms" data-j="'+j+'" value="'+s2.ms[j]+'" aria-label="Floor '+(j+1)+' mass, t"></td><td><input type="number" inputmode="decimal" step="any" min="0.1" data-f="ks" data-j="'+j+'" value="'+s2.ks[j]+'" aria-label="Story '+(j+1)+' stiffness, MN/m"></td><td><input type="number" inputmode="decimal" step="any" min="1" data-f="hs" data-j="'+j+'" value="'+s2.hs[j]+'" aria-label="Story '+(j+1)+' height, m"></td></tr>';$('stTab').innerHTML=h;
+ $('nu').innerHTML=Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">'+(i+1===n?'All '+n:(i+1))+'</option>').join('');s2.nUse=Math.min(s2.nUse,n);$('nu').value=s2.nUse;
+ $('fl2').innerHTML=Array.from({length:n},(_,i)=>'<option value="'+(n-i)+'">'+(n-i===n?'Roof (floor '+n+')':'Floor '+(n-i))+'</option>').join('');s2.floor=Math.min(s2.floor,n);$('fl2').value=s2.floor;
+ $('animSel').innerHTML='<button data-a="eq">Earthquake</button>'+Array.from({length:n},(_,i)=>'<button data-a="m'+(i+1)+'">Mode '+(i+1)+'</button>').join('');markAnim()}
+function markAnim(){for(const b of $('animSel').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.a===s2.anim)}
+function applyPreset2(k){const p=P2[k];s2.ms=p.ms.slice();s2.ks=p.ks.slice();s2.hs=p.hs.slice();s2.z=p.z;s2.nUse=s2.ms.length;s2.floor=s2.ms.length;s2.anim='eq';s2.bname=k==='ex56'?'Example 5.6':'Example 5.5';$('p2').value=k;$('z2').value=s2.z;setPair('z2',s2.z,3);buildTable();update2()}
+function update2(){const t0=performance.now();r2=modalAnalysis(s2.ms.map(v=>v*1000),s2.ks.map(v=>v*1e6),s2.hs,s2.z,ECP,s2.nUse);P2p.tEnd=(r2.U[0].length-1)*r2.h;
+ $('st2').textContent='Solved in '+Math.round(performance.now()-t0)+' ms';const n=s2.ms.length,m=r2.modes;let cum=0;
+ $('modeTab').innerHTML='<thead><tr><th>Mode</th><th>T<sub>n</sub> (s)</th><th>Γ<sub>n</sub></th><th>M<sub>n</sub>* (%)</th><th>Cumulative (%)</th><th>D<sub>n</sub> (cm)</th><th>A<sub>n</sub> (g)</th></tr></thead><tbody>'+
+  m.map((o,i)=>{cum+=o.pct;return '<tr'+(i>=s2.nUse?' class="off"':'')+'><td>'+(i+1)+'</td><td>'+fx(o.T,3)+'</td><td>'+(o.Gam>=0?'+':'−')+fx(Math.abs(o.Gam),3)+'</td><td>'+fx(o.pct,1)+'</td><td>'+fx(cum,1)+'</td><td>'+fx(o.Dn*100,3)+'</td><td>'+fx(o.An/G,3)+'</td></tr>'}).join('')+'</tbody>';
+ const C=r2.comb,R=r2.rha,row=(lab,k,i,s,d)=>{const a=C[k].srss[i]*s,b=C[k].cqc[i]*s,h=R[k][i]*s;return '<tr><td>'+lab+'</td><td>'+fx(a,d)+'</td><td>'+fx(b,d)+'</td><td>'+fx(h,d)+'</td><td>'+(b>=h?'+':'−')+fx(Math.abs(b/h-1)*100,1)+'%</td></tr>'};
+ $('cmpTab').innerHTML='<thead><tr><th>Peak quantity</th><th>SRSS</th><th>CQC</th><th>Response history</th><th>CQC error</th></tr></thead><tbody>'+row('Roof displacement (cm)','u',n-1,100,2)+row('First-story drift (mm)','drift',0,1000,1)+(n>1?row('Top-story drift (mm)','drift',n-1,1000,1):'')+row('<b>Base shear (kN)</b>','V',0,1e-3,1)+row('Base overturning moment (kN·m)','Mb',0,1e-3,0)+'</tbody>'+
+  '<caption>'+(s2.nUse<n?'Only the first '+s2.nUse+' mode'+(s2.nUse>1?'s are':' is')+' included in all three columns. ':'')+'Response history peak base shear at t = '+fx(r2.tVb,2)+' s. ρ<sub>12</sub> = '+(n>1?fx(cqcRho(m[1].w/m[0].w,s2.z),4):'—')+'.</caption>';
+ drawModes();draw2()}
+function drawModes(){const cv=$('modes2');if(!cv.offsetParent||!r2)return;const f=fit(cv),{c,W,H}=f,n=s2.ms.length,pw=W/n,Ht=s2.hs.reduce((a,b)=>a+b,0);
+ r2.modes.forEach((o,i)=>{const x0=pw*i+pw/2,yb=H-26,yt=26,sc=(yb-yt)/Ht,amp=pw*0.32,mx=Math.max(...o.phi.map(Math.abs));
+  c.strokeStyle=COL.grid;c.beginPath();c.moveTo(x0,yb);c.lineTo(x0,yt-4);c.stroke();c.strokeStyle=i<s2.nUse?COL.acc:COL.gh;c.lineWidth=2;c.beginPath();c.moveTo(x0,yb);let H0=0;
+  o.phi.forEach((p,j)=>{H0+=s2.hs[j];c.lineTo(x0+p/mx*amp,yb-H0*sc)});c.stroke();H0=0;c.fillStyle=i<s2.nUse?COL.acc:COL.gh;o.phi.forEach((p,j)=>{H0+=s2.hs[j];c.beginPath();c.arc(x0+p/mx*amp,yb-H0*sc,3.5,0,7);c.fill()});
+  c.fillStyle=COL.white;c.font='600 12px system-ui';c.textAlign='center';c.textBaseline='top';c.fillText('Mode '+(i+1),x0,4);c.font='11px system-ui';c.fillStyle=COL.txt;c.textBaseline='bottom';c.fillText(fx(o.T,3)+' s',x0,H-4)})}
+function drawBuilding(c,cx,gy,top,bw,hs,u,S,o){o=o||{};const n=hs.length,Ht=hs.reduce((a,b)=>a+b,0),sc=(gy-top)/Ht,base=o.base||0;
+ c.globalAlpha=o.alpha??1;let H0=0,prev=base;const cols=o.col||COL.white;
+ for(let j=0;j<n;j++){const y0=gy-H0*sc,y1=gy-(H0+hs[j])*sc,x1=u[j]*S;c.strokeStyle=cols;c.lineWidth=o.lw||3.5;c.lineCap='round';
+  for(const s of[-1,1]){c.beginPath();for(let i=0;i<=12;i++){const q=i/12,X=cx+s*bw/2+prev*S+(x1-prev*S)*(3*q*q-2*q*q*q);i?c.lineTo(X,y0+(y1-y0)*q):c.moveTo(X,y0)}c.stroke()}
+  c.fillStyle=o.slab||COL.acc;c.fillRect(cx+x1-bw/2-8,y1-5,bw+16,9);prev=u[j];H0+=hs[j]}c.globalAlpha=1}
+function drawAnim2(now){const cv=$('anim2');if(!cv.offsetParent||!r2)return;const f=fit(cv),{c,W,H}=f,n=s2.ms.length,gy=H-26,top=24,bw=Math.min(W*0.3,180);
+ c.fillStyle='#16263b';c.fillRect(0,gy,W,H-gy);c.fillStyle='#2b3f57';c.fillRect(W/2-bw/2-26,gy-6,bw+52,6);let u,txt;
+ if(s2.anim==='eq'){const t=P2p.t;u=r2.U.map(a=>interp(a,t,r2.h));const S=0.22*W/(maxAbs(r2.U[n-1])||1);drawBuilding(c,W/2,gy-6,top,bw,s2.hs,u,S);
+  txt='t = '+fx(t,2)+' s   roof '+fx(u[n-1]*100,2)+' cm   Vb = '+fmtN(interp(r2.Vb,t,r2.h)/1000)+' kN'}
+ else{const i=+s2.anim.slice(1)-1,o=r2.modes[i],ph=(now||performance.now())/1000*2*Math.PI/1.6,mx=Math.max(...o.phi.map(Math.abs));u=o.phi.map(p=>p/mx*Math.sin(ph));drawBuilding(c,W/2,gy-6,top,bw,s2.hs,u,0.2*W);
+  txt='Mode '+(i+1)+': Tn = '+fx(o.T,3)+' s, shown slowed to 1.6 s per cycle'}
+ c.fillStyle=COL.txt;c.font='12px system-ui';c.textAlign='left';c.textBaseline='top';c.fillText(txt,8,6);c.fillStyle=COL.gh;c.font='11px system-ui';c.fillText('Displacements relative to the ground, enlarged',8,H-18)}
+function drawHist2(){const cv=$('hist2');if(!cv.offsetParent||!r2)return;const f=fit(cv),h2=f.H/2,j=s2.floor-1,tE=P2p.tEnd,a=Float32Array.from(r2.U[j],v=>v*100),b=Float32Array.from(r2.Vb,v=>v/1000),am=maxAbs(a)||1,bm=maxAbs(b)||1;
+ const pa=panel(f,{x:0,y:0,w:f.W,h:h2,x0:0,x1:tE,y0:-am*1.15,y1:am*1.15,title:(j===s2.ms.length-1?'Roof':'Floor '+(j+1))+' displacement (cm), peak '+fx(am,2),noXlab:true,L:48});series(pa,0,r2.h,a,COL.acc);
+ const pb=panel(f,{x:0,y:h2,w:f.W,h:h2,x0:0,x1:tE,y0:-bm*1.15,y1:bm*1.15,title:'Base shear Vb (kN), peak '+fmtN(bm),xl:'Time t (s)',L:48});series(pb,0,r2.h,b,COL.or);
+ const c=f.c;c.strokeStyle=COL.red;c.lineWidth=1.2;for(const p of[pa,pb]){const X=p.X(P2p.t);c.beginPath();c.moveTo(X,p.T);c.lineTo(X,p.T+p.ph);c.stroke()}}
+function draw2(){if(s2.anim==='eq')drawAnim2();drawHist2()}
+const P2p=Player(2,draw2);
+const upd2=debounce(()=>{update2();if(r3valid)update3()},150);
+
+/* ================= VIEW 3 ================= */
+const s3={on:true,Tb:2.5,zb:0.10,mb:60};let r3=null,r3valid=false;
+function applyPreset3(){applyPreset2('ex56');Object.assign(s3,{on:true,Tb:2.5,zb:0.10,mb:60});$('p3').value='ex57';sync3();update3()}
+function sync3(){$('isoOn').checked=s3.on;$('Tb').value=s3.Tb;setPair('Tb',s3.Tb,2);$('zb').value=s3.zb;setPair('zb',s3.zb,2);$('mb').value=s3.mb;setPair('mb',s3.mb)}
+function update3(){const t0=performance.now(),ms=s2.ms.map(v=>v*1000);r3=modalIso(ms);r3valid=true;P3p.tEnd=(r3.fixed.roofAcc.length-1)*r3.h;
+ $('st3').textContent='Solved in '+Math.round(performance.now()-t0)+' ms';const F=r3.fixed,I=r3.iso,n=ms.length;
+ $('der3').innerHTML='Building: '+s2.bname+' ('+n+' stor'+(n>1?'ies':'y')+', ζ = '+fx(s2.z*100,1)+'%), set in view 2.<br>Total mass '+fmtN(r3.Mtot/1000)+' t · k<sub>b</sub> = '+fx(r3.kb/1e6,3)+' MN/m · c<sub>b</sub> = '+fx(r3.cb/1000,1)+' kN·s/m<br>Isolated periods: '+r3.Tiso.slice(0,3).map(v=>fx(v,3)).join(', ')+' s';
+ const ch=(a,b)=>(b>=a?'+':'−')+Math.round(Math.abs(b/a-1)*100)+'%';
+ $('ro3').innerHTML=cell('Isolated period T<sub>1</sub>',fx(r3.Tiso[0],3)+' s','fixed base '+fx(2*Math.PI/Math.sqrt(eigDiagM(shearK(s2.ks.map(v=>v*1e6)),ms).w2[0]),3)+' s')+cell('Isolator displacement',fx(I.ub*100,1)+' cm')+
+  cell('Roof acceleration',fx(F.acc[n-1]/G,3)+' → '+fx(I.acc[n-1]/G,3)+' g',ch(F.acc[n-1],I.acc[n-1]))+cell('First-story drift',fx(F.drift[0]*1000,1)+' → '+fx(I.drift[0]*1000,1)+' mm',ch(F.drift[0],I.drift[0]));
+ const row=(l,a,b,d)=>'<tr><td>'+l+'</td><td>'+fx(a,d)+'</td><td>'+fx(b,d)+'</td><td>'+(a?ch(a,b):'—')+'</td></tr>';
+ $('isoTab').innerHTML='<thead><tr><th>Peak quantity</th><th>Fixed base</th><th>Isolated</th><th>Change</th></tr></thead><tbody>'+row('First-story drift (mm)',F.drift[0]*1000,I.drift[0]*1000,1)+(n>1?row('Top-story drift (mm)',F.drift[n-1]*1000,I.drift[n-1]*1000,1):'')+
+  row('Roof displacement relative to base (cm)',F.roofRel*100,I.roofRel*100,2)+row('Base shear in the first-story columns (kN)',F.Vst[0]/1000,I.Vst[0]/1000,0)+row('First-floor absolute acceleration (g)',F.acc[0]/G,I.acc[0]/G,3)+row('Roof absolute acceleration (g)',F.acc[n-1]/G,I.acc[n-1]/G,3)+
+  '<tr><td>Isolator displacement (cm)</td><td>—</td><td>'+fx(I.ub*100,1)+'</td><td>—</td></tr><tr><td>Force through the isolators (kN)</td><td>—</td><td>'+fmtN(I.fiso/1000)+'</td><td>'+fx(I.fiso/(r3.Mtot*G),3)+' W</td></tr></tbody>';
+ draw3()}
+function modalIso(ms){return isolationAnalysis(ms,s2.ks.map(v=>v*1e6),s2.z,s3.mb*1000,s3.Tb,s3.zb,ECP)}
+function drawAnim3(){const cv=$('anim3');if(!cv.offsetParent||!r3)return;const f=fit(cv),{c,W,H}=f,n=s2.ms.length,t=P3p.t,gy=H-30,top=34,half=W/2,bw=Math.min(half*0.42,130);
+ const k=Math.min(Math.round(t/r3.h),r3.fixed.U[0].length-1),F=r3.fixed,I=r3.iso,uf=F.U.map(a=>a[k]),ub=I.ubH[k],ui=I.U.map(a=>a[k]+ub);
+ const S=0.3*half/Math.max(F.roofRel,I.ub+I.roofRel,1e-6);
+ c.fillStyle='#16263b';c.fillRect(0,gy,W,H-gy);c.strokeStyle=COL.grid;c.beginPath();c.moveTo(half,8);c.lineTo(half,gy);c.stroke();
+ const L=half/2,Rr=half+half/2;
+ c.fillStyle='#2b3f57';c.fillRect(L-bw/2-20,gy-6,bw+40,6);
+ drawBuilding(c,L,gy-6,top,bw,s2.hs,uf,S,{col:s3.on?'#9fb3c8':COL.white,slab:s3.on?'#c98a6a':COL.fix,alpha:s3.on?0.75:1});
+ const sy=gy-16;c.fillStyle='#2b3f57';c.fillRect(Rr-bw/2-20,gy-4,bw+40,4);c.strokeStyle=COL.or;c.lineWidth=1.5;
+ for(const s of[-0.38,0,0.38]){const x0=Rr+s*bw,x1=x0+ub*S;c.beginPath();for(let i=0;i<=8;i++){const q=i/8,X=x0+(x1-x0)*q+(i%2?4:-4)*(i>0&&i<8),Y=gy-4-(gy-4-sy)*q;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke()}
+ c.fillStyle=COL.or;c.fillRect(Rr+ub*S-bw/2-14,sy-6,bw+28,7);
+ drawBuilding(c,Rr,sy-6,top,bw,s2.hs,ui,S,{base:ub,col:s3.on?COL.white:'#9fb3c8',slab:s3.on?COL.acc:'#4f9e92',alpha:s3.on?1:0.75});
+ c.font='600 12px system-ui';c.textAlign='center';c.textBaseline='top';c.fillStyle=s3.on?COL.txt:COL.white;c.fillText('Fixed base',L,6);c.fillStyle=s3.on?COL.white:COL.txt;c.fillText('On isolators',Rr,6);
+ c.font='11px system-ui';c.fillStyle=COL.txt;c.fillText('roof '+fx(F.roofAcc[k]/G,2)+' g',L,20);c.fillText('roof '+fx(I.roofAcc[k]/G,2)+' g · base '+fx(ub*100,1)+' cm',Rr,20);
+ c.textAlign='left';c.textBaseline='bottom';c.fillStyle=COL.gh;c.fillText('t = '+fx(t,2)+' s · same enlarged scale for both',6,H-6)}
+function drawHist3(){const cv=$('hist3');if(!cv.offsetParent||!r3)return;const f=fit(cv),a=Float32Array.from(r3.fixed.roofAcc,v=>v/G),b=Float32Array.from(r3.iso.roofAcc,v=>v/G),m=Math.max(maxAbs(a),maxAbs(b))||1;
+ const p=panel(f,{x:0,y:0,w:f.W,h:f.H,x0:0,x1:P3p.tEnd,y0:-m*1.1,y1:m*1.1,title:'Roof absolute acceleration (g)',xl:'Time t (s)'});
+ if(s3.on){series(p,0,r3.h,a,COL.fix,1,0.45);series(p,0,r3.h,b,COL.acc,1.6)}else{series(p,0,r3.h,b,COL.acc,1,0.45);series(p,0,r3.h,a,COL.fix,1.6)}
+ const c=f.c,X=p.X(P3p.t);c.strokeStyle=COL.red;c.beginPath();c.moveTo(X,p.T);c.lineTo(X,p.T+p.ph);c.stroke()}
+function drawProf3(){const cv=$('prof3');if(!cv.offsetParent||!r3)return;const f=fit(cv),n=s2.ms.length,w=f.W/2,F=r3.fixed,I=r3.iso;
+ const am=Math.max(...F.acc,...I.acc)/G,dm=Math.max(...F.drift,...I.drift)*1000;
+ const pa=panel(f,{x:0,y:0,w,h:f.H,x0:0,x1:am*1.1,y0:0.5,y1:n+0.5,title:'Peak floor acceleration (g)',xl:'g',L:30}),pd=panel(f,{x:w,y:0,w,h:f.H,x0:0,x1:dm*1.1,y0:0.5,y1:n+0.5,title:'Peak story drift (mm)',xl:'mm',L:30});
+ const c=f.c;const pl=(p,arr,s,col,on)=>{c.strokeStyle=col;c.fillStyle=col;c.lineWidth=on?2.2:1.4;c.globalAlpha=on?1:0.6;c.beginPath();arr.forEach((v,j)=>{const X=p.X(v*s),Y=p.Y(j+1);j?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();arr.forEach((v,j)=>{c.beginPath();c.arc(p.X(v*s),p.Y(j+1),3.5,0,7);c.fill()});c.globalAlpha=1};
+ pl(pa,F.acc,1/G,COL.fix,!s3.on);pl(pa,I.acc,1/G,COL.acc,s3.on);pl(pd,F.drift,1000,COL.fix,!s3.on);pl(pd,I.drift,1000,COL.acc,s3.on)}
+function draw3(){drawAnim3();drawHist3();drawProf3()}
+const P3p=Player(3,draw3);
+const upd3=debounce(()=>update3(),120);
+
+/* ================= wiring ================= */
+const players={single:P1p,building:P2p,isolation:P3p};let view='single';
+function show(v,push){if(!players[v])v='single';for(const k in players){$('view-'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-pressed',k===v)}if(view!==v)players[view].stop();view=v;
+ if(push)history.replaceState(null,'','#'+v);
+ if(v==='building'&&!r2)applyPreset2('ex56');if(v==='isolation'&&!r3valid){if(!r2)applyPreset2('ex56');update3()}
+ if(v==='single')draw1(),drawSpec();if(v==='building')drawModes(),draw2();if(v==='isolation')draw3()}
+for(const k in players)$('tab-'+k).onclick=()=>show(k,true);
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'single',false));
+// view 1 inputs
+function bindPair(id,toState,fromNum){const r=$(id),n=$(id+'Num');if(r)r.oninput=()=>{toState(+r.value,false);custom1();syncInputs1();update1(false)};
+ if(n)n.onchange=()=>{const v=+n.value;if(!(v>=+n.min&&v<=+n.max)){syncInputs1();return}toState(v,true);custom1();syncInputs1();update1(false)}}
+bindPair('T',(v,num)=>{s1.by='T';s1.T=num?v:+Math.pow(10,v).toPrecision(3);s1.k=s1.m*(2*Math.PI/s1.T)**2});
+bindPair('m',(v)=>{s1.m=v*1000;if(s1.by==='T')s1.k=s1.m*(2*Math.PI/s1.T)**2;else s1.T=T1()});
+bindPair('k',(v,num)=>{s1.by='mk';s1.k=(num?v:+Math.pow(10,v).toPrecision(3))*1e6;s1.T=T1()});
+bindPair('z',v=>{s1.z=v});bindPair('h',v=>{s1.h=v});
+for(const id of['byT','byMK'])$(id).onchange=()=>{s1.by=$('byT').checked?'T':'mk';s1.T=+(s1.by==='T'?T1():s1.T);syncInputs1();update1(false)};
+$('gm').onchange=()=>{s1.gm=$('gm').value;if(s1.gm==='pulse'){s1.ga=0.5;s1.gT=0.5}if(s1.gm==='sine'){s1.ga=0.2;s1.gT=0.6}custom1();syncInputs1();update1(true)};
+for(const id of['ga','gT']){$(id).oninput=()=>{s1[id]=+$(id).value;syncInputs1();update1(true)};$(id+'Num').onchange=()=>{const n=$(id+'Num'),v=+n.value;if(v>=+n.min&&v<=+n.max)s1[id]=v;syncInputs1();update1(true)}}
+$('p1').onchange=()=>applyPreset1($('p1').value);
+$('sweep1').onclick=sweepAnim;$('keep1').onclick=()=>{if(spec.done<spec.T.length)return;s1.ghosts.push({T:spec.T,D:spec.D.slice(),lab:fx(s1.z*100,0)+'%'});if(s1.ghosts.length>4)s1.ghosts.shift();drawSpec()};
+$('clear1').onclick=()=>{s1.pts=[];s1.ghosts=[];drawSpec()};
+// view 2 inputs
+$('p2').onchange=()=>{applyPreset2($('p2').value);if(r3valid)update3()};
+$('ns').onchange=()=>{const n=+$('ns').value;s2.ms=TPL.ms.slice(0,n);s2.ms[n-1]=36;s2.ks=TPL.ks.slice(0,n);s2.hs=TPL.hs.slice(0,n);s2.nUse=n;s2.floor=n;s2.anim='eq';s2.bname='Custom building';$('p2').value='c';$('p3').value='c';buildTable();upd2()};
+$('stTab').oninput=e=>{const el=e.target;if(!el.dataset.f)return;const v=+el.value;if(!(v>0))return;s2[el.dataset.f][+el.dataset.j]=v;s2.bname='Custom building';$('p2').value='c';$('p3').value='c';upd2()};
+$('z2').oninput=()=>{s2.z=+$('z2').value;setPair('z2',s2.z,3);$('p2').value='c';$('p3').value='c';upd2()};
+$('z2Num').onchange=()=>{const v=+$('z2Num').value;if(v>=0.005&&v<=0.2){s2.z=v;$('z2').value=v;$('p2').value='c';$('p3').value='c';upd2()}};
+$('nu').onchange=()=>{s2.nUse=+$('nu').value;update2()};$('fl2').onchange=()=>{s2.floor=+$('fl2').value;drawHist2()};
+$('animSel').onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;s2.anim=a;markAnim();if(a!=='eq')P2p.stop(),loop();else drawAnim2()};
+// view 3 inputs
+$('p3').onchange=applyPreset3;$('isoOn').onchange=()=>{s3.on=$('isoOn').checked;draw3()};
+for(const[id,d]of[['Tb',2],['zb',2],['mb',null]]){$(id).oninput=()=>{s3[id]=+$(id).value;setPair(id,s3[id],d);$('p3').value='c';upd3()};
+ $(id+'Num').onchange=()=>{const n=$(id+'Num'),v=+n.value;if(v>=+n.min&&v<=+n.max){s3[id]=v;$(id).value=v;$('p3').value='c';upd3()}else setPair(id,s3[id],d)}}
+addEventListener('resize',debounce(()=>show(view,false),120));
+// start
+applyPreset1('ex52');sync3();show(location.hash.slice(1)||'single',false);
+
+</script>
+</body></html>
