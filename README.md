@@ -1,6 +1,6 @@
 # Mechanical Vibrations — The Teacher as Course Designer
 
-What should a student be able to predict, change, and measure after reading an engineering lesson? This repository is a phone-first mechanical vibrations prototype by Javed Alam that explores how teachers can design, test, and publish their own interactive course material for students and independent learners. The prototype contains four chapters and five browser simulators, which serve as the working examples.
+What should a student be able to predict, change, and measure after reading an engineering lesson? This repository is a phone-first mechanical vibrations prototype by Javed Alam that explores how teachers can design, test, and publish their own interactive course material for students and independent learners. The prototype contains five chapters and five browser simulators, which serve as the working examples.
 
 - **Live site:** https://jalam1001.github.io/mechanical-vibrations/
 - **The study (HTML):** https://jalam1001.github.io/mechanical-vibrations/study/teacher-as-course-designer.html
@@ -32,6 +32,7 @@ Chapter 4 ends by looking ahead to plates: floors, bridge decks, ship hulls and 
 | Chapter 2 — Analysis of Single-Degree-of-Freedom Systems | https://jalam1001.github.io/mechanical-vibrations/chapters/02-single-degree-of-freedom.html |
 | Chapter 3 — Analysis of Two-Degree-of-Freedom Systems | https://jalam1001.github.io/mechanical-vibrations/chapters/03-two-degree-of-freedom.html |
 | Chapter 4 — Transverse Vibration of Beams | https://jalam1001.github.io/mechanical-vibrations/chapters/04-beam-vibration.html |
+| Chapter 5 — Earthquake Response of Structures | https://jalam1001.github.io/mechanical-vibrations/chapters/05-earthquake-response.html |
 
 ## Simulators
 
@@ -56,7 +57,8 @@ Chapter 4 ends by looking ahead to plates: floors, bridge decks, ship hulls and 
 │   ├── 01-introduction.html
 │   ├── 02-single-degree-of-freedom.html
 │   ├── 03-two-degree-of-freedom.html
-│   └── 04-beam-vibration.html
+│   ├── 04-beam-vibration.html
+│   └── 05-earthquake-response.html
 ├── simulations/
 │   ├── sdof_simulator_v5.html          SIM-001
 │   ├── vibration_lab_v5.html           SIM-002
